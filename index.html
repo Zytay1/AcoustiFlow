@@ -2,9 +2,19 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#102449;font:15px/1.5 system-ui}header,section,article{background:white;border:1px solid #dce4f1;border-radius:14px;padding:20px;margin-bottom:16px}header{border-radius:0;padding:14px 3%}header,nav,.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}strong{font-size:22px;letter-spacing:-1px}i{color:#064ff3;font-weight:1000;font-size:28px;letter-spacing:-3px;margin-right:8px}main{width:min(1360px,94%);margin:26px auto}button,input,select{font:inherit;background:white;border:1px solid #cdd8e9;border-radius:7px;padding:8px 11px;color:inherit;max-width:100%}button{font-weight:600;cursor:pointer}nav button{border:0}.active,button:hover{background:#064ff3;color:white}h1,h2,p{margin:0 0 12px}h2{font-size:19px}p,small{color:#536886}small{font-weight:600}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:15px}.split{display:grid;grid-template-columns:2fr 1fr;gap:14px}label{display:grid;gap:4px;font-size:14px}b{color:#054dda}aside{background:#e8f0ff;border-radius:9px;padding:14px;margin:12px 0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:9px 5px;border-bottom:1px solid #dfE6f1}th{background:#f0f5ff}td input{width:79px}td label{min-width:80px}svg{width:100%}.bars{height:165px;display:flex;align-items:end;gap:4%;padding:22px 0;background:repeating-linear-gradient(#edf2f9 0 1px,transparent 1px 32px)}.bars div{flex:1;background:#1262ee;position:relative;text-align:center;border-radius:5px 5px 0 0}.bars span,.bars small{position:absolute;left:0;width:100%;top:-21px;font-size:12px}.bars small{top:100%}.big{font-size:28px;color:#0452dc;font-weight:700}footer{margin:20px 0;color:#526784}article{margin:0}article button{margin-top:10px}details{margin:15px 0}summary{cursor:pointer}input:invalid{outline:2px solid #d04718}@media(max-width:850px){.split{display:block}nav{justify-content:start}nav button{font-size:13px;padding:6px}section{padding:12px}h1{font-size:24px}}
 body{font-family:Inter,system-ui,sans-serif;background:#f3f6fb}header{box-shadow:0 2px 8px #18325b0d}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0 20px}.stats article{padding:14px;color:#425875}.stats b{font-size:24px;margin-right:8px}h1{font-size:clamp(22px,3vw,32px);letter-spacing:-.7px}.split{grid-template-columns:minmax(0,2fr) minmax(325px,1fr)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}label,input,select{min-width:0}label{grid-template-columns:minmax(0,1fr)}.tool{padding:10px}.tool button{font-size:13px;border:1px solid #dfe7f3}.inspector label{margin-bottom:8px}.inspector button{margin-top:12px}#plan{background:linear-gradient(#dbe7f5 1px,transparent 1px),linear-gradient(90deg,#dbe7f5 1px,transparent 1px),#f9fcff;background-size:22px 22px;overflow:auto;height:395px;border:1px solid #d5e0ef;border-radius:10px}#plan svg{display:block;fill:#11335a}.warn{background:#fff3dd;color:#844514}summary{color:#064fc6}.bars span{font-size:10px}td{font-variant-numeric:tabular-nums}td:has(input[aria-label*=name]) label,td:has(input[aria-label=room]) label{min-width:150px}td input[aria-label*=name],td input[aria-label=room]{width:150px}#view>section{overflow:auto}#view>.grid article{border-top:3px solid #1262ee;display:flex;flex-direction:column}#view>.grid article button{margin-top:auto}button{transition:background .12s}button:focus-visible{outline:3px solid #63cce5}@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stats article{padding:8px;font-size:12px}#plan{height:275px}.tool nav{gap:4px}header{padding:8px}header nav{order:3}header button{padding:7px}}
+:root{--ink:#071544;--accent:#064bfa;--line:#d5dfef}
+body{background:linear-gradient(180deg,#f3f7ff,#fff 800px);min-height:100vh;color:var(--ink);font:16px/1.48 Arial,Helvetica,sans-serif}
+header{padding:10px 3.2%;box-shadow:0 3px 13px #12265312;border:0;border-bottom:1px solid var(--line);margin:0}header strong{font-size:25px;display:flex;align-items:center;gap:12px;letter-spacing:-1px}header strong svg{width:62px}nav button{font-weight:500;display:inline-flex;align-items:center;gap:8px;padding:12px 14px}nav button.active{background:#dceaff;color:#003bc7;font-weight:bold}header nav{gap:4px}main{width:min(1450px,94%);margin:26px auto}h1{font-size:30px;letter-spacing:-1.1px}h2{display:flex;gap:11px;align-items:center;font-size:21px;letter-spacing:-.55px}p{color:#405274}button{border-radius:8px;font-size:15px}.ico{width:23px;height:23px;flex-shrink:0;vertical-align:middle}h2 .ico,.plain,.empty .ico{color:var(--accent)}.plain{font-size:14px;background:none;border:0;padding:7px}.intro{margin:0 0 23px}.intro h1{font-size:clamp(32px,3vw,44px);margin:0}.intro p{font-size:18px;margin:0}.primary,.card button{background:linear-gradient(105deg,#064fff,#0138cc);border:0;color:white;box-shadow:0 4px 10px #123bd317}.primary{padding:15px 23px;font-size:18px}.primary:hover,.card button:hover{background:#002ebc}section,article{box-shadow:0 3px 10px #16316c08;border:1px solid var(--line);border-radius:13px}.board{gap:22px;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}.board section{margin:0;padding:21px}.board .line{margin-bottom:13px}.board h2{margin-bottom:10px}.stack{display:grid;gap:17px;grid-template-rows:1fr 1fr}.stack h2{border-bottom:1px solid var(--line);padding-bottom:13px}.stack p{font-size:15px}.stack em{margin-left:auto;font-size:14px;font-style:normal;color:#2451a7;padding:2px 9px;border-radius:20px;background:#edf4ff}.empty{display:grid;justify-items:center;align-content:center;min-height:175px;text-align:center;gap:5px}.empty .ico{width:44px;height:44px;padding:9px;background:#edf4ff;border-radius:12px}.empty b{color:#19335d}.empty p{font-size:14px;margin:0}.saved{max-height:230px;overflow:auto}.saved button{border:0;color:#0043c3;text-align:left}.saved button:hover{color:white}.saved .ico{margin-right:8px}th{background:#edf2fa;padding:11px 9px;color:#30416a;font-size:14px}th:first-child{border-radius:8px 0 0 8px}th:last-child{border-radius:0 8px 8px 0}.quick{font-size:25px;margin:29px 0 15px}.cards{gap:21px}.cards .card{min-height:200px;position:relative;overflow:hidden;background:linear-gradient(125deg,#fff 30%,#e8f3ff);padding:21px;display:flex;align-items:start;flex-direction:column}.art{width:43%;position:absolute;bottom:0;right:-2%;pointer-events:none}.card h2{font-size:22px;position:relative}.card p{width:60%;font-size:15px;position:relative}.card button{position:relative;padding:10px 14px;margin-top:auto}.card h2 .ico{width:29px;height:29px}.context{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.context small{margin-right:auto}.tool button{padding:9px 10px}.tool nav{gap:4px}.inspector h2,.canvas h2{background:#e8f1ff;padding:10px;border-radius:7px}.inspector label{font-weight:600}.inspector input{font-weight:400}.scroll{max-width:100%}#view .line h1{overflow-wrap:anywhere}dialog{border:none;border-radius:18px;padding:27px;color:var(--ink);width:min(430px,94vw);box-shadow:0 20px 70px #11244730}dialog::backdrop{background:#04194260}dialog label{margin-bottom:16px}footer{font-size:13px}
+@media(max-width:1180px){header nav{order:3;flex:1 0 100%;justify-content:start;overflow:auto;flex-wrap:nowrap}header nav button{white-space:nowrap}header{gap:3px}.card h2{font-size:19px}.cards .card{padding:14px}}
+@media(max-width:850px){.board section{margin-bottom:12px}.stack{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:12px}.cards{grid-template-columns:1fr}.art{width:175px}.intro p{font-size:15px}.intro .primary{font-size:16px;margin-top:8px}.cards .card{min-height:171px;padding:20px}.card p{max-width:calc(100% - 115px)}.card h2{font-size:21px}.board section{padding:15px}.stack h2{font-size:17px;gap:5px}.stack p{font-size:14px}header strong{font-size:20px}header strong svg{width:48px}header nav button{font-size:14px;padding:10px}.quick{font-size:21px}.board .line{margin:0}header>button{font-size:13px}header nav{min-width:0}.art{max-width:43%}.context{gap:4px}}
+#plan g[data-node]{cursor:grab;touch-action:none;user-select:none}#plan g[data-node]:active{cursor:grabbing}.tool nav:first-child button{flex-direction:column;gap:4px;min-width:65px;font-size:12px}.tool nav:first-child{flex:1;justify-content:start}.tool nav:first-child .ico{width:26px;height:26px}#plan{height:420px}.canvas p{font-size:14px;margin:12px 0}.canvas .line{margin-bottom:10px}.tool nav:first-child button{border:0}.inspector h2{color:#09347c}.canvas{min-width:0}.tool .line{align-items:center}#plan svg{max-width:none}dialog:not([open]){display:none}
+@media(max-width:850px){.tool nav:first-child{overflow:auto;flex-wrap:nowrap;flex:1 0 100%;max-width:100%}#plan{height:300px}}
 </style>
-<header><strong><i>AF</i> AcoustiFlow</strong><nav id="nav"></nav><button onclick="save()">Enregistrer ↓</button></header>
-<main><div class=line><small id="status">SESSION LOCALE • 0.3</small><span><button onclick="el('upload').click()">Ouvrir une affaire</button> <input hidden type=file id="upload" accept=".acoustiflow,.json"></span></div><br><div id="view"></div><footer>Version 0.3 • Simulation indicative uniquement • Aucune validation réglementaire<br>Copie de récupération locale toutes les 5 minutes. Enregistre le fichier avant de quitter.</footer>
+<dialog id="newProject"><form id="creation"><h2>Nouvelle affaire</h2><label>Nom du projet<input id="projectName" maxlength="80" required autofocus></label><label>Indice<input id="revision" maxlength="80" required></label><div class=line><button type=button onclick="el('newProject').close()">Annuler</button><button class=primary>Créer l’affaire</button></div></form></dialog>
+<header><strong><svg viewBox="0 0 98 57" aria-label="AF"><path d="M1 54L31 5Q35 0 42 3L69 54H54L36 20L16 54Z" fill="#0058fb"/><path d="M42 3L69 54H54L35 18Z" fill="#032673"/><path d="M24 45L31 33H75L68 45ZM50 27L63 3H97L90 16H71L65 27Z" fill="#0452ef"/></svg>AcoustiFlow</strong>
+<nav id="nav"></nav><button id=saveBtn onclick="save()">Enregistrer ↓</button></header>
+<main><div class=context id=context><small id=status>SESSION LOCALE • 0.4</small><button onclick="el('upload').click()">Ouvrir une affaire</button></div><input hidden type=file id="upload" accept=".acoustiflow,.json">
+<div id="view"></div><footer>Version 0.4 • Simulation indicative uniquement • Aucune validation réglementaire<br>Copie de récupération locale toutes les 5 minutes. Enregistre le fichier avant de quitter.</footer>
 <details><summary>Aide et hypothèses de calcul</summary><section>
 <p>Réseau VMC • Arbre de chemins à partir d’une source. Chaque branche reçoit la fraction de puissance saisie avant ses pertes et son bruit propre. Les distances extérieures sont propres à chaque récepteur. Saisis les puissances sonores non pondérées en dB par octave. Chaque tronçon soustrait sa perte en dB puis ajoute énergétiquement son bruit propre de sortie. Laisse vide uniquement si ce bruit est négligeable. Les pertes sont saisies manuellement. Le débit et le diamètre servent au calcul de vitesse. La sortie est une puissance, pas un niveau dans une pièce.</p>
 <p>Somme énergétique = 10 log₁₀ Σ 10^(L/10). Pondération A de 63 à 8 000 Hz en dB : −26,2 / −16,1 / −8,6 / −3,2 / 0 / 1,2 / 1 / −1,1.</p>
@@ -12,11 +22,13 @@ body{font-family:Inter,system-ui,sans-serif;background:#f3f6fb}header{box-shadow
 <p>Ouvrir le fichier .acoustiflow restaure les données de l’affaire. La copie de récupération est unique par navigateur et peut être effacée. Les exemples sont fictifs.</p></section></details></main>
 <script>
 const el=id=>document.getElementById(id),F=[63,125,250,500,1000,2000,4000,8000],A=[-26.2,-16.1,-8.6,-3.2,0,1.2,1,-1.1],zeros=()=>F.map(()=>0)
-const part=(name='Gaine',loss=zeros())=>({name,loss,noise:F.map(()=>null),flow:500,dia:250})
-const group=()=>({name:'PAC',day:65,night:59,r:10,q:2})
-const demo=()=>({origin:'Exemple fictif',name:'Exemple • Bureaux',rev:'A',room:'Façade nord',fan:[70,71,68,64,62,60,55,50],parts:[part('Gaine',[1,1,2,2,3,4,5,6]),part('Silencieux',[3,6,12,20,25,23,17,14])],units:[group()],bg:[38,32],include:false,r:12,q:2,lib:[]})
-let d=demo(),tab=0,dirty=false
-const pages=['Accueil','Réseau VMC','Climatisation','Extérieur','Bibliothèque','Résultats'],esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),fmt=n=>Number.isFinite(n)?n.toFixed(1).replace('.',','):'—',sum=a=>10*Math.log10(a.reduce((s,x)=>s+10**(x/10),0)),lp=(l,r,q)=>l+10*Math.log10(q/(4*Math.PI*r*r)),wa=x=>sum(x.map((v,i)=>v+A[i]))
+const emptyBands=()=>F.map(()=>null)
+const part=(name='Gaine')=>({name,loss:emptyBands(),noise:emptyBands(),flow:null,dia:null})
+const group=()=>({name:'PAC',day:null,night:null,r:null,q:null})
+const blank=()=>({name:'',rev:'',room:'',fan:emptyBands(),parts:[],units:[],bg:[null,null],include:false,r:null,q:null,lib:[]})
+let d=blank(),tab=0,dirty=false
+
+const pages=['Accueil','Réseau VMC','Climatisation','Extérieur','Bibliothèque','Résultats'],esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),fmt=n=>Number.isFinite(n)?n.toFixed(1).replace('.',','):'—',sum=a=>10*Math.log10(a.reduce((s,x)=>s+10**(x/10),0)),lp=(l,r,q)=>[l,r,q].every(Number.isFinite)?l+10*Math.log10(q/(4*Math.PI*r*r)):NaN,wa=x=>sum(x.map((v,i)=>v+A[i]))
 let selected=d.parts.length,zoom=1,undo=[],redo=[]
 const kinds=['Gaine','Coude','Té','Réduction','Silencieux','Registre','Diffuseur','Bouche']
 function normal(p){
@@ -31,24 +43,25 @@ function topology(p){
  return children
 }
 function compute(p){
- const c=topology(p),values=[p.fan],warnings=[],blocked=new Set()
+ const c=topology(p),values=[p.fan.map(v=>v??NaN)],warnings=[],blocked=new Set()
  c.forEach((nodes,j)=>{
- if(nodes.length===1&&j&&p.parts[nodes[0]-1].flow!==p.parts[j-1].flow)warnings.push('Débit discontinu entre '+j+' et '+nodes[0]+'. Vérifier le tracé.')
+ 
+ if(nodes.length===1&&j&&p.parts[j-1].flow!==null&&p.parts[nodes[0]-1].flow!==null&&p.parts[nodes[0]-1].flow!==p.parts[j-1].flow)warnings.push('Débit discontinu entre '+j+' et '+nodes[0]+'. Vérifier le tracé.')
  if(nodes.length<2)return
  const total=nodes.reduce((s,n)=>s+p.parts[n-1].share,0)
  if(Math.abs(total-100)>0.00001){blocked.add(j);warnings.push('Nœud '+j+' • la somme des parts de puissance vaut '+fmt(total)+' % au lieu de 100 %. Corriger chaque branche.')}
  const flows=nodes.reduce((s,n)=>s+p.parts[n-1].flow,0)
- if(j&&Math.abs(flows-p.parts[j-1].flow)>.01)warnings.push('Débit au nœud '+j+' • '+fmt(flows)+' m³/h sur les branches pour '+fmt(p.parts[j-1].flow)+' m³/h en amont.')
+ if(j&&nodes.every(n=>p.parts[n-1].flow!==null)&&p.parts[j-1].flow!==null&&Math.abs(flows-p.parts[j-1].flow)>.01)warnings.push('Débit au nœud '+j+' • '+fmt(flows)+' m³/h sur les branches pour '+fmt(p.parts[j-1].flow)+' m³/h en amont.')
  })
  for(let a of p.parts){
  const x=values[a.parent],split=c[a.parent].length>1?10*Math.log10(a.share/100):0
- values.push(x.map((v,i)=>blocked.has(a.parent)?NaN:sum([v+split-a.loss[i],a.noise[i]??-Infinity])))
+ values.push(x.map((v,i)=>blocked.has(a.parent)||a.loss[i]===null?NaN:sum([v+split-a.loss[i],a.noise[i]??-Infinity])))
  }
  const levels=values.map(wa),x=values[p.outlet]
  const periods=['day','night'].map((k,j)=>{
  let sources=p.units.map(a=>lp(a[k],a.r,a.q))
  if(p.include)sources.push(lp(wa(x),p.r,p.q))
- let l=sum(sources),amb=sum([l,p.bg[j]])
+ let l=sum(sources),amb=sum([l,p.bg[j]??NaN])
  return [p.bg[j],l,amb,amb-p.bg[j]]})
  return {x,levels,periods,values,warnings,c}
 }
@@ -59,12 +72,12 @@ function revert(back){
  b.push(JSON.stringify(d));d=JSON.parse(a.pop());selected=Math.min(selected,d.parts.length);change()
 }
 function nameOf(n){return n?n+' · '+esc(d.parts[n-1].name):'0 · Ventilateur'}
-function choose(n){if(document.querySelector('input:invalid'))return;selected=n;show(1)}
-function addKind(t){attach(part(t))}
+function choose(n){if(document.querySelector('#view input:invalid'))return;selected=n;show(1)}
+function addKind(t){attach({...part(t),symbol:t})}
 function attach(a){
  if(d.parts.length>=500)return alert('Limite de 500 éléments.')
  record()
- a.parent=selected;a.share=100
+ delete a.xy;a.parent=selected;a.share=100
  d.parts.push(a)
  if(d.outlet===selected)d.outlet=d.parts.length
  selected=d.parts.length;dirty=true;show(1)
@@ -90,13 +103,63 @@ function outletMenu(){
 function network(){
  const a=d.parts[selected-1],k='parts.'+(selected-1),c=topology(d)
  let props=selected?field(k+'.name','Désignation')+'<label>Amont<select onchange="connectTo(+this.value)">'+c.slice(0,selected).map((_,i)=>'<option value="'+i+'" '+(i===a.parent?'selected':'')+'>'+nameOf(i)+'</option>').join('')+'</select></label><div class=pair>'+field(k+'.flow','Débit • m³/h',0,1e6)+field(k+'.dia','Ø • mm',1,10000)+'</div>'+(c[a.parent].length>1?field(k+'.share','Part de puissance • %',.0001,100):''):'<p>Renseigne le spectre au départ du réseau, sans pondération A.</p>'
- return '<section class=tool><div class=line><nav>'+kinds.map((t,i)=>btn('＋ '+t,'addKind(kinds['+i+'])')).join('')+'</nav><nav>'+btn('↶ Annuler','revert(true)')+btn('↷ Rétablir','revert(false)')+btn('−','scalePlan(-.15)')+btn('＋','scalePlan(.15)')+'</nav></div></section><div class=split><section class=canvas><div class=line><h2>Schéma de principe</h2>'+btn('Exporter SVG','exportPlan()')+'<small>Cliquer sur un élément puis ajouter un composant en aval</small></div><div id=plan></div><div id=warning></div></section><section class=inspector><h2>Propriétés • '+selected+'</h2>'+props+'<div id=out></div>'+(selected?btn('Copier en bibliothèque','copyPart(selected-1)')+' '+btn('Retirer','cut()'):'')+'</section></div><section><h2>Données par octave</h2>'+source(selected?k+'.':'')+table(['Hz',...F],selected?[['Perte (dB)',...spectrum(k+'.loss')],['Lw propre (dB)',...spectrum(k+'.noise')]]:[['Lw (dB)',...spectrum('fan')]])+'<p>Les pertes sont à saisir. Une case de bruit propre vide indique un bruit négligé. À chaque dérivation, répartis 100 % de la puissance entre les branches. La part saisie est commune aux octaves. Ne déduis pas cette répartition deux fois.</p></section><section><h2>Tableau du réseau</h2><div id=routes></div></section>'
+ return '<section class=tool><div class=line><nav>'+kinds.map((t,i)=>btn(toolIcon(i)+t,'addKind(kinds['+i+'])')).join('')+'</nav><nav>'+btn('↶ Annuler','revert(true)')+btn('↷ Rétablir','revert(false)')+btn('−','scalePlan(-.15)')+btn('＋','scalePlan(.15)')+'</nav></div></section><div class=split><section class=canvas><div class=line><h2>Réseau de ventilation</h2>'+btn('Exporter SVG','exportPlan()')+'<small></small></div>'+planTools()+'<div id=plan></div><div id=warning></div></section><section class=inspector><h2>Propriétés • '+selected+'</h2>'+props+'<div id=out></div>'+(selected?btn('Copier en bibliothèque','copyPart(selected-1)')+' '+btn('Retirer','cut()'):'')+'</section></div><section><h2>Données par octave</h2>'+source(selected?k+'.':'')+table(['Hz',...F],selected?[['Perte (dB)',...spectrum(k+'.loss')],['Lw propre (dB)',...spectrum(k+'.noise')]]:[['Lw (dB)',...spectrum('fan')]])+'<p>Les pertes sont à saisir. Une case de bruit propre vide indique un bruit négligé. À chaque dérivation, répartis 100 % de la puissance entre les branches. La part saisie est commune aux octaves. Ne déduis pas cette répartition deux fois.</p></section><section><h2>Tableau du réseau</h2><div id=routes></div></section>'
 }
 function scalePlan(x){zoom=Math.min(2,Math.max(.4,zoom+x));update()}
 function routeTable(r){
- return table(['Élément','Amont','Débit m³/h','Ø mm','m/s','Part','LwA dB(A)'],d.parts.map((a,j)=>[btn(nameOf(j+1),'choose('+(j+1)+')'),a.parent,a.flow,a.dia,fmt(speed(a)),(r.c[a.parent].length>1?a.share:100)+' %',fmt(r.levels[j+1])]))
+ return table(['Élément','Amont','Débit m³/h','Ø mm','m/s','Part','LwA dB(A)'],d.parts.map((a,j)=>[btn(nameOf(j+1),'choose('+(j+1)+')'),a.parent,a.flow??"—",a.dia??"—",fmt(speed(a)),(r.c[a.parent].length>1?a.share:100)+' %',fmt(r.levels[j+1])]))
 }
-function speed(a){return a.flow/3600/(Math.PI*(a.dia/2000)**2)}
+function speed(a){return a.flow==null||!a.dia?NaN:a.flow/3600/(Math.PI*(a.dia/2000)**2)}
+let planMode=true,backdrop='',dragging=false
+const glyphs=[
+'M3 7h18v10H3z M6 7v10M18 7v10',
+'M3 21v-9Q3 3 12 3h9v7h-8q-3 0-3 3v8z',
+'M2 4h20v7h-7v10H9V11H2z',
+'M2 5h4l12 4h4v6h-4L6 19H2z',
+'M1 5h22v14H1zM5 8v8m5-8v8m5-8v8m4-8v8',
+'M2 5h20v14H2zM5 6l14 12',
+'M2 2h20v20H2zM6 6h12v12H6zM9 9h6v6H9z',
+'M2 5h20v14H2zM5 9h14M5 12h14M5 15h14']
+function toolIcon(i){return '<svg class=ico viewBox="0 0 24 24"><path d="'+glyphs[i]+'" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>'}
+function clearImage(){if(backdrop)URL.revokeObjectURL(backdrop);backdrop=''}
+function addImage(file){
+ if(!file)return
+ if(!['image/png','image/jpeg'].includes(file.type))return alert('Choisir un fichier PNG ou JPEG.')
+ clearImage();backdrop=URL.createObjectURL(file);planMode=true;show(1)
+}
+function planTools(){
+ return '<div class=line><nav><button class="'+(planMode?'active':'')+'" onclick="planMode=true;show(1)">Plan 2D</button><button class="'+(!planMode?'active':'')+'" onclick="planMode=false;show(1)">Schéma</button></nav><input hidden type=file id=underlay accept="image/png,image/jpeg" onchange="addImage(this.files[0])">'+(backdrop?btn('Retirer le fond','clearImage();show(1)'):btn('Fond de plan','el(\'underlay\').click()'))+'</div><p>'+(planMode?'Déplacez les symboles sur la grille. Fond PNG ou JPEG local, à rouvrir après chargement du projet. Vue sans échelle.':'Sélectionnez le départ puis ajoutez un élément en aval.')+'</p>'
+}
+function drawFloor(){
+ const host=el('plan'),nodes=[d,...d.parts],positions=nodes.map((a,i)=>a.xy||[65+(i%5)*170,75+Math.floor(i/5)*112])
+ const width=Math.max(880,...positions.map(a=>a[0]+110)),height=Math.max(500,...positions.map(a=>a[1]+85))
+ let links='',marks=''
+ positions.forEach(([x,y],j)=>{
+ const a=nodes[j],color=j===selected?'#0451ef':'#183663'
+ if(j){let [px,py]=positions[a.parent]
+ links+='<path d="M'+px+' '+py+' H'+x+' V'+y+'" fill="none" stroke="#085ce9" stroke-width="9" stroke-linejoin="round"/><path d="M'+px+' '+py+' H'+x+' V'+y+'" fill="none" stroke="#86d5ff" stroke-width="4"/>'}
+ const g=j?glyphs[kinds.indexOf(a.symbol||a.name)]||glyphs[0]:icons[1]
+ marks+='<g data-node="'+j+'" transform="translate('+x+' '+y+')" tabindex="0" role="button" aria-label="'+nameOf(j)+'"><rect x="-21" y="-21" width="42" height="42" rx="6" fill="white" stroke="'+color+'" stroke-width="'+(selected===j?3:1.6)+'"/><path transform="translate(-16 -16) scale(1.33)" d="'+g+'" fill="none" stroke="'+color+'" stroke-width="1.6"/><text y="-30" text-anchor="middle" font-weight="bold" font-size="13" stroke="white" stroke-width="4" paint-order="stroke">'+(j?j+' · '+esc(a.name.slice(0,14)):'Ventilateur')+'</text>'+(j?'<text y="40" text-anchor="middle" font-size="12" stroke="white" stroke-width="4" paint-order="stroke">'+(a.flow??'—')+' m³/h · Ø '+(a.dia??'—')+'</text><text y="55" font-size="12" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">'+fmt(speed(a))+' m/s</text>':'')+'</g>'
+ })
+ host.innerHTML='<svg style="width:'+width*zoom+'px;height:'+height*zoom+'px" viewBox="0 0 '+width+' '+height+'">'+(backdrop?'<image href="'+backdrop+'" width="880" height="500" opacity=".55"/>':'')+links+marks+'</svg>'
+ const svg=host.firstChild
+ svg.onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.node)choose(+e.target.dataset.node)}
+ svg.onpointerdown=e=>{
+ const g=e.target.closest('g[data-node]');if(!g||e.button!==0)return
+ let j=+g.dataset.node,start=[e.clientX,e.clientY],next=null
+ svg.setPointerCapture(e.pointerId)
+ svg.onpointermove=v=>{
+ let dx=v.clientX-start[0],dy=v.clientY-start[1]
+ if(Math.hypot(dx,dy)<4&&!next)return
+ next=[dx,dy].map((delta,n)=>Math.max(n?45:65,Math.min((n?height-62:width-75),Math.round((positions[j][n]+delta/zoom)/10)*10)))
+ g.setAttribute('transform','translate('+next.join(' ')+')')
+ }
+ svg.onpointercancel=()=>drawFloor()
+ svg.onpointerup=()=>{svg.onpointermove=null;if(next){record();nodes[j].xy=next;dirty=true}
+ if(j===selected)drawFloor();else choose(j)}
+ }
+}
+
 function diagram(r){
  let row=0,depth=0,links='',boxes=''
  function visit(n,k){
@@ -104,25 +167,27 @@ function diagram(r){
  const children=r.c[n].map(i=>visit(i,k+1)),x=20+k*226,y=children.length?(children[0]+children.at(-1))/2:58+row++*110
  for(let v of children)links+='<path d="M'+(x+182)+' '+y+'h22 V'+v+' h22" fill="none" stroke="#1464ed" stroke-width="4"/>'
  let a=d.parts[n-1]
- boxes+='<g transform="translate('+x+' '+(y-38)+')" role="button" tabindex="0" onclick="choose('+n+')" onkeydown="if(event.key===\'Enter\') choose('+n+')" style="cursor:pointer"><rect width="182" height="76" rx="9" stroke="'+(selected===n?'#045aff':'#a0bade')+'" stroke-width="'+(selected===n?3:1)+'" fill="'+(selected===n?'#e4f0ff':'white')+'"/><text x="10" y="21" font-size="14" font-weight="700">'+(n?n+' · '+esc(a.name.slice(0,16)):'Ventilateur')+'</text><text x="10" y="43" font-size="12">'+(n?a.flow+' m³/h · Ø '+a.dia+' mm':'Spectre initial')+'</text><text x="10" y="63" font-size="12" fill="#0043bf">'+(n?fmt(speed(a))+' m/s · ':'')+fmt(r.levels[n])+' dB(A)</text></g>'
+ boxes+='<g transform="translate('+x+' '+(y-38)+')" role="button" tabindex="0" onclick="choose('+n+')" onkeydown="if(event.key===\'Enter\') choose('+n+')" style="cursor:pointer"><rect width="182" height="76" rx="9" stroke="'+(selected===n?'#045aff':'#a0bade')+'" stroke-width="'+(selected===n?3:1)+'" fill="'+(selected===n?'#e4f0ff':'white')+'"/><text x="10" y="21" font-size="14" font-weight="700">'+(n?n+' · '+esc(a.name.slice(0,16)):'Ventilateur')+'</text><text x="10" y="43" font-size="12">'+(n?(a.flow??'—')+' m³/h · Ø '+(a.dia??'—')+' mm':'Spectre initial')+'</text><text x="10" y="63" font-size="12" fill="#0043bf">'+(n?fmt(speed(a))+' m/s · ':'')+fmt(r.levels[n])+' dB(A)</text></g>'
  return y}
  visit(0,0)
  let w=226*(depth+1),h=Math.max(240,row*110+10)
  el('plan').innerHTML='<svg style="width:'+w*zoom+'px;height:'+h*zoom+'px" viewBox="0 0 '+w+' '+h+'">'+links+boxes+'</svg>'
+ if(planMode)drawFloor()
  el('warning').innerHTML=r.warnings.map(t=>'<aside class=warn>'+t+'</aside>').join('')
  el('routes').innerHTML=routeTable(r)
 }
+function chart(x){if(x.some(v=>!Number.isFinite(v)))return '<aside>Spectre à compléter</aside>';return graph(x).replace(/.*?<div class=bars>/,'<div class=bars>').replace('Lw de sortie','Perte')}
 function graph(x){
- if(x.some(v=>!Number.isFinite(v)))return '<aside class=warn>Répartition incomplète en amont</aside>'
+ if(x.some(v=>!Number.isFinite(v)))return '<aside>Renseignez les huit bandes du ventilateur et les pertes de chaque élément en amont. Vérifiez la répartition des branches.</aside>'
  let low=Math.min(0,...x),high=Math.max(1,...x)
  return '<div class=big>'+fmt(wa(x))+' dB(A)</div><div class=bars>'+x.map((v,i)=>'<div style="height:'+Math.max(1,110*(v-low)/(high-low))+'px"><span>'+fmt(v)+'</span><small>'+F[i]+'</small></div>').join('')+'</div><small>Lw de sortie en dB • Octaves (Hz)</small>'
 }
 function addReceiver(){
  if(d.points.length>=100)return alert('100 récepteurs secondaires maximum.')
- record();d.points.push({name:'R'+(d.points.length+2),bg:d.bg.slice(),r:d.r,dist:d.units.map(a=>a.r)});change()
+ record();d.points.push({name:'R'+(d.points.length+2),bg:[null,null],r:null,dist:d.units.map(()=>null)});change()
 }
 function site(){
- return '<section><h2>Sources simultanées</h2><p>Les puissances jour et nuit et la directivité sont communes à tous les récepteurs. Renseigner les distances réelles à chaque source, en mètres.</p>'+go(2)+'<aside><label style="display:block"><input type=checkbox '+(d.include?'checked':'')+' onchange="d.include=this.checked;dirty=true;show()"> Inclure la sortie VMC comme rejet extérieur</label>'+(d.include?'<div class=pair>'+outletMenu()+field('q','Directivité Q',.01,100)+'</div>':'')+'</aside></section><section><div class=line><h2>Récepteurs</h2>'+btn('＋ Récepteur','addReceiver()')+'</div><p>Les nouveaux points reprennent les distances et résiduels du premier. Adapte ces valeurs pour chaque emplacement.</p>'+table(['Nom','Fond jour','Fond nuit',...d.units.map(u=>esc(u.name)+' (m)'),...(d.include?['Rejet (m)']:[]),''],[d,...d.points].map((p,j)=>{
+ return '<section><h2>Sources simultanées</h2><p>Les puissances jour et nuit et la directivité sont communes à tous les récepteurs. Renseigner les distances réelles à chaque source, en mètres.</p>'+go(2)+'<aside><label style="display:block"><input type=checkbox '+(d.include?'checked':'')+' onchange="d.include=this.checked;dirty=true;show()"> Inclure la sortie VMC comme rejet extérieur</label>'+(d.include?'<div class=pair>'+outletMenu()+field('q','Directivité Q',.01,100)+'</div>':'')+'</aside></section><section><div class=line><h2>Récepteurs</h2>'+btn('＋ Récepteur','addReceiver()')+'</div><p>Renseignez le bruit résiduel en dB(A) et les distances en mètres pour chaque point.</p>'+table(['Nom','Fond jour','Fond nuit',...d.units.map(u=>esc(u.name)+' (m)'),...(d.include?['Rejet (m)']:[]),''],[d,...d.points].map((p,j)=>{
  let k=j?'points.'+(j-1)+'.':''
  return [field(j?k+'name':'room'),field(k+'bg.0'),field(k+'bg.1'),...d.units.map((_,i)=>field(j?k+'dist.'+i:'units.'+i+'.r','',.1,10000)),...(d.include?[field(k+'r','',.1,10000)]:[]),j?btn('Retirer','removeItem(3,'+(j-1)+')'):'Principal']
  }))+'</section><section id=out></section>'
@@ -132,8 +197,8 @@ function outside(r){
  ;[d,...d.points].forEach((p,j)=>['day','night'].forEach((key,t)=>{
  let levels=d.units.map((a,i)=>lp(a[key],j?p.dist[i]:a.r,a.q))
  if(d.include)levels.push(lp(r.levels[d.outlet],p.r,d.q))
- let l=sum(levels),bg=p.bg[t],amb=sum([l,bg])
- rows.push([esc(j?p.name:d.room),t?'Nuit':'Jour',fmt(bg),fmt(l),fmt(amb),fmt(amb-bg)])
+ let l=sum(levels),bg=p.bg[t]??NaN,amb=levels.length?sum([l,bg]):NaN
+ rows.push([esc(j?p.name:d.room||'Principal'),t?'Nuit':'Jour',fmt(bg),fmt(l),fmt(amb),fmt(amb-bg)])
  }))
  return '<h2>Contributions au voisinage</h2>'+table(['Récepteur','Période','Résiduel dB(A)','Sources dB(A)','Ambiant dB(A)','Émergence dB'],rows)+'<p>Champ libre simplifié • '+(d.include?'Rejet inclus depuis '+nameOf(d.outlet):'Rejet exclu')+'</p>'+(d.include&&!Number.isFinite(r.levels[d.outlet])?'<aside class=warn>Corriger la répartition des puissances sur le réseau VMC.</aside>':'')
 }
@@ -145,7 +210,7 @@ function results(r){
 }
 
 function path(key){let a=key.split('.'),k=a.pop();return [a.reduce((o,i)=>o[i],d),k]}
-function field(key,title='',min=-150,max=180){let [o,k]=path(key);return '<label>'+title+'<input aria-label="'+esc(title||key)+'" data-k="'+key+'" '+(typeof o[k]=='string'?'maxlength=80 required':'type=number step=any min="'+min+'" max="'+max+'" '+(key.includes('noise')?'':'required'))+' value="'+esc(o[k]??'')+'"></label>'}
+function field(key,title='',min=-150,max=180){let [o,k]=path(key);return '<label>'+title+'<input aria-label="'+esc(title||key)+'" data-k="'+key+'" '+(typeof o[k]=='string'?(key==='room'?'maxlength=80':'maxlength=80 required'):'type=number step=any min="'+min+'" max="'+max+'" '+'placeholder="—"')+(key.endsWith('.share')?' required':'')+' value="'+esc(o[k]??'')+'"></label>'}
 const btn=(t,js)=>'<button onclick="'+js+'">'+t+'</button>',go=i=>btn(pages[i],'show('+i+')')
 function table(head,rows){return '<div class=scroll><table><tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</table></div>'}
 function spectrum(key){return F.map((_,i)=>field(key+'.'+i,'',key.includes('loss')?0:-150))}
@@ -164,41 +229,85 @@ let a=recent();a.unshift({date:new Date().toLocaleString('fr-FR'),data:d})
 try{localStorage.setItem(archiveKey,JSON.stringify(a));dirty=false;show(0)}catch{alert('Stockage local indisponible ou plein. Enregistre le fichier sur ton PC.')}}
 function openLocal(j){read(JSON.stringify(recent()[j].data))}
 function removeLocal(j){let a=recent();if(confirm('Supprimer cette copie du navigateur ?')){a.splice(j,1);localStorage.setItem(archiveKey,JSON.stringify(a));show(0)}}
-function dashboard(){
-let a=recent()
-return '<section><div class=line><h2>Mes affaires locales</h2>'+btn('Conserver cet indice','archive()')+'</div><p>Copies dans ce navigateur uniquement. Enregistre aussi un fichier sur ton PC.</p>'+(a.length?table(['Affaire','Indice','Enregistrée le','Actions'],a.map(({data:v,date},j)=>[esc(v.name),esc(v.rev),esc(date),btn('Ouvrir','openLocal('+j+')')+' '+btn('Supprimer','removeLocal('+j+')')])):'Aucun indice enregistré.')+'</section>'
+const icons=[
+'M2 11L12 2l10 9M5 9v12h5v-7h4v7h5V9',
+'M12 10C2 4 11-2 14 4q1 3-2 6M14 12C20 2 26 11 20 14q-3 1-6-2M12 14c10 6 1 12-2 6q-1-3 2-6M10 12C4 22-2 13 4 10q3-1 6 2M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
+'M2 5h20v10H2zM5 12h14M8 18l-1 3m5-3v4m4-4 1 3',
+'M3 21V8h8v13M11 21V3h9v18M1 21h22M6 12h2m-2 4h2m6-9h3m-3 4h3m-3 4h3',
+'M2 6l10-4 10 4-10 4zM2 11l10 4 10-4M2 16l10 5 10-5',
+'M3 3v18h19M7 17v-6m5 6V5m5 12V8',
+'M2 6h7l2 2h11v12H2zM2 6V4h7l2 2',
+'M12 3a6 6 0 0 0-6 6v5l-3 3h18l-3-3V9a6 6 0 0 0-6-6M10 20q2 3 4 0',
+'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z']
+function icon(i){return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[i]+'"/></svg>'}
+function art(i){
+ let g='url(#metal'+i+')',line=(n,x,y,w)=>Array.from({length:n},(_,k)=>'<path d="M'+x+' '+(y+5*k)+'h'+w+'"/>').join('')
+ let fig=[
+ '<path d="M175 22L103 64Q79 78 79 105v28" stroke="#6889af" stroke-width="43" fill="none"/><path d="M175 22L103 64Q79 78 79 105v28" stroke="'+g+'" stroke-width="40" fill="none"/><path d="M69 94q20 0 39 12M92 54q19 1 26 36M131 31q19 2 26 35" fill="none"/><path d="M31 136l61-28 57 23-62 31z" fill="#466790"/><path d="M31 136v-18l61-27 57 22v18l-62 29z" fill="'+g+'"/><path d="M32 136l60-27 56 22-61 29zM48 136l44-19 39 14-44 21zM63 135l29-11 24 8-29 12z" fill="#d0dfed"/>',
+ '<path d="M86 46l57-25 43 23v119H86z" fill="#e1ebf8"/><path d="M86 46l57-25v141H86z" fill="#9cb8d5"/>'+[0,1,2,3].map(n=>'<path transform="translate(0 '+n*28+')" d="M94 55l40-18v14L94 69zM151 38l29 14v14l-29-14z" fill="#41658d"/>').join('')+'<path d="M17 77q-17 19 0 38M31 65q-31 31 0 62M45 54q-44 42 0 84" stroke="#2887ff" stroke-width="3" fill="none"/><path d="M67 115v53"/><circle cx="67" cy="111" r="20" fill="#80b991" stroke="none"/>',
+ '<path d="M41 88l91-46 37 15v81l-93 34-35-16z" fill="'+g+'"/><path d="M76 104l93-47v81l-93 34z" fill="#edf3fb"/><g transform="translate(111 122) skewY(-22)"><circle r="26" fill="#254064"/>'+[7,12,17,22].map(r=>'<circle r="'+r+'" fill="none"/>').join('')+'<path d="M-25 0h50M0-25v50"/></g><g transform="skewY(-22)">'+line(11,144,148,19)+'</g><g transform="translate(26 63) rotate(-23)"><rect y="-24" width="95" height="48" fill="'+g+'"/><ellipse rx="15" ry="24" fill="#526f91"/><ellipse rx="10" ry="19" fill="#233e64"/><path d="M38-24q27 24 0 48M84-24q27 24 0 48" fill="none"/></g>'
+ ][i]
+ return '<svg class="art" viewBox="0 0 180 180" aria-hidden="true"><defs><linearGradient id="metal'+i+'" x2=".6" y2=".8"><stop stop-color="#809cba"/><stop offset=".47" stop-color="#f8fbff"/><stop offset=".75" stop-color="#a8bfd9"/><stop offset="1" stop-color="#6482a4"/></linearGradient></defs><g stroke="#728eac" stroke-width="1.3">'+fig+'</g></svg>'
 }
-function show(i=tab){
-tab=i;el('nav').innerHTML=pages.map((t,j)=>'<button class="'+(i==j?'active':'')+'" onclick="show('+j+')">'+t+'</button>').join('')
+let active=false
+function home(){
+ let a=recent(),r=compute(d),alerts=r.warnings.slice()
+ if(active&&d.fan.includes(null)&&(d.parts.length||d.fan.some(Number.isFinite)))alerts.push('Spectre du ventilateur incomplet')
+ if(d.units.some(u=>[u.r,u.day,u.night,u.q].includes(null)))alerts.push('Données de climatisation à compléter')
+ let cards=[1,3,4].map((n,i)=>'<article class="card">'+art(i)+'<h2>'+icon(n)+pages[n]+'</h2><p>'+['Dessiner le réseau et calculer le bruit par octave.','Étudier les niveaux sonores au voisinage.','Retrouver les composants de l’affaire.'][i]+'</p>'+btn('Ouvrir le module　→','show('+n+')')+'</article>').join('')
+ return '<div class="line intro"><div><h1>Bonjour,</h1><p>Bienvenue dans AcoustiFlow, votre espace d’études acoustiques CVC.</p></div><button class=primary onclick="fresh()">＋ Nouvelle affaire</button></div>'+
+ (active?'<section><div class=line><h2>'+icon(6)+'Affaire en cours</h2>'+btn('Conserver cet indice','archive()')+'</div><div class=grid>'+field('name','Affaire')+field('rev','Indice')+field('room','Récepteur principal')+'</div></section>':'')+
+ '<div class="split board"><section><div class=line><h2>'+icon(6)+'Affaires récentes</h2><button class=plain onclick="el(\'upload\').click()">Ouvrir un fichier　↗</button></div><div class=saved>'+table(['Projet','Indice','Enregistrement',''],a.map(({data:v,date},j)=>[btn(icon(6)+esc(v.name),'openLocal('+j+')'),esc(v.rev),esc(date),btn('Supprimer','removeLocal('+j+')')]))+'</div>'+
+ (a.length?'':'<div class=empty>'+icon(6)+'<b>Aucune affaire enregistrée</b><p>Créez une affaire ou ouvrez un fichier .acoustiflow.</p></div>')+
+ '<button class=plain onclick="recover()">Restaurer la copie de récupération</button></section><div class=stack><section><h2>'+icon(7)+'Alertes <em>'+alerts.length+'</em></h2>'+(alerts.length?alerts.map(t=>'<p>'+t+'</p>').join(''):'<p>Aucune alerte à afficher.</p>')+'</section><section><h2>'+icon(8)+'Favoris</h2>'+(d.lib.filter(a=>a.favorite).map(a=>btn(esc(a.name),'show(4)')).join('')||'<p>Marquez un composant dans la bibliothèque pour le retrouver ici.</p>')+'</section></div></div><h2 class=quick>Accès rapides aux modules</h2><div class="grid cards">'+cards+'</div>'
+}
+function favorite(i){d.lib[i].favorite=!d.lib[i].favorite;dirty=true;show(4)}
+let libIndex=0
+function library(){
+ if(!d.lib.length)return '<section class=empty>'+icon(4)+'<h2>Bibliothèque vide</h2><p>Dans le réseau VMC, sélectionnez un élément puis « Copier en bibliothèque ».</p>'+go(1)+'</section>'
+ libIndex=Math.min(libIndex,d.lib.length-1)
+ let a=d.lib[libIndex]
+ return '<div class=split><section><h2>'+icon(4)+'Composants de l’affaire</h2>'+table(['Modèle','Ø mm','m³/h','Favori'],d.lib.map((v,j)=>[btn(esc(v.name),'libIndex='+j+';show(4)'),v.dia??'—',v.flow??'—',btn(v.favorite?'★':'☆','favorite('+j+')')]))+'</section><section><h2>'+esc(a.name)+'</h2><p>'+esc(a.ref||'Référence à renseigner')+'</p><h3>Atténuation par octave</h3>'+chart(a.loss)+'<br>'+btn('Ajouter après la sélection','reuse('+libIndex+')')+' '+btn('Retirer','removeItem(2,'+libIndex+')')+'</section></div>'
+}
+
+function show(i=tab){if(i!==tab)window.scrollTo(0,0);
+tab=i;el('nav').innerHTML=pages.map((t,j)=>'<button class="'+(i==j?'active':'')+'" onclick="show('+j+')">'+icon(j)+t+'</button>').join('')
 let html='<h1>'+esc(d.name)+'　/　'+pages[i]+'</h1>'
-if(!i)html='<div class=line><h1>Mes affaires</h1>'+btn('＋ Nouvelle affaire','fresh()')+'</div><section><div class=grid>'+field('name','Affaire')+field('rev','Indice')+field('room','Point de réception extérieur')+'</div><aside>Affaire active • '+d.parts.length+' éléments de réseau et '+d.units.length+' groupe(s). Vérifie les données initiales avant utilisation.</aside>'+btn('Restaurer la copie locale','recover()')+' '+btn('Charger l’exemple','replaceProject(demo())')+'</section><div class=grid>'+['Dessiner les branches, saisir les spectres et suivre les niveaux par chemin.','Comparer les contributions des groupes de jour et de nuit.','Comparer les émergences de jour et de nuit à plusieurs points.','Réutiliser les éléments de cette affaire.','Consulter le bilan acoustique.'].map((t,j)=>'<article><small>0'+(j+1)+'</small><h2>'+pages[j+1]+'</h2><p>'+t+'</p>'+go(j+1)+'</article>').join('')+'</div>'
-if(!i)html=html.replace('<section><div class=grid>', '<div class="stats">'+[ [d.parts.length,'Éléments VMC'],[d.units.length,'Groupes extérieurs'],[1+d.points.length,'Récepteurs'],[d.lib.length,'Composants enregistrés'] ].map(([n,t])=>'<article><b>'+n+'</b> '+t+'</article>').join('')+'</div><section><div class=grid>').replace('<div class=grid><article>',dashboard()+'<div class=grid><article>')+logbook()
+el('context').style.display=i?'flex':'none'
+el('saveBtn').hidden=!active;if(!i)html=home()
+if(i&&!active){el('view').innerHTML='<section class=empty>'+icon(i)+'<h2>'+pages[i]+'</h2><p>Créez ou ouvrez une affaire pour commencer.</p><button class=primary onclick="fresh()">＋ Nouvelle affaire</button></section>';return}
 if(i==1)html+=network()
-if(i==2)html+='<section><p>Puissances LwA en dB(A) issues des fiches fabricants. Les distances se rapportent à '+esc(d.room)+'.</p>'+d.units.map((a,j)=>{let k='units.'+j;return '<article><div class=grid>'+field(k+'.name','Groupe')+field(k+'.day','Jour')+field(k+'.night','Nuit')+field(k+'.r','Distance (m)',.1,10000)+field(k+'.q','Directivité Q',.01,100)+'</div>'+source(k+'.')+'<aside id="unit'+j+'"></aside>'+btn('Retirer','removeItem(1,'+j+')')+'</article>'}).join('')+'<br>'+btn('＋ Groupe','addGroup()')+' '+go(3)+'</section>'
+if(i==2)html+='<section><p>Puissances LwA en dB(A) issues des fiches fabricants. Les distances se rapportent à '+esc(d.room||'point principal')+'.</p>'+d.units.map((a,j)=>{let k='units.'+j;return '<article><div class=grid>'+field(k+'.name','Groupe')+field(k+'.day','Jour')+field(k+'.night','Nuit')+field(k+'.r','Distance (m)',.1,10000)+field(k+'.q','Directivité Q',.01,100)+'</div>'+source(k+'.')+'<aside id="unit'+j+'"></aside>'+btn('Retirer','removeItem(1,'+j+')')+'</article>'}).join('')+'<br>'+btn('＋ Groupe','addGroup()')+' '+go(3)+'</section>'
 if(i==3)html+=site()
-if(i==4)html+='<section><h2>Composants de l’affaire</h2><p>Depuis le réseau VMC, clique sur « En bibliothèque » pour copier les propriétés du tronçon. Les fiches sont incluses dans le fichier projet.</p>'+d.lib.map((a,j)=>'<article class=line>'+esc(a.name)+' • Ø '+a.dia+' mm '+btn('Ajouter après la sélection','reuse('+j+')')+btn('Retirer','removeItem(2,'+j+')')+'</article>').join('')+go(1)+'</section>'
+if(i==4)html+=library()
 if(i==5)html+='<section id=out></section><aside>Vérification réglementaire indisponible • Le modèle de pièce, les obstacles et la validation métier restent à intégrer. Rapport d’exécution bloqué.</aside>'
-if(i===5)html+=logbook();el('view').innerHTML=html;update();if(i===1)el('plan').querySelector('[onclick="choose('+selected+')"]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+if(i===5)html+=logbook();el('view').innerHTML=html;update();if(i===1){const box=el('plan'),item=box.querySelector('[data-node="'+selected+'"],[onclick="choose('+selected+')"]');if(item){const a=box.getBoundingClientRect(),b=item.getBoundingClientRect();box.scrollLeft+=Math.max(0,b.right-a.right+25);box.scrollTop+=Math.max(0,b.bottom-a.bottom+25)}}}
 function update(){
 const r=compute(d)
-if(tab===1){diagram(r);el('out').innerHTML=graph(r.values[selected])}
+if(tab===1){diagram(r);el('out').innerHTML='<h2 style="margin-top:16px">Niveaux sonores</h2>'+graph(r.values[selected])}
 if(tab===2)d.units.forEach((a,j)=>el('unit'+j).textContent='Pression au récepteur principal • Jour '+fmt(lp(a.day,a.r,a.q))+' / Nuit '+fmt(lp(a.night,a.r,a.q))+' dB(A)')
 if(tab===3)el('out').innerHTML=outside(r)
 if(tab===5)el('out').innerHTML=results(r)
 }
 function change(){dirty=true;show()}
-function addGroup(){record();d.units.push(group());d.points.forEach(p=>p.dist.push(10));change()}
+function addGroup(){record();d.units.push(group());d.points.forEach(p=>p.dist.push(null));change()}
 function copyPart(i){record();d.lib.push(structuredClone(d.parts[i]));dirty=true;show(4)}
 function reuse(i){attach(structuredClone(d.lib[i]))}
 function removeItem(k,i){if(confirm('Retirer cet élément ?')){record();[d.parts,d.units,d.lib,d.points][k].splice(i,1);if(k==1)d.points.forEach(p=>p.dist.splice(i,1));change()}}
-function replaceProject(p){if(!dirty||confirm('Abandonner les modifications non enregistrées ?')){d=normal(p);selected=d.parts.length;undo=[];redo=[];dirty=false;show(0)}}
-function fresh(){let p=demo();p.origin='À documenter';p.name='Nouvelle affaire';p.parts=[];p.units=[];p.fan=zeros();p.room='R1';p.bg=[0,0];replaceProject(p)}
+function replaceProject(p){if(!dirty||confirm('Abandonner les modifications non enregistrées ?')){clearImage();zoom=1;d=normal(p);active=true;selected=d.parts.length;undo=[];redo=[];dirty=false;show(0)}}
+function fresh(){el('creation').reset();el('newProject').showModal()}
+el('creation').onsubmit=e=>{
+ e.preventDefault();let name=el('projectName').value.trim(),rev=el('revision').value.trim()
+ if(!name||!rev)return alert('Renseigne le nom et l’indice.')
+ if(dirty&&!confirm('Quitter sans enregistrer les changements ?'))return
+ let next=tab;dirty=false;el('newProject').close();replaceProject({...blank(),name,rev});dirty=true;show(next)
+}
 document.addEventListener('focusin',e=>{if(e.target.dataset.k||e.target.dataset.origin)record()})
 document.addEventListener('input',e=>{let a=e.target;if(a.dataset.origin){let [o,k]=path(a.dataset.origin);o[k]=a.value;dirty=true;return}
 if(!a.dataset.k)return;if(!a.validity.valid||a.type=='text'&&a.required&&!a.value.trim()){a.setCustomValidity('Champ à compléter ou hors plage');if(el('out'))el('out').innerHTML='<aside class=warn>Saisie incomplète • résultats suspendus</aside>';return}
-let [o,k]=path(a.dataset.k);o[k]=a.type=='number'?a.value===''?null:+a.value:a.value;if(a.type=='number'&&/^(fan|parts|units)\./.test(a.dataset.k)&&!a.dataset.k.endsWith('.r')){let prefix=a.dataset.k.replace(/(fan|loss|noise)\.\d+$|[^.]+$/,'');let [obj]=path(prefix+'origin');obj.origin='À documenter';let sel=document.querySelector('[data-origin="'+prefix+'origin"]');if(sel)sel.value=obj.origin}dirty=true;if(!document.querySelector('input:invalid'))update()})
+let [o,k]=path(a.dataset.k);o[k]=a.type=='number'?a.value===''?null:+a.value:a.value;if(a.type=='number'&&/^(fan|parts|units)\./.test(a.dataset.k)&&!a.dataset.k.endsWith('.r')){let prefix=a.dataset.k.replace(/(fan|loss|noise)\.\d+$|[^.]+$/,'');let [obj]=path(prefix+'origin');obj.origin='À documenter';let sel=document.querySelector('[data-origin="'+prefix+'origin"]');if(sel)sel.value=obj.origin}dirty=true;if(!document.querySelector('#view input:invalid'))update()})
 document.addEventListener('input',e=>e.target.setCustomValidity(''),true)
-document.addEventListener('click',e=>{let a=document.querySelector('input:invalid');if(a&&e.target.closest('button')){e.stopPropagation();a.reportValidity()}},true)
+document.addEventListener('click',e=>{let a=document.querySelector('#view input:invalid');if(a&&e.target.closest('button')&&!el('newProject').open){e.stopPropagation();a.reportValidity()}},true)
 function downloadText(filename,mime,content){
  const a=document.createElement('a')
  a.download=filename
@@ -208,8 +317,8 @@ function downloadText(filename,mime,content){
 }
 function exportCSV(){
  const r=compute(d)
- if(r.warnings.length||d.parts.some(a=>a.flow<=0))return alert('Corriger les débits et les répartitions avant export.')
- const rows=[['AcoustiFlow 0.3','SIMULATION NON VALIDÉE',d.name,d.rev],['Nœud','Amont','Composant','Débit m³/h','Diamètre mm','Vitesse m/s','Puissance %',...F.map(f=>'Lw '+f+' Hz'),'LwA','Origine','Référence']]
+ if(r.warnings.length||d.parts.some(a=>a.flow<=0||!a.dia)||r.levels.some(v=>!Number.isFinite(v)))return alert('Compléter les spectres, débits et diamètres et vérifier les répartitions avant export.')
+ const rows=[['AcoustiFlow 0.4','SIMULATION NON VALIDÉE',d.name,d.rev],['Nœud','Amont','Composant','Débit m³/h','Diamètre mm','Vitesse m/s','Puissance %',...F.map(f=>'Lw '+f+' Hz'),'LwA','Origine','Référence']]
  r.values.forEach((v,i)=>{
  const a=d.parts[i-1]
  rows.push([i,a?.parent??'',a?.name??'Ventilateur',a?.flow??'',a?.dia??'',a?fmt(speed(a)):'',a&&r.c[a.parent].length>1?a.share:100,...v.map(fmt),fmt(r.levels[i]),(a||d).origin||'À documenter',(a||d).ref||''])
@@ -223,26 +332,26 @@ function exportCSV(){
 }
 function exportPlan(){
  const svg=el('plan').querySelector('svg').cloneNode(true)
- svg.setAttribute('xmlns','http://www.w3.org/2000/svg')
+ svg.querySelector('image')?.remove();svg.setAttribute('xmlns','http://www.w3.org/2000/svg')
  svg.setAttribute('font-family','Arial, sans-serif')
  svg.setAttribute('fill','#102449')
  for(const g of svg.querySelectorAll('g'))for(const k of ['onclick','onkeydown','role','tabindex','style'])g.removeAttribute(k)
  downloadText('Schema-de-principe.svg','image/svg+xml',new XMLSerializer().serializeToString(svg))
 }
 
-function save(){let a=document.createElement('a');a.download=d.name.replace(/[^a-z0-9éàè_-]/gi,'_')+'.acoustiflow';a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);dirty=false}
+function save(){if(!active)return fresh();let a=document.createElement('a');a.download=d.name.replace(/[^a-z0-9éàè_-]/gi,'_')+'.acoustiflow';a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);dirty=false}
 function valid(p){
-const str=v=>typeof v=='string'&&v.trim()&&v.length<=80,num=(v,a=-150,b=180)=>Number.isFinite(v)&&v>=a&&v<=b,arr=(v,f,n=8)=>Array.isArray(v)&&v.length===n&&v.every(x=>f(x)),loc=a=>num(a.r,.1,10000)&&num(a.q,.01,100),parts=a=>Array.isArray(a)&&a.length<=500&&a.every(v=>str(v.name)&&arr(v.loss,x=>num(x,0))&&arr(v.noise,x=>x===null||num(x))&&num(v.dia,1,10000)&&num(v.flow,0,1e6))
-const meta=a=>(a.ref===undefined||typeof a.ref==='string'&&a.ref.length<=80)&&(a.origin===undefined||['À documenter','Exemple fictif','Saisie manuelle','Fiche fabricant','Mesure','Estimation'].includes(a.origin))
+const str=v=>typeof v=='string'&&v.trim()&&v.length<=80,num=(v,a=-150,b=180)=>v===null||Number.isFinite(v)&&v>=a&&v<=b,arr=(v,f,n=8)=>Array.isArray(v)&&v.length===n&&v.every(x=>f(x)),loc=a=>num(a.r,.1,10000)&&num(a.q,.01,100),parts=a=>Array.isArray(a)&&a.length<=500&&a.every(v=>str(v.name)&&arr(v.loss,x=>num(x,0))&&arr(v.noise,x=>x===null||num(x))&&num(v.dia,1,10000)&&num(v.flow,0,1e6))
+const meta=a=>(a.xy===undefined||arr(a.xy,n=>Number.isFinite(n)&&n>=0&&n<=60000,2))&&(a.ref===undefined||typeof a.ref==='string'&&a.ref.length<=80)&&(a.origin===undefined||['À documenter','Exemple fictif','Saisie manuelle','Fiche fabricant','Mesure','Estimation'].includes(a.origin))
 normal(p)
 if(!Array.isArray(p.points)||p.points.length>100||!p.points.every(a=>str(a.name)&&arr(a.bg,num,2)&&num(a.r,.1,10000)&&arr(a.dist,v=>num(v,.1,10000),p.units.length)))return false
-if(!p.parts.every((a,i)=>Number.isInteger(a.parent)&&a.parent>=0&&a.parent<=i&&num(a.share,.0001,100))||!Number.isInteger(p.outlet)||!topology(p)[p.outlet]||topology(p)[p.outlet].length)return false
-return [p,...p.parts,...p.units,...p.lib].every(meta)&&str(p.name)&&str(p.room)&&str(p.rev)&&typeof p.include=='boolean'&&loc(p)&&arr(p.fan,num)&&arr(p.bg,num,2)&&parts(p.parts)&&parts(p.lib)&&Array.isArray(p.units)&&p.units.length<=500&&p.units.every(a=>str(a.name)&&loc(a)&&num(a.day)&&num(a.night))}
+if(!p.parts.every((a,i)=>Number.isInteger(a.parent)&&a.parent>=0&&a.parent<=i&&a.share!==null&&num(a.share,.0001,100))||!Number.isInteger(p.outlet)||!topology(p)[p.outlet]||topology(p)[p.outlet].length)return false
+return [p,...p.parts,...p.units,...p.lib].every(meta)&&str(p.name)&&(p.room===''||str(p.room))&&str(p.rev)&&typeof p.include=='boolean'&&loc(p)&&arr(p.fan,num)&&arr(p.bg,num,2)&&parts(p.parts)&&parts(p.lib)&&Array.isArray(p.units)&&p.units.length<=500&&p.units.every(a=>str(a.name)&&loc(a)&&num(a.day)&&num(a.night))}
 function read(s){try{let p=JSON.parse(s);if(!valid(p))throw Error();replaceProject(p)}catch{alert('Fichier absent, incomplet ou incompatible.')}}
 el('upload').onchange=async e=>{let f=e.target.files[0];if(f&&f.size<3000000)read(await f.text());else alert('Fichier trop volumineux');e.target.value=''}
 const recovery='af-v01-local'
 function recover(){try{read(localStorage.getItem(recovery))}catch{alert('Stockage local indisponible')}}
-setInterval(()=>{if(!dirty||document.querySelector(':invalid'))return;try{localStorage.setItem(recovery,JSON.stringify(d));el('status').textContent='Copie locale • '+new Date().toLocaleTimeString('fr')}catch{el('status').textContent='Stockage bloqué • Enregistrer manuellement'}},300000)
+setInterval(()=>{if(!dirty||document.querySelector('#view input:invalid'))return;try{localStorage.setItem(recovery,JSON.stringify(d));el('status').textContent='Copie locale • '+new Date().toLocaleTimeString('fr')}catch{el('status').textContent='Stockage bloqué • Enregistrer manuellement'}},300000)
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}}
 show()
 </script></html>

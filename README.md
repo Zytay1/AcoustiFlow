@@ -1,4 +1,4 @@
-# AcoustiFlow 0.10
+# AcoustiFlow 0.11
 
 [Ouvrir le prototype](https://zytay1.github.io/AcoustiFlow/)
 
@@ -7,7 +7,7 @@ Pré-étude indicative en français. Aucune validation pour une étude d’exéc
 ## Démarrer une étude
 
 1. Cliquer sur Nouvelle affaire et renseigner le nom et l’indice. Au démarrage, aucune affaire n’est chargée. Les copies locales existantes restent accessibles dans Affaires récentes.
-2. Dans Réseau VMC, renseigner la source en dB par octave. Sélectionner un élément et ajouter ses composants en aval. Pour une dérivation, indiquer les parts de puissance sur chaque branche, pour un total de 100 %. Ne pas déduire deux fois cette répartition dans les pertes.
+2. Dans Réseau VMC, renseigner la source en dB par octave. Sélectionner un élément et ajouter ses composants en aval. À une dérivation, le partage égal de la puissance acoustique est une hypothèse de préétude. Pour saisir des parts documentées totalisant 100 %, sélectionner une branche puis ouvrir « Bruit réparti ». Ne pas déduire deux fois cette répartition dans les pertes.
 3. Déplacer les symboles en vue Plan 2D. Le fond PDF (une page au choix), PNG ou JPEG est local et temporaire. Les positions des éléments sont enregistrées dans le projet, sans l’image. Le schéma SVG exporté ne contient pas le fond de plan.
 4. Saisir les données de chaque composant et leur origine. Une perte manquante suspend le calcul de la bande concernée. Laisser le bruit propre vide uniquement lorsqu’il est négligeable.
 5. Pour les groupes extérieurs, renseigner les puissances jour et nuit, Q et les distances. Ajouter les récepteurs dans Extérieur et renseigner les résiduels. Un seul rejet VMC peut être inclus à la fois.
@@ -17,9 +17,13 @@ Pré-étude indicative en français. Aucune validation pour une étude d’exéc
 
 Sélectionner la liaison ou l’élément situé juste en aval de l’emplacement voulu. Choisir le composant puis « Insérer avant ». Le réseau aval est conservé. Renseigner les pertes et vérifier les longueurs après division du tracé.
 
-Dans une nouvelle affaire, les sections automatiques sont actives. Pour les anciennes affaires, les activer dans Réseau VMC. Renseigner chaque débit terminal sur une bouche ou un diffuseur et l’associer à sa pièce. Le débit de chaque branche est la somme sans foisonnement. Les dimensions des terminaux restent celles à renseigner selon les matériels.
+Dans une nouvelle affaire, les sections automatiques sont actives. Pour les anciennes affaires, les activer dans Réseau VMC. Renseigner chaque débit terminal sur une bouche ou un diffuseur et l’associer à sa pièce. Le débit de chaque branche est la somme sans foisonnement. En mode automatique, une proposition de diamètre de raccordement circulaire apparaît si le diamètre est vide. Vérifier la fiche du matériel et imposer le diamètre réel.
 
-En logement collectif simple flux autoréglable, choisir la position de chaque tronçon selon le [guide Cegibat](https://cegibat.grdf.fr/sites/default/files/assets/Cegibat-aide-memoirem-ventilation-mecanique-dtu-683.pdf). Sans position, la présélection prend 4 m/s par hypothèse. Pour les autres profils, saisir la vitesse du projet. Les diamètres proposés et les rectangles par pas de 25 mm ne garantissent pas la disponibilité commerciale. Vérifier pressions, pertes linéiques, bruit et conditions du marché.
+En logement collectif simple flux autoréglable, choisir la position de chaque tronçon selon le [guide Cegibat](https://cegibat.grdf.fr/sites/default/files/assets/Cegibat-aide-memoirem-ventilation-mecanique-dtu-683.pdf). Sans position, la présélection prend 4 m/s par hypothèse. Pour les autres profils, une vitesse cible vide utilise 4 m/s comme hypothèse modifiable de préétude sans valeur normative. Les diamètres proposés et les rectangles par pas de 25 mm ne garantissent pas la disponibilité commerciale. Vérifier pressions, pertes linéiques, bruit et conditions du marché.
+
+Le bandeau au-dessus du plan affiche le débit connu pendant le dessin. Une branche ouverte ou sans débit suspend le dimensionnement de ses tronçons communs. Sélectionner la bouche ou le diffuseur et saisir le débit dans le bandeau. Les débits renseignés restent indépendants des spectres acoustiques.
+
+Les anciennes affaires en sections manuelles dont les débits sont déjà équilibrés cumulent automatiquement les débits après modification des terminaux, sans modifier les diamètres relevés. Pour les autres, ouvrir « Sections automatiques » et activer le cumul des débits si pertinent. Le changement de mode peut remplacer les débits saisis sur les tronçons intermédiaires.
 
 ## Contexte acoustique
 
@@ -39,7 +43,7 @@ Une source VMC, branches sans boucle, gaines circulaires ou rectangulaires pour 
 
 La CAO complète, les traitements de pièce, la cartographie, les catalogues vérifiés, les comptes, le stockage distant, les imports DWG, l’IA, les rapports et la conformité normative restent à développer. Le fichier CSV ne remplace pas un classeur de calcul.
 
-## Dessiner un réseau avec la version 0.10
+## Dessiner un réseau avec la version 0.11
 
 Dans Réseau VMC, choisir Plan 2D et charger éventuellement une page de PDF. Le navigateur télécharge PDF.js puis traite le plan localement. Étalonner avec une distance connue. Choisir la couleur du réseau et activer Tracer en continu. Cliquer pour prolonger le tracé orthogonal. Cliquer sur une liaison pour insérer un té et repartir de celui-ci. Échap termine le tracé.
 

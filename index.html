@@ -14,12 +14,13 @@ header{padding:10px 3.2%;box-shadow:0 3px 13px #12265312;border:0;border-bottom:
 .canvas .tool{padding:4px 0;background:white;position:sticky;top:0;z-index:2}.canvas .tool nav:first-child{min-width:0;overflow:auto;flex-wrap:nowrap}.canvas .tool nav:last-child button{white-space:nowrap}.tool button .ico{pointer-events:none}
 #plan{height:clamp(390px,63vh,920px);background-attachment:local;overscroll-behavior:contain}#plan svg{cursor:grab}#plan text{pointer-events:none}.canvas .tool nav:last-child{flex-wrap:wrap}#percent{font-variant-numeric:tabular-nums;min-width:66px}
 .notes{background:#f3f8ff;padding:3px 12px;border-radius:8px}.notes select{width:min(100%,430px);min-width:0}.tracebar input[type=range]{width:100px;padding:0;accent-color:#075bea}#planStatus{min-height:22px;font-size:13px;color:#a74205}#plan image{pointer-events:none}
+.inkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:7px}.inkgrid>div,.inkgrid label{display:flex;align-items:center;gap:6px;margin:0}.inkgrid label{min-width:110px}.inkgrid i{width:13px;height:13px;border-radius:4px}.inkgrid input{width:auto}.inkgrid select{min-width:0;flex:1;padding:6px}.inkgrid button{padding:7px}
 </style>
 <dialog id="newProject"><form id="creation"><h2 id=newTitle>Nouvelle affaire</h2><label>Nom du projet<input id="projectName" maxlength="80" required autofocus></label><label>Indice<input id="revision" maxlength="80" required></label><div id=info6 class=pair></div><div class=line><button type=button onclick="el('newProject').close()">Annuler</button><button class=primary id=createBtn>Créer l’affaire</button></div></form></dialog>
 <header><strong><svg viewBox="0 0 98 57" aria-label="AF"><path d="M1 54L31 5Q35 0 42 3L69 54H54L36 20L16 54Z" fill="#0058fb"/><path d="M42 3L69 54H54L35 18Z" fill="#032673"/><path d="M24 45L31 33H75L68 45ZM50 27L63 3H97L90 16H71L65 27Z" fill="#0452ef"/></svg>AcoustiFlow</strong>
 <nav id="nav"></nav><button id=saveBtn onclick="save()">Enregistrer ↓</button></header>
-<main><div class=context id=context><small id=status>SESSION LOCALE • 0.9</small><button onclick="el('upload').click()">Ouvrir une affaire</button></div><input hidden type=file id="upload" accept=".acoustiflow,.json">
-<div id="view"></div><footer>Version 0.9 • Simulation indicative uniquement • Aucune validation réglementaire<br>Copie de récupération locale toutes les 5 minutes. Enregistre le fichier avant de quitter.</footer>
+<main><div class=context id=context><small id=status>SESSION LOCALE • 0.10</small><button onclick="el('upload').click()">Ouvrir une affaire</button></div><input hidden type=file id="upload" accept=".acoustiflow,.json">
+<div id="view"></div><footer>Version 0.10 • Simulation indicative uniquement • Aucune validation réglementaire<br>Copie de récupération locale toutes les 5 minutes. Enregistre le fichier avant de quitter.</footer>
 <details><summary>Aide et hypothèses de calcul</summary><section>
 <p>Réseau VMC • Arbre de chemins à partir d’une source. Chaque branche reçoit la fraction de puissance saisie avant ses pertes et son bruit propre. Les distances extérieures sont propres à chaque récepteur. Saisis les puissances sonores non pondérées en dB par octave. Chaque tronçon soustrait sa perte en dB puis ajoute énergétiquement son bruit propre de sortie. Laisse vide uniquement si ce bruit est négligeable. Les pertes sont saisies manuellement. Le débit et le diamètre servent au calcul de vitesse. La sortie est une puissance, pas un niveau dans une pièce.</p>
 <p>Somme énergétique = 10 log₁₀ Σ 10^(L/10). Pondération A de 63 à 8 000 Hz en dB : −26,2 / −16,1 / −8,6 / −3,2 / 0 / 1,2 / 1 / −1,1.</p>
@@ -82,7 +83,7 @@ function revert(back){
 }
 function nameOf(n){return n?n+' · '+esc(d.parts[n-1].name):'0 · Ventilateur'}
 function choose(n){if(document.querySelector('#view input:invalid'))return;selected=n;show(1)}
-function addKind(t){tracing=false;attach({...part(t),symbol:t,net:d.net||nets[0]})}
+function addKind(t){pickInk=false;tracing=false;attach({...part(t),symbol:t,net:d.net||nets[0]})}
 function attach(a){
  if(d.parts.length>=500)return alert('Limite de 500 éléments.');if(selected&&terminal(d.parts[selected-1]))return alert('Sélectionnez le tronçon amont pour créer une branche, ou utilisez « Insérer avant » sur ce terminal.')
  record()
@@ -257,7 +258,7 @@ function assignNote(){
 }
 function visualTools(){
  if(!planMode)return ''
- return '<div class="line tracebar"><label>Symboles<select id=symbolSize onchange="record();d.symbolSize=+this.value;change()">'+[[.08,'Micro'],[.18,'Petits'],[.42,'Moyens'],[.75,'Grands']].map(([n,t])=>'<option value="'+n+'" '+(n===markerScale()?'selected':'')+'>'+t+'</option>').join('')+'</select></label><label>Étiquettes<select id=labelDisplay onchange="labelsMode=this.value;drawFloor()">'+[['auto','Automatiques'],['one','Sélection'],['off','Masquées']].map(([n,t])=>'<option value="'+n+'" '+(n===labelsMode?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'+(backdrop?'<label>Opacité du plan<input type=range min=10 max=100 value="'+planOpacity+'" oninput="planOpacity=+this.value;el(\'plan\').querySelector(\'image\').setAttribute(\'opacity\',planOpacity/100)"></label>':'')+'</div>'+notePanel()
+ return '<div class="line tracebar"><label>Symboles<select id=symbolSize onchange="record();d.symbolSize=+this.value;change()">'+[[.08,'Micro'],[.18,'Petits'],[.42,'Moyens'],[.75,'Grands']].map(([n,t])=>'<option value="'+n+'" '+(n===markerScale()?'selected':'')+'>'+t+'</option>').join('')+'</select></label><label>Étiquettes<select id=labelDisplay onchange="labelsMode=this.value;drawFloor()">'+[['auto','Automatiques'],['one','Sélection'],['off','Masquées']].map(([n,t])=>'<option value="'+n+'" '+(n===labelsMode?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'+(backdrop?'<label>Opacité du plan<input type=range min=10 max=100 value="'+planOpacity+'" oninput="planOpacity=+this.value;el(\'plan\').querySelector(\'image\').setAttribute(\'opacity\',planOpacity/100)"></label>':'')+'</div>'+notePanel()+(backdrop?'<div id=inkPanel>'+inkMenu()+'</div>':'')
 }
 let planOpacity=78
 function labelLayer(positions,width,height){
@@ -330,7 +331,11 @@ function ceiling(bg,t){
 let tracing=false,wideView=false
 const nets=['Soufflage','Reprise','Extraction','Air neuf','Rejet','Climatisation']
 const hues=['#075bea','#e86803','#d2a000','#05955a','#8e5039','#863bc6']
-const netColor=a=>hues[nets.indexOf(a.net)]||hues[0]
+const planHue=i=>i===12?'#ff8080':'hsl('+i*30+' 100% 50%)'
+const netColor=a=>{
+ const k=nets.indexOf(a.net),i=d.planColors?.[k]
+ return Number.isInteger(i)&&i>=0&&i<13?planHue(i):hues[k]||hues[0]
+}
 function band(a){
  let mm=a.rect?a.w:a.dia
  return wideView&&d.mpp&&mm?mm/1000/d.mpp:Math.min(3,8*markerScale())
@@ -339,9 +344,10 @@ function editBar(){
  if(!planMode)return ''
  return '<div class="line tracebar"><button class="'+(tracing?'active':'')+'" onclick="traceMode()">'+(tracing?'Terminer le tracé':'Tracer en continu')+'</button><label>Réseau à tracer<select id=lineType onchange="d.net=this.value;dirty=true">'+nets.map(v=>'<option '+(d.net===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label><button onclick="wideView=!wideView;update()" id=widthBtn>Largeur réelle</button></div><p>'+(tracing?'Cliquez pour prolonger depuis le symbole sélectionné. Cliquez sur un symbole pour repartir de lui ou sur une gaine pour créer un té. Échap pour finir.':'Glissez un outil sur le plan ou sur une liaison. Un terminal se place en bout de branche.')+'</p><div id=widthNote></div>'
 }
-function traceMode(){tracing=!tracing;show(1)}
+function traceMode(){pickInk=false;tracing=!tracing;show(1)}
 document.addEventListener('keydown',e=>{
  if(tab!==1||!active||!planMode||e.target.closest('input,textarea,select,[contenteditable]'))return
+ if(e.key==='Escape'&&pickInk){togglePick();return}
  if(e.key==='Escape'&&drawing){beginDraw(0);return}
  if((e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();revert(e.key.toLowerCase()==='z'&&!e.shiftKey);return}
  if(tab===1&&tracing&&e.key==='Escape'){tracing=false;show(1)}})
@@ -513,7 +519,7 @@ function navigation(host,svg){
  }
  let panning=false
  host.onpointerdown=e=>{
-  if(e.button!==1&&(e.button!==0||drawing||tracing||e.target.closest('[data-node],[data-link]')))return
+  if(e.button!==1&&(e.button!==0||drawing||tracing||pickInk||e.target.closest('[data-node],[data-link]')))return
   e.preventDefault()
   const x=e.clientX+host.scrollLeft,y=e.clientY+host.scrollTop
   host.setPointerCapture(e.pointerId);panning=true;host.style.cursor='grabbing'
@@ -634,7 +640,7 @@ function drawControls(){
  return '<div class=line><nav>'+'<button class=primary onclick="beginDraw(1)">Étalonner</button>'+btn('Simplifier les tracés','askTidy()')+(selected?btn('＋ Point de passage','beginDraw(2)')+btn('Inverser le coude',"flip(\'vertical\')")+((d.parts[selected-1].via||[]).length?btn('Retirer le dernier point','popVia()'):''):'')+'</nav><small>'+(d.mpp?'Échelle réglée • 100 unités = '+metres(100*d.mpp)+' m':'Plan non étalonné')+'</small></div><div id=hint></div>'
 }
 function popVia(){record();d.parts[selected-1].via.pop();change()}
-function beginDraw(mode){if(tracing){tracing=false;show(1)}
+function beginDraw(mode){if(pickInk){pickInk=false;show(1)}if(tracing){tracing=false;show(1)}
  drawing=mode;firstPoint=null
  el('hint').innerHTML=mode?'<aside>'+(mode===1?'Cliquez sur le premier repère de la cote connue.':'Cliquez sur le plan pour ajouter un passage avant le symbole sélectionné.')+' '+btn('Annuler','beginDraw(0)')+'</aside>':''
  drawFloor()
@@ -674,14 +680,94 @@ const glyphs=[
 'M2 2h20v20H2zM6 6h12v12H6zM9 9h6v6H9z',
 'M2 5h20v14H2zM5 9h14M5 12h14M5 15h14']
 function toolIcon(i){return '<svg class=ico viewBox="0 0 24 24"><path d="'+glyphs[i]+'" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>'}
-function clearImage(){notesOpen=false;readings=null;readIndex=0;if(backdrop)URL.revokeObjectURL(backdrop);backdrop=''}
+let layer=null,pickInk=false,inkOpen=false
+const palette=['Rouge','Orange','Jaune','Vert clair','Vert','Menthe','Cyan','Azur','Bleu','Violet','Magenta','Rose','Saumon']
+function ink(r,g,b){
+ const hi=Math.max(r,g,b),lo=Math.min(r,g,b),delta=hi-lo
+ if(delta<30)return -1
+ const h=hi===r?(g-b)/delta:hi===g?2+(b-r)/delta:4+(r-g)/delta
+ const k=(Math.round(2*h)+12)%12
+ return k===0&&lo>75?12:k
+}
+async function scanInk(url){
+ const image=new Image()
+ image.src=url
+ try{
+ await image.decode()
+ if(url!==backdrop)return
+ const c=document.createElement('canvas'),s=Math.min(1,3200/Math.max(image.width,image.height))
+ const w=c.width=Math.max(1,Math.round(image.width*s)),h=c.height=Math.max(1,Math.round(image.height*s))
+ const ctx=c.getContext('2d',{willReadFrequently:true})
+ ctx.drawImage(image,0,0,w,h)
+ const src=ctx.getImageData(0,0,w,h),a=src.data,ids=new Int8Array(w*h),counts=palette.map(()=>0)
+ for(let i=0;i<ids.length;i++){
+ const j=i*4,id=ids[i]=a[j+3]<25?-1:ink(a[j],a[j+1],a[j+2])
+ if(id>=0)counts[id]++
+ }
+ const keys=counts.map((n,i)=>i).filter(i=>counts[i]>=Math.max(35,w*h*.00006)).sort((a,b)=>counts[b]-counts[a])
+ layer={c,w,h,ctx,src,ids,keys,hidden:new Set(),filtered:'',revision:0,types:{10:'Soufflage',12:'Extraction'}}
+ if(el('inkPanel'))el('inkPanel').innerHTML=inkMenu()
+ }catch{if(url===backdrop&&el('inkPanel'))el('inkPanel').textContent='Couleurs indisponibles pour ce fond.'}
+}
+function inkMenu(){
+ if(!layer)return 'Analyse des couleurs…'
+ if(!layer.keys.length)return 'Aucune couleur distincte détectée sur ce fond.'
+ return '<details class=notes '+(inkOpen?'open':'')+' ontoggle="if(this.isConnected)inkOpen=this.open"><summary>Couleurs du plan • '+layer.keys.length+'</summary><p>Cochez les couleurs à garder ou activez la sélection sur le plan. Les traits gris et noirs restent visibles. Vérifiez la légende avant de tracer. Le filtre inclut aussi les textes de même couleur et ne modifie aucun calcul. Tracer applique cette couleur au type de réseau choisi dans toute l’affaire.</p><div class=line>'+btn(pickInk?'Finir la sélection':'Sélection sur le plan','togglePick()')+btn('Tout afficher','layer.hidden.clear();filterInk()')+btn('Masquer les couleurs','layer.hidden=new Set(layer.keys);filterInk()')+'</div><div class=inkgrid>'+layer.keys.map(i=>'<div><label><input type=checkbox data-ink="'+i+'" '+(layer.hidden.has(i)?'':'checked')+' onchange="toggleInk('+i+')"><i style="background:'+(i===12?'#ff8080':'hsl('+i*30+' 100% 50%)')+'"></i>'+palette[i]+'</label><select aria-label="Type '+palette[i]+'" onchange="layer.types['+i+']=this.value"><option value="">À préciser</option>'+nets.map(v=>'<option value="'+v+'" '+(v===layer.types[i]?'selected':'')+'>'+(v==='Extraction'?'Extraction VMC':v)+'</option>').join('')+'</select>'+btn('Tracer','startInk('+i+')')+'</div>').join('')+'</div></details>'
+}
+function toggleInk(i){
+ if(layer.hidden.has(i))layer.hidden.delete(i);else layer.hidden.add(i)
+ filterInk()
+}
+function filterInk(){
+ const l=layer,rev=++l.revision
+ for(const b of document.querySelectorAll('[data-ink]'))b.checked=!l.hidden.has(+b.dataset.ink)
+ function paint(blob){
+ if(l!==layer||rev!==l.revision)return
+ const old=l.filtered
+ l.filtered=blob?URL.createObjectURL(blob):''
+ el('plan')?.querySelector('image')?.setAttribute('href',l.filtered||backdrop)
+ if(old)URL.revokeObjectURL(old)
+ }
+ if(!l.hidden.size)return paint(null)
+ const copy=new ImageData(new Uint8ClampedArray(l.src.data),l.w,l.h)
+ for(let i=0;i<l.ids.length;i++)if(l.hidden.has(l.ids[i]))copy.data[4*i+3]=0
+ l.ctx.putImageData(copy,0,0);l.c.toBlob(paint)
+}
+function startInk(i){
+ if(!layer.types[i])return alert('Choisir le type de réseau pour cette couleur.')
+ if(layer.hidden.delete(i))filterInk()
+ record();d.net=layer.types[i];d.planColors=nets.map((v,k)=>v===d.net?i:d.planColors?.[k]??null);dirty=true;pickInk=false;tracing=true;show(1)
+ el('plan').scrollIntoView({block:'nearest'})
+}
+function togglePick(){
+ pickInk=!pickInk;tracing=false;inkOpen=true;show(1)
+ el('plan').scrollIntoView({block:'nearest'})
+}
+function chooseInk(svg,e){
+ const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+ const {w,h,ids,keys}=layer,s=Math.min(880/w,500/h)
+ const x=Math.floor((pt.x-440)/s+w/2),y=Math.floor((pt.y-250)/s+h/2)
+ const r=Math.min(36,Math.ceil(5/zoom/s))
+ let best=Infinity,found=-1
+ for(let v=Math.max(0,y-r);v<=Math.min(h-1,y+r);v++)for(let u=Math.max(0,x-r);u<=Math.min(w-1,x+r);u++){
+ const id=ids[v*w+u],dist=(u-x)**2+(v-y)**2
+ if(dist<best&&keys.includes(id)){found=id;best=dist}
+ }
+ if(found<0){el('planStatus').innerHTML='Visez le bord coloré de la gaine. '+btn('Terminer','togglePick()');return}
+ toggleInk(found)
+ el('planStatus').innerHTML=palette[found]+(layer.hidden.has(found)?' • masqué ':' • visible ')+btn('Terminer','togglePick()')
+}
+function clearImage(){
+ if(layer?.filtered)URL.revokeObjectURL(layer.filtered)
+ layer=null;pickInk=inkOpen=false
+ notesOpen=false;readings=null;readIndex=0;if(backdrop)URL.revokeObjectURL(backdrop);backdrop=''}
 function addImage(file,notes=null){
  if(!file)return
  if(file.type==='application/pdf'||/\.pdf$/i.test(file.name||''))return pdfPlan(file)
  loadId++
  if(!['image/png','image/jpeg'].includes(file.type))return alert('Choisir un fichier PNG ou JPEG.')
  if(d.mpp&&!confirm('Conserver l’échelle uniquement si le fond est identique. OK pour conserver, Annuler pour réinitialiser.')){record();delete d.mpp;dirty=true}
- clearImage();readings=notes;backdrop=URL.createObjectURL(file);planMode=true;show(1)
+ clearImage();readings=notes;backdrop=URL.createObjectURL(file);scanInk(backdrop);planMode=true;show(1)
 }
 function planTools(){
  return '<div class=line><nav><button class="'+(planMode?'active':'')+'" onclick="planMode=true;show(1)">Plan 2D</button><button class="'+(!planMode?'active':'')+'" onclick="planMode=false;show(1)">Schéma</button></nav><input hidden type=file id=underlay accept="application/pdf,.pdf,image/png,image/jpeg" onchange="addImage(this.files[0])">'+(backdrop?btn('Retirer le fond','clearImage();show(1)'):btn('Fond de plan • PDF ou image','el(\'underlay\').click()'))+'</div><p>'+(planMode?'Molette pour zoomer, clic maintenu sur le fond pour déplacer la vue. Cadrer affiche tout le plan. Fond PDF (lecteur PDF.js chargé depuis jsDelivr), PNG ou JPEG local, à rouvrir après chargement du projet. Étalonner • cliquez sur deux extrémités d’une cote puis entrez sa longueur en mètres. Les longueurs suivent les axes en 2D, sans dénivelé.':'Sélectionnez le départ puis ajoutez un élément en aval.')+'</p>'
@@ -701,7 +787,7 @@ function drawFloor(){
  const g=j?glyphs[kinds.indexOf(a.symbol||a.name)]||glyphs[0]:icons[1]
  marks+='<g data-node="'+j+'" transform="translate('+x+' '+y+') scale('+markerScale()+')" tabindex="0" role="button" aria-label="'+nameOf(j)+'"><rect x="-21" y="-21" width="42" height="42" rx="6" fill="white" stroke="'+color+'" stroke-width="'+(selected===j?3:1.6)+'"/><path transform="translate(-16 -16) scale(1.33)" d="'+g+'" fill="none" stroke="'+color+'" stroke-width="1.6"/><title>'+nameOf(j)+'</title></g>'
  })
- host.innerHTML='<svg style="width:'+width*zoom+'px;height:'+height*zoom+'px" viewBox="0 0 '+width+' '+height+'">'+(backdrop?'<image href="'+backdrop+'" width="880" height="500" opacity="'+planOpacity/100+'"/>':'')+links+marks+'<g data-labels="">'+labelLayer(positions,width,height)+'</g></svg>'
+ host.innerHTML='<svg style="width:'+width*zoom+'px;height:'+height*zoom+'px" viewBox="0 0 '+width+' '+height+'">'+(backdrop?'<image href="'+(layer?.filtered||backdrop)+'" width="880" height="500" opacity="'+planOpacity/100+'"/>':'')+links+marks+'<g data-labels="">'+labelLayer(positions,width,height)+'</g></svg>'
  const svg=host.firstChild
  navigation(host,svg)
  if(firstPoint)svg.insertAdjacentHTML('beforeend','<circle r="'+5/zoom+'" fill="#e35008"  cx="' +firstPoint[0]+'" cy="'+firstPoint[1]+'"/>')
@@ -712,6 +798,11 @@ function drawFloor(){
  svg.onpointermove=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());line.setAttribute('d','M'+firstPoint.join(' ')+'L'+p.x+' '+p.y)}
  }
  if(drawing){svg.onclick=e=>{let pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());pickPoint([pt.x,pt.y])};return}
+ if(pickInk&&layer){
+ svg.style.cursor='crosshair'
+ el('planStatus').innerHTML='Visez le bord coloré de la gaine pour masquer ou réafficher sa couleur. '+btn('Terminer','togglePick()')
+ svg.onclick=e=>chooseInk(svg,e);return
+ }
  bindPlan(svg);if(tracing)return
  svg.onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.node)choose(+e.target.dataset.node)}
  svg.onpointerdown=e=>{
@@ -857,7 +948,7 @@ function library(){
  return '<div class=split><section><h2>'+icon(4)+'Composants de l’affaire</h2>'+table(['Modèle','Section mm','m³/h','Favori'],d.lib.map((v,j)=>[btn(esc(v.name),'libIndex='+j+';show(4)'),dimension(v),v.flow??'—',btn(v.favorite?'★':'☆','favorite('+j+')')]))+'</section><section><h2>'+esc(a.name)+'</h2><p>'+esc(a.ref||'Référence à renseigner')+'</p><h3>Atténuation par octave '+(a.linear?'(dB/m)':'(dB)')+'</h3>'+chart(a.linear?a.rate:a.loss)+'<br>'+btn('Ajouter après la sélection','reuse('+libIndex+')')+' '+btn('Retirer','removeItem(2,'+libIndex+')')+'</section></div>'
 }
 
-function show(i=tab){
+function show(i=tab){if(i!==1||!planMode)pickInk=false;
 const previous=el('plan'),sx=previous?.scrollLeft||0,sy=previous?.scrollTop||0
 if(i!==1||!planMode)tracing=false;drawing=0;firstPoint=null;if(i!==tab)window.scrollTo(0,0);
 tab=i;dimensionNetwork();el('nav').innerHTML=pages.map((t,j)=>'<button class="'+(i==j?'active':'')+'" onclick="show('+j+')">'+icon(j)+t+'</button>').join('')
@@ -912,7 +1003,7 @@ function downloadText(filename,mime,content){
 function exportCSV(){
  const r=compute(d)
  if(r.warnings.length||d.parts.some(a=>a.flow<=0||!area(a))||r.levels.some(v=>!Number.isFinite(v)))return alert('Compléter les spectres, débits et diamètres et vérifier les répartitions avant export.')
- const rows=[['AcoustiFlow 0.9','SIMULATION NON VALIDÉE',d.name,d.rev],['Nœud','Amont','Composant','Débit m³/h','Section mm','Longueur 2D m','Vitesse m/s','Puissance %',...F.map(f=>'Lw '+f+' Hz'),'LwA','Origine','Référence']]
+ const rows=[['AcoustiFlow 0.10','SIMULATION NON VALIDÉE',d.name,d.rev],['Nœud','Amont','Composant','Débit m³/h','Section mm','Longueur 2D m','Vitesse m/s','Puissance %',...F.map(f=>'Lw '+f+' Hz'),'LwA','Origine','Référence']]
  r.values.forEach((v,i)=>{
  const a=d.parts[i-1]
  rows.push([i,a?.parent??'',a?.name??'Ventilateur',a?.flow??'',a?dimension(a):'',a?metres(lengthM(d,i)):'',a?fmt(speed(a)):'',a&&r.c[a.parent].length>1?a.share:100,...v.map(fmt),fmt(r.levels[i]),(a||d).origin||'À documenter',(a||d).ref||''])
@@ -938,6 +1029,7 @@ function valid(p){
 const str=v=>typeof v=='string'&&v.trim()&&v.length<=80,num=(v,a=-150,b=180)=>v===null||Number.isFinite(v)&&v>=a&&v<=b,arr=(v,f,n=8)=>Array.isArray(v)&&v.length===n&&v.every(x=>f(x)),loc=a=>num(a.r,.1,10000)&&num(a.q,.01,100),parts=a=>Array.isArray(a)&&a.length<=500&&a.every(v=>str(v.name)&&arr(v.loss,x=>num(x,0))&&arr(v.noise,x=>x===null||num(x))&&num(v.dia,1,10000)&&num(v.flow,0,1e6))
 if(p.mpp!==undefined&&(!Number.isFinite(p.mpp)||p.mpp<=0||p.mpp>20000))return false
 if(!num(p.rough??null,0,10)||!num(p.density??null,.1,5)||!num(p.viscosity??null,1,100)||![...p.parts,...p.lib].every(a=>['extra','zeta','drop'].every(k=>num(a[k]??null,0,1e5))))return false
+if(p.planColors!==undefined&&!arr(p.planColors,x=>x===null||Number.isInteger(x)&&x>=0&&x<13,nets.length))return false
 if(p.symbolSize!==undefined&&![.08,.18,.42,.75].includes(p.symbolSize))return false
 const meta=a=>['linear','vertical','rect'].every(k=>a[k]===undefined||typeof a[k]==='boolean')&&[a.w,a.h].every(v=>v===undefined||num(v,1,10000))&&(!a.linear&&a.rate===undefined||arr(a.rate,v=>num(v,0)))&&(a.via===undefined||Array.isArray(a.via)&&a.via.length<=1500&&a.via.every(pt=>arr(pt,v=>Number.isFinite(v)&&v>=0&&v<65000,2)))&&(a.xy===undefined||arr(a.xy,n=>Number.isFinite(n)&&n>=0&&n<=60000,2))&&(a.ref===undefined||typeof a.ref==='string'&&a.ref.length<=80)&&(a.origin===undefined||['À documenter','Exemple fictif','Saisie manuelle','Fiche fabricant','Mesure','Estimation'].includes(a.origin))
 if(['city','building','env','work','system'].some(k=>p[k]!==undefined&&typeof p[k]!=='string')||(p.rooms!==undefined&&!Array.isArray(p.rooms))||!(p.rooms||[]).every(r=>str(r.label)&&str(r.id)&&str(r.use))||!num(p.custom??null,.1,60)||!num(p.durDay??null,.001,900)||!num(p.durNight??null,.001,540))return false

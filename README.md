@@ -1,4 +1,4 @@
-# AcoustiFlow 0.9
+# AcoustiFlow 0.10
 
 [Ouvrir le prototype](https://zytay1.github.io/AcoustiFlow/)
 
@@ -39,7 +39,7 @@ Une source VMC, branches sans boucle, gaines circulaires ou rectangulaires pour 
 
 La CAO complète, les traitements de pièce, la cartographie, les catalogues vérifiés, les comptes, le stockage distant, les imports DWG, l’IA, les rapports et la conformité normative restent à développer. Le fichier CSV ne remplace pas un classeur de calcul.
 
-## Dessiner un réseau avec la version 0.9
+## Dessiner un réseau avec la version 0.10
 
 Dans Réseau VMC, choisir Plan 2D et charger éventuellement une page de PDF. Le navigateur télécharge PDF.js puis traite le plan localement. Étalonner avec une distance connue. Choisir la couleur du réseau et activer Tracer en continu. Cliquer pour prolonger le tracé orthogonal. Cliquer sur une liaison pour insérer un té et repartir de celui-ci. Échap termine le tracé.
 
@@ -76,3 +76,11 @@ Utiliser Ctrl+Z pour annuler et Ctrl+Y pour rétablir dans le dessin. Les superp
 4. En mode automatique, affecter les débits aux terminaux. Le logiciel recalcule les gaines en amont selon les paramètres du projet. En mode manuel, une valeur peut aussi être appliquée directement à une gaine.
 
 La lecture des annotations ne reconstruit pas les connexions. Les scans, les textes convertis en tracés et les unités réparties sur plusieurs blocs peuvent ne donner aucun résultat. Les spectres acoustiques, les pertes des accessoires et les données de référence restent à documenter.
+
+## Couleurs du plan
+
+Après import d’un PDF ou d’une image, ouvrir Couleurs du plan. Cocher les familles de couleurs à conserver ou activer Sélection sur le plan et cliquer sur un bord de gaine. Échap quitte cette sélection. Tout afficher rétablit le fond original.
+
+Le magenta suggère le soufflage et le saumon l’extraction VMC. Vérifier la légende de chaque chantier. Tracer applique la couleur au type choisi pour toute l’affaire et active le dessin continu. Cette association est enregistrée avec l’affaire. Le fond et les filtres visuels restent temporaires.
+
+Les filtres portent sur les pixels colorés, y compris les annotations et les autres lots de même teinte. Le noir et le gris restent visibles. Le masquage ne supprime aucun élément du calcul. Les connexions, les débits sans unité et les chiffres convertis en tracés demandent encore une vérification manuelle.

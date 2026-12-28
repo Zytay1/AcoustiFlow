@@ -1,4 +1,4 @@
-# AcoustiFlow 0.5
+# AcoustiFlow 0.6
 
 [Ouvrir le prototype](https://zytay1.github.io/AcoustiFlow/)
 
@@ -13,9 +13,21 @@ Pré-étude indicative en français. Aucune validation pour une étude d’exéc
 5. Pour les groupes extérieurs, renseigner les puissances jour et nuit, Q et les distances. Ajouter les récepteurs dans Extérieur et renseigner les résiduels. Un seul rejet VMC peut être inclus à la fois.
 6. Conserver un indice sur ce navigateur ou télécharger un fichier .acoustiflow. La copie de récupération est locale, unique et non chiffrée. Conserver une sauvegarde séparée. Les composants favoris sont propres à chaque affaire.
 
+## Modifier un réseau et présélectionner les gaines
+
+Sélectionner la liaison ou l’élément situé juste en aval de l’emplacement voulu. Choisir le composant puis « Insérer avant ». Le réseau aval est conservé. Renseigner les pertes et vérifier les longueurs après division du tracé.
+
+Dans une nouvelle affaire, les sections automatiques sont actives. Pour les anciennes affaires, les activer dans Réseau VMC. Renseigner chaque débit terminal sur une bouche ou un diffuseur et l’associer à sa pièce. Le débit de chaque branche est la somme sans foisonnement. Les dimensions des terminaux restent celles à renseigner selon les matériels.
+
+En logement collectif simple flux autoréglable, choisir la position de chaque tronçon selon le [guide Cegibat](https://cegibat.grdf.fr/sites/default/files/assets/Cegibat-aide-memoirem-ventilation-mecanique-dtu-683.pdf). Sans position, la présélection prend 4 m/s par hypothèse. Pour les autres profils, saisir la vitesse du projet. Les diamètres proposés et les rectangles par pas de 25 mm ne garantissent pas la disponibilité commerciale. Vérifier pressions, pertes linéiques, bruit et conditions du marché.
+
+## Contexte acoustique
+
+Les repères intérieurs sont conditionnels pour la ventilation mécanique des logements neufs concernés par [l’article 6](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006831794). Les informations géographiques sont descriptives. Aucun arrêté local n’est recherché automatiquement. Le module extérieur permet de simuler le critère global de l’article R. 1336-7 selon la période et la durée cumulée renseignée, sous réserve de son applicabilité. Les colonnes de cibles sont des repères calculés et ne valent pas constat de conformité.
+
 ## Mesurer un réseau
 
-Dans Réseau VMC, ouvrir le plan 2D et charger une image PNG ou JPEG. Cliquer sur Étalonner, choisir les deux extrémités d’une cote connue et saisir sa valeur en mètres. Utiliser une cote longue et vérifier une seconde distance. L’échelle reste attachée au projet. La réinitialiser si le fond change et rouvrir le même fichier image après import.
+Dans Réseau VMC, ouvrir le plan 2D et charger une image PNG, JPEG ou un PDF (choisir une page si demandé). Cliquer sur Étalonner, choisir les deux extrémités d’une cote connue et saisir sa valeur en mètres. Utiliser une cote longue et vérifier une seconde distance. PDF.js 4.10.38 est chargé à la demande depuis jsDelivr avec contrôle d’intégrité. Le navigateur traite le fichier localement. L’échelle reste attachée au projet. La réinitialiser si le fond change et rouvrir le même fichier image après import.
 
 Placer les symboles aux emplacements réels avant de mesurer. Les positions automatiques initiales sont arbitraires. La longueur est celle de la liaison depuis le centre du symbole amont, en suivant les segments orthogonaux et les points de passage. Elle exclut les dénivelés. « Inverser le coude » permute les axes du tracé. Un coude graphique ne crée pas de perte singulière automatique.
 

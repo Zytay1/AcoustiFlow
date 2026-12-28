@@ -1,17 +1,17 @@
-# AcoustiFlow 0.3
+# AcoustiFlow 0.4
 
 [Ouvrir le prototype](https://zytay1.github.io/AcoustiFlow/)
 
 Pré-étude indicative en français. Aucune validation pour une étude d’exécution. Le dépôt est public. Ne jamais y déposer de plans, de fiches privées ou d’affaires.
 
-## Essai guidé
+## Démarrer une étude
 
-1. Dans Réseau VMC, cliquer sur le ventilateur pour remplacer les puissances non pondérées par octave. Le chemin de démonstration est fictif.
-2. Cliquer sur la gaine 1 puis sur « + Diffuseur » pour ajouter une seconde branche en parallèle du silencieux. Saisir sur chacune des deux branches 250 m³/h et 50 % pour cet exemple. Le partage de puissance est une hypothèse explicite indépendante du débit. Saisir des pertes qui ne comptent pas deux fois ce partage.
-3. Sélectionner chaque composant et renseigner ses pertes et puissances de bruit propre en sortie. Un zéro initial n’est pas une donnée fabricant. Un bruit propre vide est négligé. Documenter les sources. Exporter le schéma en SVG si nécessaire.
-4. Dans Climatisation, renseigner LwA de jour et de nuit, Q et distance. Dans Extérieur, ajouter des récepteurs et corriger les distances et résiduels recopiés. Un seul rejet VMC peut être inclus à la fois. Choisir la bonne sortie.
-5. Dans Résultats, dérouler les chemins et exporter en CSV UTF-8 séparé par des points-virgules. Les niveaux en gaine sont des puissances, pas des pressions dans une pièce.
-6. Conserver un indice dans le navigateur ou télécharger une copie .acoustiflow. Les anciens projets linéaires sont lus comme une chaîne. Les données restent locales, sans chiffrement. Éviter les postes partagés et conserver des sauvegardes distinctes.
+1. Cliquer sur Nouvelle affaire et renseigner le nom et l’indice. Au démarrage, aucune affaire n’est chargée. Les copies locales existantes restent accessibles dans Affaires récentes.
+2. Dans Réseau VMC, renseigner la source en dB par octave. Sélectionner un élément et ajouter ses composants en aval. Pour une dérivation, indiquer les parts de puissance sur chaque branche, pour un total de 100 %. Ne pas déduire deux fois cette répartition dans les pertes.
+3. Déplacer les symboles en vue Plan 2D. Le fond PNG ou JPEG est local et temporaire. Les positions des éléments sont enregistrées dans le projet, sans l’image. Le schéma SVG exporté ne contient pas le fond de plan.
+4. Saisir les données de chaque composant et leur origine. Une perte manquante suspend le calcul de la bande concernée. Laisser le bruit propre vide uniquement lorsqu’il est négligeable.
+5. Pour les groupes extérieurs, renseigner les puissances jour et nuit, Q et les distances. Ajouter les récepteurs dans Extérieur et renseigner les résiduels. Un seul rejet VMC peut être inclus à la fois.
+6. Conserver un indice sur ce navigateur ou télécharger un fichier .acoustiflow. La copie de récupération est locale, unique et non chiffrée. Conserver une sauvegarde séparée. Les composants favoris sont propres à chaque affaire.
 
 ## Hypothèses et limites
 

@@ -1,8 +1,16 @@
-# AcoustiFlow 0.11
+# AcoustiFlow 0.12
 
 [Ouvrir le prototype](https://zytay1.github.io/AcoustiFlow/)
 
 Pré-étude indicative en français. Aucune validation pour une étude d’exécution. Le dépôt est public. Ne jamais y déposer de plans, de fiches privées ou d’affaires.
+
+## Choisir une méthode de travail
+
+Dans Réseau VMC, trois vues partagent la même affaire.
+
+- **Dessin 2D** permet de tracer et de déposer des accessoires. Un terminal déposé directement sur le dernier point libre d’une gaine tracée en continu remplace ce point. Les informations de calcul se trouvent dans Propriétés. Les options de style et l’étalonnage se trouvent sous Affichage et tracé.
+- **Import de plan** charge un fond local. Les couleurs et les annotations compatibles facilitent le relevé. La reconstruction des raccordements reste manuelle.
+- **Tableau** permet de sélectionner un départ, d’ajouter des équipements et de saisir des longueurs et des débits. Une longueur saisie prime sur celle du plan, même après déplacement. Effacer la cellule pour reprendre la mesure sur le plan étalonné. Une insertion sur une longueur saisie répartit celle-ci entre les deux tronçons. Vérifier la répartition des longueurs et des pertes après l’opération.
 
 ## Démarrer une étude
 
@@ -21,7 +29,7 @@ Dans une nouvelle affaire, les sections automatiques sont actives. Pour les anci
 
 En logement collectif simple flux autoréglable, choisir la position de chaque tronçon selon le [guide Cegibat](https://cegibat.grdf.fr/sites/default/files/assets/Cegibat-aide-memoirem-ventilation-mecanique-dtu-683.pdf). Sans position, la présélection prend 4 m/s par hypothèse. Pour les autres profils, une vitesse cible vide utilise 4 m/s comme hypothèse modifiable de préétude sans valeur normative. Les diamètres proposés et les rectangles par pas de 25 mm ne garantissent pas la disponibilité commerciale. Vérifier pressions, pertes linéiques, bruit et conditions du marché.
 
-Le bandeau au-dessus du plan affiche le débit connu pendant le dessin. Une branche ouverte ou sans débit suspend le dimensionnement de ses tronçons communs. Sélectionner la bouche ou le diffuseur et saisir le débit dans le bandeau. Les débits renseignés restent indépendants des spectres acoustiques.
+Le panneau des propriétés affiche le débit connu pendant le dessin. Une branche ouverte ou sans débit suspend le dimensionnement de ses tronçons communs. Sélectionner la bouche ou le diffuseur et saisir le débit dans le bandeau. Les débits renseignés restent indépendants des spectres acoustiques.
 
 Les anciennes affaires en sections manuelles dont les débits sont déjà équilibrés cumulent automatiquement les débits après modification des terminaux, sans modifier les diamètres relevés. Pour les autres, ouvrir « Sections automatiques » et activer le cumul des débits si pertinent. Le changement de mode peut remplacer les débits saisis sur les tronçons intermédiaires.
 
@@ -43,7 +51,7 @@ Une source VMC, branches sans boucle, gaines circulaires ou rectangulaires pour 
 
 La CAO complète, les traitements de pièce, la cartographie, les catalogues vérifiés, les comptes, le stockage distant, les imports DWG, l’IA, les rapports et la conformité normative restent à développer. Le fichier CSV ne remplace pas un classeur de calcul.
 
-## Dessiner un réseau avec la version 0.11
+## Dessiner un réseau avec la version 0.12
 
 Dans Réseau VMC, choisir Plan 2D et charger éventuellement une page de PDF. Le navigateur télécharge PDF.js puis traite le plan localement. Étalonner avec une distance connue. Choisir la couleur du réseau et activer Tracer en continu. Cliquer pour prolonger le tracé orthogonal. Cliquer sur une liaison pour insérer un té et repartir de celui-ci. Échap termine le tracé.
 

@@ -1,4 +1,4 @@
-# AcoustiFlow 0.8
+# AcoustiFlow 0.9
 
 [Ouvrir le prototype](https://zytay1.github.io/AcoustiFlow/)
 
@@ -39,7 +39,7 @@ Une source VMC, branches sans boucle, gaines circulaires ou rectangulaires pour 
 
 La CAO complète, les traitements de pièce, la cartographie, les catalogues vérifiés, les comptes, le stockage distant, les imports DWG, l’IA, les rapports et la conformité normative restent à développer. Le fichier CSV ne remplace pas un classeur de calcul.
 
-## Dessiner un réseau avec la version 0.8
+## Dessiner un réseau avec la version 0.9
 
 Dans Réseau VMC, choisir Plan 2D et charger éventuellement une page de PDF. Le navigateur télécharge PDF.js puis traite le plan localement. Étalonner avec une distance connue. Choisir la couleur du réseau et activer Tracer en continu. Cliquer pour prolonger le tracé orthogonal. Cliquer sur une liaison pour insérer un té et repartir de celui-ci. Échap termine le tracé.
 
@@ -61,3 +61,18 @@ Saisir les pertes locales au débit étudié en Pa ou indiquer un coefficient ba
 4. Glisser sur le fond hors mode de tracé, ou maintenir le bouton central de la souris. Pendant le déplacement d’un symbole, Alt désactive l’alignement sur ses voisins.
 
 Les nouveaux accessoires sont positionnés relativement à leur parent. Pour reprendre un ancien dessin, Simplifier les tracés supprime les points de passage sur l’ensemble du réseau et recalcule les angles en gardant les symboles en place. Contrôler les longueurs et les pertes après cette opération. Annuler permet de revenir immédiatement au dessin précédent.
+
+## Dessin sur fond de plan
+
+Le réglage Symboles fixe leur taille dans les coordonnées du plan. Cette préférence est enregistrée dans le projet et ne change ni les sections ni les longueurs. Choisir Petits ou Micro pour un plan dense. Les étiquettes automatiques s’effacent lorsque l’espace manque. Choisir Sélection ou Masquées pour lire les annotations du fond. Le curseur d’opacité agit sur l’image uniquement.
+
+Utiliser Ctrl+Z pour annuler et Ctrl+Y pour rétablir dans le dessin. Les superpositions de symboles sont contrôlées pendant le déplacement et le tracé. Vérifier les croisements de gaines et les dérivations dans le tableau du réseau.
+
+## Repères PDF
+
+1. Charger la page d’un PDF avec texte sélectionnable. La détection travaille localement sur la page affichée, dans la limite de 1 000 repères.
+2. Tracer le réseau et sélectionner le symbole à renseigner. Ouvrir Repères PDF, choisir une valeur et utiliser Localiser pour vérifier son contexte. Le cercle indique le début du bloc de texte.
+3. Vérifier le sens, les unités et le rattachement avant de confirmer l’affectation. Les dimensions sont interprétées en mm. Les mentions DN doivent être vérifiées avant utilisation comme diamètre intérieur. Des dimensions de locaux ou de menuiseries peuvent apparaître dans les propositions.
+4. En mode automatique, affecter les débits aux terminaux. Le logiciel recalcule les gaines en amont selon les paramètres du projet. En mode manuel, une valeur peut aussi être appliquée directement à une gaine.
+
+La lecture des annotations ne reconstruit pas les connexions. Les scans, les textes convertis en tracés et les unités réparties sur plusieurs blocs peuvent ne donner aucun résultat. Les spectres acoustiques, les pertes des accessoires et les données de référence restent à documenter.

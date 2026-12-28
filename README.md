@@ -1,4 +1,4 @@
-# AcoustiFlow 0.7
+# AcoustiFlow 0.8
 
 [Ouvrir le prototype](https://zytay1.github.io/AcoustiFlow/)
 
@@ -39,7 +39,7 @@ Une source VMC, branches sans boucle, gaines circulaires ou rectangulaires pour 
 
 La CAO complète, les traitements de pièce, la cartographie, les catalogues vérifiés, les comptes, le stockage distant, les imports DWG, l’IA, les rapports et la conformité normative restent à développer. Le fichier CSV ne remplace pas un classeur de calcul.
 
-## Dessiner un réseau avec la version 0.7
+## Dessiner un réseau avec la version 0.8
 
 Dans Réseau VMC, choisir Plan 2D et charger éventuellement une page de PDF. Le navigateur télécharge PDF.js puis traite le plan localement. Étalonner avec une distance connue. Choisir la couleur du réseau et activer Tracer en continu. Cliquer pour prolonger le tracé orthogonal. Cliquer sur une liaison pour insérer un té et repartir de celui-ci. Échap termine le tracé.
 
@@ -52,3 +52,12 @@ Renseigner les débits terminaux puis contrôler les vitesses de dimensionnement
 Le calcul utilise les longueurs 2D, le diamètre hydraulique, la rugosité saisie et les propriétés de l’air modifiables. La méthode de Darcy–Weisbach avec Colebrook est limitée ici aux conduits rigides en régime turbulent établi. Les sections rectangulaires donnent une approximation. Voir [ASHRAE, Duct Design](https://handbook.ashrae.org/handbooks/f17/si/F17_Ch21/f17_ch21_si.aspx).
 
 Saisir les pertes locales au débit étudié en Pa ou indiquer un coefficient basé sur la vitesse entrante. Pour les tés, répartir les pertes entre le té et les compléments des branches sans double compte. Justifier chaque zéro. Le chemin le plus résistant apparaît lorsque toutes les branches sont renseignées. Vérifier à nouveau les données fabricant après changement de débit.
+
+## Échelle et navigation dans le plan 2D
+
+1. Choisir une cote connue sur le fond de plan, de préférence longue et lisible. Cliquer sur Étalonner puis sur les deux extrémités de la cote.
+2. Entrer la longueur réelle en mètres. Pour une cote de 3 500 mm, saisir 3,50. Vérifier la longueur sur une seconde cote. Refaire le réglage si le fond change de taille.
+3. Utiliser la molette au-dessus du détail à examiner ou les boutons − et ＋. Le zoom change la vue sans modifier les dimensions du projet. Le pourcentage rétablit le zoom à 100 %. Cadrer affiche l’ensemble.
+4. Glisser sur le fond hors mode de tracé, ou maintenir le bouton central de la souris. Pendant le déplacement d’un symbole, Alt désactive l’alignement sur ses voisins.
+
+Les nouveaux accessoires sont positionnés relativement à leur parent. Pour reprendre un ancien dessin, Simplifier les tracés supprime les points de passage sur l’ensemble du réseau et recalcule les angles en gardant les symboles en place. Contrôler les longueurs et les pertes après cette opération. Annuler permet de revenir immédiatement au dessin précédent.

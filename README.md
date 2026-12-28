@@ -1,4 +1,4 @@
-# AcoustiFlow 0.12
+# AcoustiFlow 0.13
 
 [Ouvrir le prototype](https://zytay1.github.io/AcoustiFlow/)
 
@@ -49,9 +49,9 @@ Choisir une section circulaire ou rectangulaire. La vitesse découle du débit e
 
 Une source VMC, branches sans boucle, gaines circulaires ou rectangulaires pour la vitesse, parts identiques à toutes les octaves. La bibliothèque est propre au projet. Les types des accessoires ne déterminent pas automatiquement leurs pertes. La simulation extérieure suppose des sources ponctuelles indépendantes en champ lointain sans écran ni météo. Les expressions sont décrites dans l’aide de l’application.
 
-La CAO complète, les traitements de pièce, la cartographie, les catalogues vérifiés, les comptes, le stockage distant, les imports DWG, l’IA, les rapports et la conformité normative restent à développer. Le fichier CSV ne remplace pas un classeur de calcul.
+La CAO complète, les traitements de pièce, la cartographie, les catalogues exhaustifs, les comptes, le stockage distant, les imports DWG, l’IA, les rapports et la conformité normative restent à développer. Le fichier CSV ne remplace pas un classeur de calcul.
 
-## Dessiner un réseau avec la version 0.12
+## Dessiner un réseau avec la version 0.13
 
 Dans Réseau VMC, choisir Plan 2D et charger éventuellement une page de PDF. Le navigateur télécharge PDF.js puis traite le plan localement. Étalonner avec une distance connue. Choisir la couleur du réseau et activer Tracer en continu. Cliquer pour prolonger le tracé orthogonal. Cliquer sur une liaison pour insérer un té et repartir de celui-ci. Échap termine le tracé.
 
@@ -96,3 +96,26 @@ Après import d’un PDF ou d’une image, ouvrir Couleurs du plan. Cocher les f
 Le magenta suggère le soufflage et le saumon l’extraction VMC. Vérifier la légende de chaque chantier. Tracer applique la couleur au type choisi pour toute l’affaire et active le dessin continu. Cette association est enregistrée avec l’affaire. Le fond et les filtres visuels restent temporaires.
 
 Les filtres portent sur les pixels colorés, y compris les annotations et les autres lots de même teinte. Le noir et le gris restent visibles. Le masquage ne supprime aucun élément du calcul. Les connexions, les débits sans unité et les chiffres convertis en tracés demandent encore une vérification manuelle.
+
+## Diamètres et réductions
+
+Le calcul circulaire automatique utilise les diamètres du [conduit SR Lindab France](https://www.lindab.fr/Produits/ventilation/safe/conduits-spirales-rigides---galva/sr/) de 125 à 1 600 mm. Il retient le premier diamètre suffisant pour la vitesse cible. Les diamètres manuels et les raccordements imposés restent distincts de cette présélection.
+
+Entre deux éléments circulaires de diamètres différents, la transition est intégrée à la liaison. Elle ne modifie ni les numéros des composants ni la longueur du tracé. Son symbole indique le sens des sections depuis le ventilateur. Une réduction manuelle adjacente évite le doublon. Les transformations rectangulaires et mixtes restent à étudier séparément.
+
+Cliquer sur la transition pour saisir son atténuation par octave et sa perte de charge. Les valeurs sont liées aux deux diamètres. Vérifier la validité des données après chaque changement de débit. Si un raccord complet est déjà pris en compte, éviter les doubles comptes et justifier chaque zéro.
+
+## Contrôle acoustique
+
+Ouvrir Acoustique dans les propriétés ou consulter Résultats. Cliquer sur un point à vérifier pour atteindre les champs surlignés. Les huit bandes de 63 Hz à 8 kHz attendent des puissances non pondérées pour le ventilateur, des pertes par insertion pour les composants et, si nécessaire, les puissances de bruit propre au point de fonctionnement. Une perte linéique nécessite une longueur. Le bruit propre laissé vide est négligé. Les pertes de charge en Pa sont indépendantes des atténuations en dB. Le niveau en gaine ne suffit pas pour conclure sur le bruit dans la pièce.
+
+## Sélection de références fabricants
+
+Dans Bibliothèque ou les propriétés d’une bouche ou d’un silencieux, filtrer par marque, gamme, diamètre ou longueur. Vérifier le modèle dans la fiche liée avant application. Le débit, le réglage, la pression, la géométrie et les conditions de montage doivent correspondre à l’étude.
+
+- [Lindab SLU](https://itsolution.lindab.com/LindabWebProductsDoc/PDF/Documentation/ADS/fr/Technical/slu.pdf) • 36 variantes de silencieux, isolant 50 ou 100 mm.
+- [VIM SIL VMC et SIL VMC AL](https://www.vim.fr/download/files/documentation/CP-SIL-VMC-SIL-VMC-AL.pdf) • 22 variantes en acier galvanisé ou aluminium.
+- [Lindab KSU](https://itsolution.lindab.com/LindabWebProductsDoc/PDF/Documentation/ADS/fr/Technical/ksu.pdf) et [KI](https://itsolution.lindab.com/lindabwebproductsdoc/pdf/documentation/ads/fr/technical/ki.pdf) • 3 bouches d’extraction et 9 configurations de soufflage en conduit.
+- [VIM ALIZÉ AUTO](https://www.vim.fr/download/files/documentation/CT-ALIZE.pdf) • 8 débits simples en Ø125. Les [références sans manchette](https://www.vim.fr/download/files/documentation/CP-ALIZE.pdf) sont associées aux débits nominaux. Les puissances globales disponibles pour 15 et 30 m³/h sont indicatives selon la pression. Elles ne remplissent aucune bande d’octave.
+
+Les données sont intégrées localement. Les liens permettent de contrôler les éditions et les références. Les fiches ne remplacent pas la sélection fabricant au point de fonctionnement.

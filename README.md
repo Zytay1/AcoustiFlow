@@ -1,4 +1,4 @@
-# AcoustiFlow 0.6
+# AcoustiFlow 0.7
 
 [Ouvrir le prototype](https://zytay1.github.io/AcoustiFlow/)
 
@@ -8,7 +8,7 @@ Pré-étude indicative en français. Aucune validation pour une étude d’exéc
 
 1. Cliquer sur Nouvelle affaire et renseigner le nom et l’indice. Au démarrage, aucune affaire n’est chargée. Les copies locales existantes restent accessibles dans Affaires récentes.
 2. Dans Réseau VMC, renseigner la source en dB par octave. Sélectionner un élément et ajouter ses composants en aval. Pour une dérivation, indiquer les parts de puissance sur chaque branche, pour un total de 100 %. Ne pas déduire deux fois cette répartition dans les pertes.
-3. Déplacer les symboles en vue Plan 2D. Le fond PNG ou JPEG est local et temporaire. Les positions des éléments sont enregistrées dans le projet, sans l’image. Le schéma SVG exporté ne contient pas le fond de plan.
+3. Déplacer les symboles en vue Plan 2D. Le fond PDF (une page au choix), PNG ou JPEG est local et temporaire. Les positions des éléments sont enregistrées dans le projet, sans l’image. Le schéma SVG exporté ne contient pas le fond de plan.
 4. Saisir les données de chaque composant et leur origine. Une perte manquante suspend le calcul de la bande concernée. Laisser le bruit propre vide uniquement lorsqu’il est négligeable.
 5. Pour les groupes extérieurs, renseigner les puissances jour et nuit, Q et les distances. Ajouter les récepteurs dans Extérieur et renseigner les résiduels. Un seul rejet VMC peut être inclus à la fois.
 6. Conserver un indice sur ce navigateur ou télécharger un fichier .acoustiflow. La copie de récupération est locale, unique et non chiffrée. Conserver une sauvegarde séparée. Les composants favoris sont propres à chaque affaire.
@@ -37,4 +37,18 @@ Choisir une section circulaire ou rectangulaire. La vitesse découle du débit e
 
 Une source VMC, branches sans boucle, gaines circulaires ou rectangulaires pour la vitesse, parts identiques à toutes les octaves. La bibliothèque est propre au projet. Les types des accessoires ne déterminent pas automatiquement leurs pertes. La simulation extérieure suppose des sources ponctuelles indépendantes en champ lointain sans écran ni météo. Les expressions sont décrites dans l’aide de l’application.
 
-La CAO à l’échelle, les traitements de pièce, la cartographie, les catalogues vérifiés, les comptes, le stockage distant, les imports de plans, l’IA, les rapports et la conformité normative restent à développer. Le fichier CSV ne remplace pas un classeur de calcul.
+La CAO complète, les traitements de pièce, la cartographie, les catalogues vérifiés, les comptes, le stockage distant, les imports DWG, l’IA, les rapports et la conformité normative restent à développer. Le fichier CSV ne remplace pas un classeur de calcul.
+
+## Dessiner un réseau avec la version 0.7
+
+Dans Réseau VMC, choisir Plan 2D et charger éventuellement une page de PDF. Le navigateur télécharge PDF.js puis traite le plan localement. Étalonner avec une distance connue. Choisir la couleur du réseau et activer Tracer en continu. Cliquer pour prolonger le tracé orthogonal. Cliquer sur une liaison pour insérer un té et repartir de celui-ci. Échap termine le tracé.
+
+Sur ordinateur, glisser un silencieux directement sur la gaine à diviser. Pour une pose au milieu, sélectionner le symbole aval et choisir Insérer avant. Vérifier les atténuations sur les deux nouvelles longueurs. Déposer les bouches et diffuseurs en zone libre depuis le départ sélectionné.
+
+Renseigner les débits terminaux puis contrôler les vitesses de dimensionnement. Hors du profil collectif simple flux autoréglable documenté dans l’application, préciser les vitesses du projet. Largeur réelle représente le diamètre ou la largeur en plan après étalonnage. Les couleurs servent au repérage sur une même arborescence.
+
+## Pertes de charge
+
+Le calcul utilise les longueurs 2D, le diamètre hydraulique, la rugosité saisie et les propriétés de l’air modifiables. La méthode de Darcy–Weisbach avec Colebrook est limitée ici aux conduits rigides en régime turbulent établi. Les sections rectangulaires donnent une approximation. Voir [ASHRAE, Duct Design](https://handbook.ashrae.org/handbooks/f17/si/F17_Ch21/f17_ch21_si.aspx).
+
+Saisir les pertes locales au débit étudié en Pa ou indiquer un coefficient basé sur la vitesse entrante. Pour les tés, répartir les pertes entre le té et les compléments des branches sans double compte. Justifier chaque zéro. Le chemin le plus résistant apparaît lorsque toutes les branches sont renseignées. Vérifier à nouveau les données fabricant après changement de débit.

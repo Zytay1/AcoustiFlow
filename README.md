@@ -1,19 +1,30 @@
-# AcoustiFlow 0.18
+# AcoustiFlow 0.19
 
 [Ouvrir le prototype](https://zytay1.github.io/AcoustiFlow/)
 
 Pré-étude indicative en français. Aucune validation pour une étude d’exécution. Le dépôt est public. Ne jamais y déposer de plans, de fiches privées ou d’affaires.
 
-## Pièce 3D · première étape
+## Étude complète · version 0.19
 
-Ouvrir **Pièce 3D** depuis l’accueil ou la barre de navigation. Le dessin démarre vide. Le sélecteur de local regroupe les libellés bâtiment, étage et pièce. Les locaux de ce module sont indépendants du réseau VMC et de Pièce seule.
+Créer une affaire et choisir **Étude complète**, **Réseau seul** ou **Pièce seule**. La navigation comprend Accueil, Bâtiment, Réseaux CVC, Visualisation 3D, Acoustique, Environnement, Bibliothèque et Résultats. Les commandes de climatisation restent accessibles dans Réseaux CVC. La synchronisation spatiale concerne le réseau VMC.
+
+1. Dans Bâtiment, nommer chaque pièce, dessiner et fermer son contour puis saisir sa hauteur. Terminer toutes les pièces commencées avant de tracer le réseau. Indiquer le bâtiment, l’étage et l’altitude du plancher dans le même repère. Deux étages de noms différents à la même altitude apparaissent superposés. Les champs bâtiment et étage identiques partagent un fond PDF et un même repère. Calibrer chaque page à partir d’une distance connue. Utiliser des plans ayant la même origine et la même orientation. Aucune superposition automatique de plans décalés ou tournés.
+2. Les données d’absorption de Bâtiment alimentent l’étude complète. En cas de passage depuis une affaire en réseau seul, contrôler le calage des éléments et réaffecter manuellement les bouches aux locaux de Bâtiment. Les coordonnées réseau existantes sont conservées, avec l’échelle déjà définie ou 0,02 m par unité de dessin. Sauvegarder une copie avant migration.
+3. Dans Réseaux CVC, définir la hauteur de l’axe du ventilateur puis tracer. Chaque élément reprend initialement le niveau et la hauteur du parent. Ajuster les coordonnées dans Implantation 3D. Le plan affiché suit l’étage de l’élément sélectionné. Les autres niveaux apparaissent en gris. La liaison horizontale est tracée à la hauteur du parent, le dévoiement vertical au point aval. La longueur inclut la différence absolue d’altitude. Une longueur saisie au tableau remplace la longueur totale, dévoiement compris.
+4. Choisir explicitement le local de chaque bouche ou diffuseur dans Pièce desservie. Aucun déplacement ne change cette affectation. Une différence d’étage est signalée. La cohérence de la position à l’intérieur du local reste à vérifier par le concepteur.
+5. Dans Visualisation 3D, sélectionner un repère ou utiliser le menu des composants. Les modifications de X, Y, Z et du niveau sont communes au plan et à la vue en volume. Les sections connues sont représentées avec une épaisseur minimale de visibilité. Les repères des accessoires sont symboliques. Renseigner les trois dimensions constructeur dans Encombrement réel pour montrer leur enveloppe rectangulaire. La vue ne constitue pas un contrôle de collisions ou un plan de fabrication.
+6. Cliquer sur Calculer le réseau dans Réseaux CVC ou Résultats. En étude complète, corriger les alertes bloquantes, y compris les affectations, hauteurs et données acoustiques manquantes. Les modifications de l’affaire invalident les résultats. Les dimensions, affectations et coordonnées restent dans le fichier, les fonds PDF sont temporaires. Recharger et étalonner le même PDF par étage après réouverture.
+
+## Géométrie des locaux · Bâtiment
+
+Ouvrir **Bâtiment** depuis la barre de navigation. Le dessin démarre vide. Le sélecteur de local regroupe les libellés bâtiment, étage et pièce. En étude complète, ces locaux sont liés au réseau VMC. Pièce seule conserve ses propres données.
 
 1. Saisir longueur et largeur puis cliquer sur Créer le rectangle, ou choisir Tracé libre puis Tracer. Cliquer sur les sommets et revenir sur le premier pour fermer la pièce. Maintenir Maj pour aligner un segment. Les contours croisés et les murs de moins de 1 cm sont refusés au calcul.
 2. Sur un PDF, sélectionner une page, cliquer sur les deux extrémités d’une cote connue et saisir sa longueur réelle en mètres. Utiliser Tracer après étalonnage. La bibliothèque PDF est chargée en ligne. Le document est traité localement et le fond reste temporaire. Le fichier d’affaire conserve les coordonnées métriques du contour. Un nouvel import demande de remplacer le contour existant.
 3. Déplacer les poignées, zoomer avec la molette et faire glisser le fond pour recadrer. En tracé, maintenir Alt pour déplacer le fond. Le réglage du plafond incliné interpole la hauteur de gauche à droite selon l’axe X du plan. La vue en volume pivote par glissement.
 4. Valider le contour, puis saisir les coefficients d’absorption moyens pondérés par les surfaces pour les huit octaves ou une valeur commune explicitement choisie. Cliquer sur **Calculer le T60**. Une saisie incomplète bloque le résultat. Une modification invalide le résultat précédent.
 
-Cette première étape estime uniquement la réverbération en champ diffus selon Sabine, sans absorption atmosphérique. Les grandes irrégularités, les absorptions élevées ou très localisées limitent la validité de cette approche. Le volume est intégré pour une toiture plane, horizontale ou inclinée. Les surfaces sont brutes, hors ouvertures et mobilier. Pas encore de positionnement des équipements, de cartographie ni de certification acoustique dans cet onglet.
+Cette première étape estime uniquement la réverbération en champ diffus selon Sabine, sans absorption atmosphérique. Les grandes irrégularités, les absorptions élevées ou très localisées limitent la validité de cette approche. Le volume est intégré pour une toiture plane, horizontale ou inclinée. Les surfaces sont brutes, hors ouvertures et mobilier. La cartographie et la certification acoustique ne sont pas incluses.
 
 ## Régulateurs RDR et bouches BDOP · 0.17
 

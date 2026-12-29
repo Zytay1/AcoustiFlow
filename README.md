@@ -1,5 +1,15 @@
 # AcoustiFlow 0.20
 
+## Branche de revue A1–A3 et campagne 02
+
+Conserver les chemins relatifs de tous les scripts dans `src/acoustique/`, `src/aeraulique/` et `src/integration/`. L’ouverture du HTML seul ne suffit plus. Démarrage local avec `python -m http.server 8000 --bind 127.0.0.1` puis http://127.0.0.1:8000/. Les résultats restent des préétudes.
+
+- A1. Les intervalles en dB(A) supposent toute l’énergie pondérée A dans les huit bandes modélisées. Vérifier cette hypothèse ou demander un spectre. Ne pas interpréter une borne comme une preuve de conformité.
+- A2. Seul le résiduel est affiché en l’absence de source. L’arrêt jour ou nuit d’un groupe se déclare explicitement, un champ vide signifie que la donnée manque. Le niveau numérique 0 dB(A) reste une contribution.
+- A3. Utiliser 0 < α < 1 dans les huit bandes. Une ancienne valeur de 1 reste lisible et doit être corrigée avant calcul. Vérifier aussi la pertinence du champ diffus pour les locaux très absorbants.
+
+Contrôles depuis la racine avec Node récent et Python équipé de Playwright et Chromium. Exécuter `node --test tests/acoustique/*.test.js tests/integration/*.test.js` puis `python tests/integration/recette.py`. Pour la campagne 02, lancer aussi `python tests/integration/campagne02.py chromium` et `python tests/integration/impression.py chromium` avec Poppler. Les diagnostics diagnostic-*.js ciblent uniquement la base ade2271. Les scripts se terminant par -020.js diagnostiquent la copie historique uniquement.
+
 [Ouvrir le prototype](https://zytay1.github.io/AcoustiFlow/)
 
 Pré-étude indicative en français. Aucune validation pour une étude d’exécution. Le dépôt est public. Ne jamais y déposer de plans, de fiches privées ou d’affaires.
@@ -43,7 +53,7 @@ Cette première étape estime uniquement la réverbération en champ diffus selo
 - VIM 2025, p. 1410–1411. Les 196 niveaux tabulés à 50, 100, 150 et 200 Pa sont utilisés pour les RDR. La plage mécanique peut être plus large que les points acoustiques. Faute de tableau HP distinct, saisir la puissance globale documentée pour un RDR HP. Un registre générique accepte aussi une puissance globale.
 - Sélectionner Bouche puis VIM BDOP, préciser diamètre, débit, sens et nombre de déflecteurs fermés au soufflage. Reprise et extraction utilisent la colonne extraction sans déflecteur. Les 114 couples de pression et de puissance de la page 1387 alimentent les deux calculs. Quand le fabricant indique moins de 20 dB(A), la valeur de 20 est retenue comme borne haute au point documenté.
 - Interpolation linéaire de préétude entre points adjacents valides, sans extrapolation ni interpolation acoustique à partir des bornes. Une case absente ne vaut pas zéro. Un point inconnu pour ces références suspend le total en l’absence de saisie complémentaire.
-- Ordre de priorité acoustique des nouvelles références, du plus prioritaire au moins prioritaire — spectre par octave, LwA saisi pour le régime, valeur de catalogue. Les puissances globales sont ajoutées énergétiquement au total pondéré A, sans inventer d’octaves. Elles suivent le partage aux dérivations sans crédit d’atténuation aval, même en présence d’un silencieux. En pièce, leur correction utilise l’absorption à 1 000 Hz. Le total peut donc différer du calcul basé uniquement sur les octaves affichées. Préférer un spectre documenté pour une étude détaillée.
+- Ordre de priorité acoustique des nouvelles références, du plus prioritaire au moins prioritaire — spectre par octave, LwA saisi pour le régime, valeur de catalogue. Les puissances globales sont ajoutées énergétiquement au total pondéré A, sans inventer d’octaves. Leur propagation cumule les pertes de chaque bande et tient compte du partage aux dérivations. Les gains de salle par octave sont pris en compte avant le calcul des bornes. Le total peut donc différer du calcul basé uniquement sur les octaves affichées. Préférer un spectre documenté pour une étude détaillée.
 - En mode automatique, une atténuation absente sur un registre ou une BDOP est traitée comme 0 dB de perte par hypothèse. Vérifier les hypothèses, le réglage et le montage avant utilisation.
 
 ## Bruit généré par les accessoires · 0.16
@@ -55,7 +65,7 @@ Dans Réseau VMC, ouvrir **Données acoustiques par octave**. La perte réduit l
 - À débit identique, la valeur enregistrée est reprise. Entre deux débits Q1 et Q2, à section constante, estimation par bande selon L1 + (L2 − L1) × log(Q/Q1) / log(Q2/Q1). Vérifier que les conditions de montage et de mesure sont identiques. Hors plage, aucune extrapolation. Il s’agit d’une approximation de préétude. La comparaison des silencieux prend aussi en compte ces points.
 - Bouches Lindab montées en conduit. Lire le LwA au point de fonctionnement dans l’abaque et le saisir. Les corrections par octave de la page 2 des fiches [KSU](https://itsolution.lindab.com/lindabwebproductsdoc/pdf/documentation/ads/lindab/technical/ksu.pdf) et [KI](https://itsolution.lindab.com/lindabwebproductsdoc/pdf/documentation/ads/lindab/technical/ki.pdf) sont ajoutées automatiquement pour les diamètres 125, 160 et 200 mm. La KI nécessite une donnée séparée à 63 Hz. En cas de changement de débit, actualiser la saisie.
 - VIM ALIZÉ AUTO 15 et 30 m³/h. La perte locale saisie à 70, 100, 136 ou 160 Pa sélectionne le niveau global du catalogue à titre indicatif. Il ne remplace pas un spectre.
-- Aucune interrogation en direct des fabricants. Un bruit inconnu est signalé et omis de la somme, ce qui peut sous-estimer le résultat. Vérifier les hypothèses dans le détail des résultats et les exports.
+- Aucune interrogation en direct des fabricants. Un bruit propre inconnu sur un accessoire empêche de donner un total. Vérifier les hypothèses dans le détail des résultats et les exports.
 
 ## Pièce seule · sans réseau
 
@@ -63,20 +73,22 @@ Depuis l’accueil, cliquer sur **Simuler une pièce seule**. La simulation est 
 
 - Pour la réverbération seule, saisir les trois dimensions intérieures et les revêtements ou un coefficient moyen. Les profils Bureau, Séjour et Local technique proposent des hypothèses modifiables. Utiliser les fiches des matériaux réels dès que possible.
 - Le calcul de [Sabine](https://www.montana.edu/rmaher/eele217_sp13/reverberation_time.pdf) donne un temps indicatif par octave. Le coefficient moyen pondère les parois par leur surface. Les valeurs de [référence](https://www.acousticalsurfaces.com/acoustic_IOI/101home.htm) de 125 à 4 000 Hz sont prolongées par la valeur voisine aux deux extrémités. Mobilier, ouvertures et occupants ne sont pas modélisés séparément. La cible facultative à 500 Hz donne une aire équivalente supplémentaire, à distinguer de la surface physique à poser.
-- Pour la pression, ajouter les sources et renseigner leur puissance sonore, distance et directivité au même point. Préférer les huit octaves. Avec une puissance globale LwA, la correction est approchée avec l’absorption à 1 000 Hz. Une valeur de pression LpA relevée à une distance donnée ne remplace pas la puissance.
+- Pour la pression, ajouter les sources et renseigner leur puissance sonore, distance et directivité au même point. Préférer les huit octaves. Avec une puissance globale LwA, les huit gains de salle déterminent les bornes du niveau reçu. Une valeur de pression LpA relevée à une distance donnée ne remplace pas la puissance.
 - **Note PDF** ouvre la fenêtre d’impression. Choisir l’enregistrement au format PDF. Les résultats restent indicatifs et ne traitent pas l’isolement entre locaux.
 
 ## Assistances réseau · 0.15
 
-Dans les propriétés de la pièce, fixer un objectif de pression. Dans Résultats, la comparaison simule un silencieux après le ventilateur sur un départ circulaire unique, au même diamètre. Elle conserve les bruits propres aval. Pour chaque marque, elle indique le modèle le plus court atteignant la cible parmi les références disponibles, sinon celui donnant le niveau le plus faible. Chaque pièce est étudiée séparément. Vérifier la vitesse, le bruit propre du silencieux ajouté, la pression disponible et la mise en œuvre avant toute sélection. Le simulateur ne modifie pas le réseau.
+Dans les propriétés de la pièce, fixer un objectif de pression. Dans Résultats, la comparaison simule un silencieux après le ventilateur sur un départ circulaire unique, au même diamètre. Elle conserve les bruits propres aval. Pour chaque marque, elle indique le modèle le plus court atteignant la cible parmi les références dont le bruit propre est documenté au régime étudié, sinon celui donnant le niveau le plus faible. Chaque pièce est étudiée séparément. Vérifier la vitesse, le bruit propre du silencieux ajouté, la pression disponible et la mise en œuvre avant toute sélection. Le simulateur ne modifie pas le réseau.
 
 Dans Données acoustiques par octave, le bruit propre peut suivre la vitesse si deux spectres documentés pour le même accessoire, le même réglage et la même section sont disponibles. Interpolation par octave en dB proportionnelle au logarithme du rapport des vitesses, sans extrapolation. Il s’agit d’une approximation de projet. Le mode fixe reste disponible. La note PDF réseau est accessible dans Résultats.
+
+Un silencieux à spectre fixe nécessite une référence et une confirmation du régime. Décrire le montage hors catalogue. Les points sont groupés par modèle, réseau et montage. Vérifier les sources contradictoires avant de retirer un point. Confirmer la compatibilité des montages pour interpoler entre deux débits. Aucun point hors plage n’est extrapolé.
 
 ## Estimer le niveau sonore dans une pièce
 
 1. Créer les pièces dans le projet. Dans **Réseau VMC**, saisir les huit puissances du ventilateur côté réseau au débit étudié, en dB non pondérés.
 2. Insérer un élément **Gaine** pour chaque longueur droite à comptabiliser. Étalonner le plan ou saisir la longueur réelle dans Tableau. Une liaison graphique vers un accessoire ne crée pas de longueur acoustique supplémentaire.
-3. Vérifier les pertes des terminaux, silencieux et registres au point de fonctionnement. Les huit champs de perte vides autorisent le modèle disponible. Une saisie en dB ou en dB/m remplace ce modèle. Une saisie partielle suspend le total. Si aucun spectre n’est disponible après recherche, le bruit généré est négligé.
+3. Vérifier les pertes des terminaux, silencieux et registres au point de fonctionnement. Les huit champs de perte vides autorisent le modèle disponible. Une saisie en dB ou en dB/m remplace ce modèle. Une saisie partielle suspend le total. Si le bruit généré par un accessoire reste inconnu, compléter sa fiche avant de conclure.
 4. Sur chaque bouche ou diffuseur, choisir la pièce, la distance au même point d’écoute et le facteur de directivité Q. Renseigner une fois les dimensions intérieures et le coefficient d’absorption moyen pondéré par les surfaces. Les valeurs par octave priment sur la moyenne. Les remarques cliquables ouvrent les champs à compléter.
 5. Dans **Résultats**, vérifier les affectations, les contributions, les pertes et les parts de puissance. L’export CSV inclut les spectres et les niveaux estimés. Seuls les terminaux affectés à la pièce sont pris en compte. Un terminal affecté incomplet suspend son total.
 
@@ -100,7 +112,7 @@ Dans Réseau VMC, trois vues partagent la même affaire.
 1. Cliquer sur Nouvelle affaire et renseigner le nom et l’indice. Au démarrage, aucune affaire n’est chargée. Les copies locales existantes restent accessibles dans Affaires récentes.
 2. Dans Réseau VMC, renseigner la source en dB par octave. Sélectionner un élément et ajouter ses composants en aval. À une dérivation, le partage par section de sortie est une hypothèse de préétude. Pour saisir des parts documentées totalisant 100 %, sélectionner une branche puis ouvrir « Bruit réparti ». Ne pas déduire deux fois cette répartition dans les pertes.
 3. Déplacer les symboles en vue Plan 2D. Le fond PDF (une page au choix), PNG ou JPEG est local et temporaire. Les positions des éléments sont enregistrées dans le projet, sans l’image. Le schéma SVG exporté ne contient pas le fond de plan.
-4. Saisir les données de chaque composant et leur origine. Une perte manquante suspend le calcul de la bande concernée. Laisser le bruit propre vide uniquement lorsqu’il est négligeable.
+4. Saisir les données de chaque composant et leur origine. Une perte manquante suspend le calcul de la bande concernée. Une gaine droite sans spectre propre est supposée sans bruit ajouté. Documenter les autres éléments.
 5. Pour les groupes extérieurs, renseigner les puissances jour et nuit, Q et les distances. Ajouter les récepteurs dans Extérieur et renseigner les résiduels. En réseau libre, une sortie VMC est sélectionnée. En simple et double flux, tous les terminaux extérieurs de rejet et de prise d’air sont pris en compte lorsque la case VMC est cochée.
 6. Conserver un indice sur ce navigateur ou télécharger un fichier .acoustiflow. La copie de récupération est locale, unique et non chiffrée. Conserver une sauvegarde séparée. Les composants favoris sont propres à chaque affaire.
 
@@ -148,7 +160,7 @@ Dans Réseaux CVC → Pertes de charge, la rugosité absolue par défaut est de 
 
 Le tableau donne la rugosité retenue et sa provenance, puis la rugosité relative ε/Dh sans unité. Par exemple, pour une gaine de diamètre 200 mm en galva, 0,09 / 200 = 0,00045. Le calcul utilise les longueurs de liaison, le diamètre hydraulique, la rugosité relative et les propriétés de l’air modifiables. La méthode de Darcy–Weisbach avec Colebrook est limitée ici aux conduits rigides en régime turbulent établi. Les sections rectangulaires donnent une approximation. Voir [ASHRAE, Duct Design](https://handbook.ashrae.org/handbooks/f17/si/F17_Ch21/f17_ch21_si.aspx).
 
-Dans Perte locale, laisser Pa vide pour utiliser le modèle disponible. Une valeur en Pa ou un ζ saisi est prioritaire pour l’accessoire. Le complément sur la branche remplace la contribution du té. Ne pas compter deux fois une même transition. Vérifier les réglages avant utilisation.
+Dans Perte locale, laisser Pa vide pour utiliser le modèle disponible. Une valeur en Pa ou un ζ saisi est prioritaire pour l’accessoire. En réseau libre, le complément sur la branche remplace la contribution du té. En simple et double flux, ouvrir Perte locale sur le té et vérifier le piquage. Choisir les tables ou documenter les totaux par voie, la perte commune seule ou la commune et les compléments par voie. Confirmer après toute modification du régime. Vérifier les anciennes valeurs avant de confirmer leur remplacement dans le calcul. Le complément hors té concerne la liaison seule. La rubrique Pressions par trajet détaille le chemin critique de chaque piquage et le total externe par ventilateur. Ne pas compter deux fois une même transition. Vérifier les réglages avant utilisation.
 
 - Coude rond lisse à section constante, 90° et R/D 1,5 par défaut. Choisir l’angle et le rayon réels. Té rond convergent à 90°, interpolation sur les rapports de débits et sections, pression dynamique commune. Voir [SMACNA, Duct Design Fundamentals, A-7A et A-10B](https://utahashrae.org/images/meeting/011119/Slides/smacna_duct_design_fundamentals.pdf).
 - Té rond divergent à piquage conique selon ASHRAE Principles of HVAC, 9e édition, raccords 5-10 et 5-23. Vérifier la branche latérale, la seconde par défaut. Le modèle suppose un diamètre inchangé sur le passage droit. Les changements de diamètre au té sont inclus dans la branche. Hors modèle, renseigner la contribution de chaque voie.
@@ -197,7 +209,7 @@ Cliquer sur la transition pour saisir son atténuation par octave et sa perte de
 
 ## Contrôle acoustique
 
-Ouvrir Acoustique dans les propriétés ou consulter Résultats. Cliquer sur un point à vérifier pour atteindre les champs surlignés. Les huit bandes de 63 Hz à 8 kHz attendent des puissances non pondérées pour le ventilateur, des pertes par insertion pour les composants et, si nécessaire, les puissances de bruit propre au point de fonctionnement. Une perte linéique nécessite une longueur. Le bruit généré inconnu est négligé. Les pertes de charge en Pa sont indépendantes des atténuations en dB. Le niveau en gaine ne suffit pas pour conclure sur le bruit dans la pièce.
+Ouvrir Acoustique dans les propriétés ou consulter Résultats. Cliquer sur un point à vérifier pour atteindre les champs surlignés. Les huit bandes de 63 Hz à 8 kHz attendent des puissances non pondérées pour le ventilateur, des pertes par insertion pour les composants et, si nécessaire, les puissances de bruit propre au point de fonctionnement. Une perte linéique nécessite une longueur. Le bruit généré inconnu d’un accessoire bloque le total. Les pertes de charge en Pa sont indépendantes des atténuations en dB. Le niveau en gaine ne suffit pas pour conclure sur le bruit dans la pièce.
 
 ## Sélection de références fabricants
 

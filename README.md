@@ -1,8 +1,19 @@
-# AcoustiFlow 0.17
+# AcoustiFlow 0.18
 
 [Ouvrir le prototype](https://zytay1.github.io/AcoustiFlow/)
 
 Pré-étude indicative en français. Aucune validation pour une étude d’exécution. Le dépôt est public. Ne jamais y déposer de plans, de fiches privées ou d’affaires.
+
+## Pièce 3D · première étape
+
+Ouvrir **Pièce 3D** depuis l’accueil ou la barre de navigation. Le dessin démarre vide. Le sélecteur de local regroupe les libellés bâtiment, étage et pièce. Les locaux de ce module sont indépendants du réseau VMC et de Pièce seule.
+
+1. Saisir longueur et largeur puis cliquer sur Créer le rectangle, ou choisir Tracé libre puis Tracer. Cliquer sur les sommets et revenir sur le premier pour fermer la pièce. Maintenir Maj pour aligner un segment. Les contours croisés et les murs de moins de 1 cm sont refusés au calcul.
+2. Sur un PDF, sélectionner une page, cliquer sur les deux extrémités d’une cote connue et saisir sa longueur réelle en mètres. Utiliser Tracer après étalonnage. La bibliothèque PDF est chargée en ligne. Le document est traité localement et le fond reste temporaire. Le fichier d’affaire conserve les coordonnées métriques du contour. Un nouvel import demande de remplacer le contour existant.
+3. Déplacer les poignées, zoomer avec la molette et faire glisser le fond pour recadrer. En tracé, maintenir Alt pour déplacer le fond. Le réglage du plafond incliné interpole la hauteur de gauche à droite selon l’axe X du plan. La vue en volume pivote par glissement.
+4. Valider le contour, puis saisir les coefficients d’absorption moyens pondérés par les surfaces pour les huit octaves ou une valeur commune explicitement choisie. Cliquer sur **Calculer le T60**. Une saisie incomplète bloque le résultat. Une modification invalide le résultat précédent.
+
+Cette première étape estime uniquement la réverbération en champ diffus selon Sabine, sans absorption atmosphérique. Les grandes irrégularités, les absorptions élevées ou très localisées limitent la validité de cette approche. Le volume est intégré pour une toiture plane, horizontale ou inclinée. Les surfaces sont brutes, hors ouvertures et mobilier. Pas encore de positionnement des équipements, de cartographie ni de certification acoustique dans cet onglet.
 
 ## Régulateurs RDR et bouches BDOP · 0.17
 

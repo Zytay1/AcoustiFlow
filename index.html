@@ -77,8 +77,8 @@ body.drafting{background:#f5f7fb}
 <dialog id="newProject"><form id="creation"><h2 id=newTitle>Nouvelle affaire</h2><label>Nom du projet<input id="projectName" maxlength="80" required autofocus></label><label>Indice<input id="revision" maxlength="80" required></label><div id=info6 class=pair></div><div class=line><button type=button onclick="el('newProject').close()">Annuler</button><button class=primary id=createBtn>Créer l’affaire</button></div></form></dialog>
 <header><strong><svg viewBox="0 0 98 57" aria-label="AF"><path d="M1 54L31 5Q35 0 42 3L69 54H54L36 20L16 54Z" fill="#0058fb"/><path d="M42 3L69 54H54L35 18Z" fill="#032673"/><path d="M24 45L31 33H75L68 45ZM50 27L63 3H97L90 16H71L65 27Z" fill="#0452ef"/></svg>AcoustiFlow</strong>
 <nav id="nav"></nav><button id=saveBtn onclick="save()">Enregistrer ↓</button></header>
-<main><div class=context id=context><small id=status>SESSION LOCALE • 0.19</small><button onclick="el('upload').click()">Ouvrir une affaire</button></div><input hidden type=file id="upload" accept=".acoustiflow,.json">
-<div id="view"></div><footer>Version 0.19 • Simulation indicative uniquement • Aucune validation réglementaire<br>Copie de récupération locale toutes les 5 minutes. Enregistre le fichier avant de quitter.</footer>
+<main><div class=context id=context><small id=status>SESSION LOCALE • 0.19.1</small><button onclick="el('upload').click()">Ouvrir une affaire</button></div><input hidden type=file id="upload" accept=".acoustiflow,.json">
+<div id="view"></div><footer>Version 0.19.1 • Simulation indicative uniquement • Aucune validation réglementaire<br>Copie de récupération locale toutes les 5 minutes. Enregistre le fichier avant de quitter.</footer>
 <details><summary>Aide et hypothèses de calcul</summary><section>
 <p>Réseau VMC • Arbre de chemins à partir d’une source. Chaque branche reçoit la fraction de puissance saisie avant ses pertes et son bruit généré. Les distances extérieures sont propres à chaque récepteur. Saisis les puissances sonores non pondérées en dB par octave. Chaque tronçon soustrait sa perte en dB puis ajoute énergétiquement son bruit généré de sortie. Les cases vides activent la recherche automatique. Vérifier tout bruit inconnu. Modèles pour gaines métalliques nues et coudes rectangulaires à 90° selon ASHRAE 2019, chap. 49, tableaux 16, 19, 22 et 23. Interpolation linéaire selon le périmètre divisé par la section en rectangulaire. Pas de crédit à 8 kHz en circulaire ni pour les coudes circulaires. Bruit généré selon les données disponibles dans le catalogue et les points enregistrés dans l’affaire.</p>
 <p>Répartition proportionnelle aux sections de sortie en automatique, à parts égales si elles manquent. Réductions progressives et jonctions sans perte supplémentaire. Pour une transition circulaire brusque isolée, estimation 10 log₁₀((1+m)²/(4m)), m rapport des sections, si f√2 &lt; 0,586 × 343 / D maximal en mètres. Autres bandes à 0 dB.</p>
@@ -1384,7 +1384,7 @@ function options15(r){
 }
 function studyHTML(){
  const solo=tab===6,s=d.solo
- let h='<h1>AcoustiFlow · Note de préétude acoustique</h1><p>'+esc(d.name)+' · Indice '+esc(d.rev)+' · '+new Date().toLocaleDateString('fr-FR')+' · v0.19</p>'
+ let h='<h1>AcoustiFlow · Note de préétude acoustique</h1><p>'+esc(d.name)+' · Indice '+esc(d.rev)+' · '+new Date().toLocaleDateString('fr-FR')+' · v0.19.1</p>'
  function geometry(t){
  if(t.surface)return '<h3>'+esc(t.label)+'</h3><p>Surface intérieure totale · '+fmt(t.surface)+' m²</p>'
  return '<h3>'+esc(t.label)+'</h3><p>'+roomKeys.map(k=>fmt(t[k])).join(' × ')+' m · '+(t.bySurface?t.finish.map((v,i)=>surfaces[i]+' '+(finishes[v]?.[0]||'—')).join(' / ')+' · extrêmes estimés à 63 et 8 000 Hz':'Absorption saisie')+'</p>'+table(['Hz',...F],[['α',...F.map((_,i)=>absorption(t,i)?.toFixed(3)??'—')]])
@@ -1804,7 +1804,15 @@ function library(){
 
 const menus19=[[0,'Accueil'],[7,'Bâtiment'],[1,'Réseaux CVC'],[8,'Visualisation 3D'],[6,'Acoustique'],[3,'Environnement'],[4,'Bibliothèque'],[5,'Résultats']]
 let sharedPlans=new Map(),approved19=''
-const floorKey=s=>JSON.stringify([s.building.trim(),s.floor.trim()])
+const floorKey=s=>JSON.stringify([s.building,s.floor].map(v=>v.trim().replace(/\s+/g,' ').toLowerCase()))
+const scaleFor=s=>d.planScales?.find(a=>a.key===floorKey(s))
+function recordScale(s,{hash,page,w,h}){
+ const key=floorKey(s)
+ d.planScales=(d.planScales||[]).filter(a=>a.key!==key)
+ d.planScales.push({key,hash,page,w,h})
+ if(d.planScales.length>500)d.planScales=d.planScales.filter(a=>d.studio.some(t=>floorKey(t)===a.key))
+ dirty=true
+}
 const planStore={get:s=>sharedPlans.get(floorKey(s)),set:(s,v)=>sharedPlans.set(floorKey(s),v),delete:s=>sharedPlans.delete(floorKey(s))}
 const local19=(p,id)=>p.studio?.find(s=>s.uid===id)
 const floorName=s=>[s.building,s.floor].filter(Boolean).join(' / ')||'Niveau principal'
@@ -2068,7 +2076,7 @@ const Studio=(()=>{
  function invalidate(){dirty=true;result=null}
  function remember(){
  const s=room()
- history.push({p:structuredClone(s.points),closed:s.closed,rect18:s.rect18,length:s.length,width:s.width,plan:plans.get(s)})
+ history.push({p:structuredClone(s.points),closed:s.closed,rect18:s.rect18,length:s.length,width:s.width})
  if(history.length>25)history.shift()
  invalidate()
  }
@@ -2076,30 +2084,50 @@ const Studio=(()=>{
  const s=room(),plan=plans.get(s),b=plan?{l:0,t:0,w:plan.w,h:plan.h}:s.points.length>1?box(s.points):{l:0,t:0,w:10,h:7}
  cam={x:b.l+b.w/2,y:b.t+b.h/2,width:Math.max(.5,b.w,b.h*(el("stPlan")?.clientWidth/(el("stPlan")?.clientHeight||1)||1.3))*1.32}
  }
+ const cameras=new Map()
+ const roomMode=s=>plans.get(s)||scaleFor(s)?2:s.points.length&&!s.length?1:0
+ function switchFloor(old){
+ const key=floorKey(room())
+ if(old!==key){
+ if(sharedPlans.has(old))cameras.set(old,cam)
+ cam=cameras.get(key)
+ if(!cam)fit()
+ }else if(!plans.get(room())&&!scaleFor(room()))fit()
+ }
+ function planPanel(s){
+ const plan=plans.get(s),saved=scaleFor(s)
+ return (plan?'<p>'+esc(plan.name)+' · '+(plan.ready?'Échelle verrouillée pour cet étage':'À étalonner')+'</p>'+(plan.ready?'':btn('Étalonner le plan','Studio.act(&quot;scale&quot;)'))+btn('Détacher le PDF','Studio.act(&quot;remove&quot;)'):
+ '<label>'+(saved?'Recharger le PDF de cet étage · page '+saved.page:'Fond de plan de cet étage')+'<input type=file accept="application/pdf" onchange="Studio.pdf(this.files[0]);this.value=&quot;&quot;"></label>')+
+ (!plan&&saved?'<details><summary>Changer de page ou corriger la cote</summary>'+btn('Oublier l’échelle de cet étage','Studio.act(&quot;forgetScale&quot;)')+'</details>':'')+
+ '<small>'+(plan?.ready?'Utilise ＋ Local pour tracer la pièce suivante sur ce fond. ':saved?'Le même PDF retrouvera son échelle automatiquement. ':'Règle l’échelle une seule fois par étage. ')+'Le projet conserve l’échelle et les contours en mètres. Le PDF reste sur ton appareil.</small>'
+ }
  function open(){
- if(project!==d){project=d;idx=0;mode=0;view=1;history=[];tool='';result=null;cam=null}
+ if(project!==d){project=d;idx=0;mode=0;view=1;history=[];reset();result=null;cam=null;cameras.clear()}
  d.studio??=[blankRoom()];init19(d)
  idx=Math.min(idx,d.studio.length-1)
- if(!cam)fit()
+ if(!cam){fit();mode=roomMode(room())}
  const s=room()
  const input=(key,title,val=s[key],text=false,max=2000)=>'<label>'+title+'<input id="st_'+key+'" '+(text?'maxlength=80':'type=number step=any min=0.0001 max='+max)+' value="'+esc(val??'')+'" oninput="Studio.edit(this)"></label>'
  const buttons=(labels,action,active)=>labels.map((v,i)=>'<button class="'+(i===active?'on':'')+'" onclick="Studio.act(\''+action+'\','+i+')">'+v+'</button>').join('')
- const plan=plans.get(s)
  return '<section class=st><div class=sthead><h2>Bâtiment</h2><select aria-label="Local" onchange="Studio.act(\'select\',+this.value)">'+d.studio.map((a,i)=>'<option '+(i===idx?'selected':'')+' value='+i+'>'+esc([a.building,a.floor,a.name].filter(Boolean).join(' / ')||'Local '+(i+1))+'</option>').join('')+'</select>'+btn('＋ Local','Studio.act(&quot;new&quot;)')+btn(d.integrated?'Réseaux CVC':'Associer au réseau','Studio.act(&quot;network&quot;)')+'<span id=stState></span><button class=primary onclick="Studio.act(\'run\')">Calculer le T60</button></div><div class=stbody><div class=stleft><div class=sttools>'+buttons(['2D','2D + 3D','3D'],'view',view)+btn('−','Studio.zoom(1.25)')+btn('＋','Studio.zoom(.8)')+btn('Cadrer','Studio.act(&quot;fit&quot;)')+btn('↶ Annuler le tracé','Studio.act(&quot;undo&quot;)')+'</div><div class=stcanvas><svg id=stPlan aria-label="Plan modifiable" style="display:'+(view===2?'none':'block')+'"></svg><svg id=stModel aria-label="Vue en volume" style="display:'+(view===0?'none':'block')+'"></svg></div><div id=stHint></div><div id=stStats></div><div id=stResults></div></div><div class=stright><div class=sttools>'+buttons(['Géométrie','Absorption'],'step',mode===3?1:0)+'</div><div class=stpad>'+
  (mode===3?'<h2>Absorption du local</h2><p>Coefficient moyen pondéré par les surfaces, entre 0 exclu et 1 inclus. Fournir des valeurs documentées.</p>'+buttons(['Par octave','Valeur commune'],'uniform',+s.uniform)+(s.uniform?input('mean','α commun aux 8 bandes',s.mean,false,1):'<div class=pair>'+F.map((f,i)=>input('a'+i,f+' Hz',s.alpha[i],false,1)).join('')+'</div>')+'<p>Le calcul de réverbération suppose un champ diffus. Aucun niveau de bruit des équipements n’est calculé ici.</p>':
  '<h2>Créer la pièce</h2>'+input('name','Nom du local',s.name,true)+'<div class=pair>'+input('building','Bâtiment',s.building,true)+input('floor','Étage',s.floor,true)+'</div><label>Altitude du plancher (m)<input id=st_alt19 type=number min=-2000 max=2000 step=any value="'+(s.alt19??0)+'" oninput="Studio.edit(this)"></label><div class=sttools>'+buttons(['Dimensions','Tracé libre','Plan PDF'],'mode',mode)+'</div>'+
  (mode===0?'<div class=pair>'+input('length','Longueur (m)')+input('width','Largeur (m)')+'</div>'+btn('Créer le rectangle','Studio.act(&quot;rect&quot;)'):
- (mode===2?'<label>Fond de plan local<input type=file accept="application/pdf" onchange="Studio.pdf(this.files[0])"></label>'+(plan?'<p>'+esc(plan.name)+' · '+(plan.ready?'Étalonné':'À étalonner')+'</p>'+btn('Étalonner le plan','Studio.act(&quot;scale&quot;)')+btn('Retirer le fond','Studio.act(&quot;remove&quot;)'):'')+'<small>Fond temporaire à réimporter après réouverture. Le contour en mètres est enregistré. Un seul fond par bâtiment et étage. La cote étalonne le PDF, les coordonnées existantes restent fixes.</small>':'')+'<div class=sttools>'+btn('Tracer','Studio.act(&quot;draw&quot;)')+btn('Fermer','Studio.act(&quot;close&quot;)')+btn('Déplacer','Studio.act(&quot;move&quot;)')+'</div>')+
+ (mode===2?'<div id=stFloorPlan>'+planPanel(s)+'</div>':'')+'<div class=sttools>'+btn('Tracer','Studio.act(&quot;draw&quot;)')+btn('Fermer','Studio.act(&quot;close&quot;)')+btn('Déplacer','Studio.act(&quot;move&quot;)')+'</div>')+
  '<label class=stcheck><input type=checkbox '+(s.slope?'checked':'')+' onchange="Studio.act(\'slope\')"> Plafond incliné</label>'+input('height',s.slope?'Hauteur à gauche (m)':'Hauteur (m)')+(s.slope?input('end','Hauteur à droite (m)'):'')+'<div class=sttools>'+btn('Effacer le contour','Studio.act(&quot;clear&quot;)')+'<button class=primary onclick="Studio.act(\'next\')">Valider le contour</button></div>')+
  '<div id=stAlert role=alert></div><details><summary>Gestion du local</summary>'+btn('Supprimer le local','Studio.act(&quot;delete&quot;)')+'</details></div></div></div></section>'
  }
  function edit(e){
- const s=room(),key=e.id.slice(3),v=e.type==='number'?(e.validity.valid&&e.value!==''?+e.value:null):e.value
+ const s=room(),old=floorKey(s),key=e.id.slice(3),v=e.type==='number'?(e.validity.valid&&e.value!==''?+e.value:null):e.value
  if(/^a\d$/.test(key))s.alpha[+key[1]]=v
  else s[key]=v
  if(key==='alt19')for(const other of d.studio)if(floorKey(other)===floorKey(s))other.alt19=v
  if(['building','floor'].includes(key))s.alt19=d.studio.find(t=>t!==s&&floorKey(t)===floorKey(s))?.alt19??s.alt19
- if(['building','floor'].includes(key)){el('st_alt19').value=s.alt19??0;history=[]}
+ if(['building','floor'].includes(key)){el('st_alt19').value=s.alt19??0;history=[]
+ if(old!==floorKey(s)){
+ reset();switchFloor(old)
+ if(el('stFloorPlan'))el('stFloorPlan').innerHTML=planPanel(s)
+ }}
  if(['width','length'].includes(key)&&s.rect18&&s.closed&&s.points.length===4&&s[key]>0&&!plans.get(s)&&s.points.every((a,i)=>a[i%2?0:1]===s.points[(i+1)%4][i%2?0:1])){
  const b=box(s.points)
  if(b.w*b.h>0){s.points=s.points.map(([x,y])=>[key==='length'?b.l+(x-b.l)*v/b.w:x,key==='width'?b.t+(y-b.t)*v/b.h:y]);fit()}
@@ -2126,21 +2154,29 @@ const Studio=(()=>{
  if(d.integrated&&d.parts.length&&[d,...d.parts].some(a=>a.level19===s.uid||a.roomId===s.uid))return message('Réaffecter les composants liés avant suppression.')
  if(!confirm('Supprimer ce local et son tracé ?'))return
  d.studio.splice(idx,1);if(!d.studio.length)d.studio.push(blankRoom())
- idx=Math.min(idx,d.studio.length-1);mode=0;history=[];invalidate();reset();fit();refresh();return
+ idx=Math.min(idx,d.studio.length-1);mode=roomMode(room());history=[];invalidate();reset();switchFloor(floorKey(s));refresh();return
  }
  if(action==='select'||action==='new'){
  if(action==='new'){if(d.studio.length>=50)return message('Limite de 50 locaux.');d.studio.push({...blankRoom(),building:s.building,floor:s.floor,alt19:s.alt19});i=d.studio.length-1;dirty=true}
- idx=i;mode=room().points.length&&!room().length?1:0;history=[];result=null;reset();fit()
+ idx=i;mode=roomMode(room());history=[];result=null;reset();switchFloor(floorKey(s))
+ if(action==='new'&&plans.get(room())?.ready){tool='draw';if(view===2)view=1}
  }else if(action==='view'){view=i;if(i===2)reset()}
- else if(action==='step'||action==='mode'){mode=action==='step'?(i?3:s.length?0:1):i;reset();if(mode!==3&&view===2)view=1}
+ else if(action==='step'||action==='mode'){mode=action==='step'?(i?3:roomMode(s)):i;reset();if(mode!==3&&view===2)view=1}
  else if(action==='fit'){if(view===2){angle=-.52;pitch=.58}fit()}
  else if(action==='undo'){
  const h=history.pop();if(!h)return message('Aucune modification de contour à annuler.')
- Object.assign(s,{points:h.p,closed:h.closed,rect18:h.rect18,length:h.length,width:h.width});plans.set(s,h.plan);invalidate();reset();fit()
+ Object.assign(s,{points:h.p,closed:h.closed,rect18:h.rect18,length:h.length,width:h.width});invalidate();reset();if(!plans.get(s))fit()
  }else if(action==='slope'){s.slope=!s.slope;invalidate()}
  else if(action==='uniform'){s.uniform=!!i;invalidate()}
- else if(action==='scale'){reset();tool='scale';view=0}
- else if(action==='remove'){remember();plans.delete(s);reset();fit()}
+ else if(action==='scale'){if(!plans.get(s)||plans.get(s).ready)return;reset();tool='scale';view=0}
+ else if(action==='forgetScale'){
+ if(plans.get(s)||!scaleFor(s)||!confirm('Oublier l’échelle de tout cet étage ? Il faudra étalonner le PDF à nouveau. Les pièces et le réseau garderont leurs coordonnées et pourraient ne plus coïncider avec le fond.'))return
+ d.planScales=d.planScales.filter(a=>a.key!==floorKey(s));dirty=true;reset()
+ }
+ else if(action==='remove'){
+ if(!plans.get(s)||!confirm('Détacher le PDF pour tout l’étage ? Les contours et l’échelle enregistrée seront conservés.'))return
+ URL.revokeObjectURL(plans.get(s).url);plans.delete(s);reset()
+ }
  else if(action==='move')reset()
  else if(action==='close'){if(s.points.length<3)return message('Placer au moins trois points.');remember();s.closed=true;reset()}
  else if(action==='draw'){
@@ -2153,7 +2189,7 @@ const Studio=(()=>{
  remember();reset();s.closed=action==='rect';s.rect18=s.closed
  if(s.closed){const x=Math.max(0,...d.studio.filter(t=>t!==s&&floorKey(t)===floorKey(s)).flatMap(t=>t.points.map(v=>v[0])));s.points=[[x,0],[x+s.length,0],[x+s.length,s.width],[x,s.width]]}
  else{s.points=[];s.rect18=false;s.length=s.width=null}
- fit()
+ if(!plans.get(s))fit()
  }
  refresh()
  }
@@ -2215,7 +2251,9 @@ const Studio=(()=>{
  if(!(val>0&&val<=2000))return message('Distance invalide · cliquer à nouveau le second point.')
  const plan=plans.get(s),r=val/l
  if(!plan||Math.max(plan.w,plan.h)*r>100000)return message('Vérifier la référence.')
- remember();plans.set(s,{...plan,ready:true,w:plan.w*r,h:plan.h*r});cam={x:cam.x*r,y:cam.y*r,width:cam.width*r};reset();refresh();return
+ if(plan.ready)return
+ const scaled={...plan,ready:true,w:plan.w*r,h:plan.h*r}
+ recordScale(s,scaled);plans.set(s,scaled);cam={x:cam.x*r,y:cam.y*r,width:cam.width*r};reset();refresh();return
  }
  if(tool==='draw'&&e.button===0&&!e.altKey){
  if(i==='0'&&s.points.length>=3)return act('close')
@@ -2250,23 +2288,30 @@ const Studio=(()=>{
  }
  async function pdf(file){
  if(!file)return
- const s=room(),id=++load
+ const s=room(),id=++load,key=floorKey(s),saved=scaleFor(s)
+ const current=()=>tab===7&&project===d&&id===load&&room()===s&&floorKey(s)===key
  let doc
  message('Lecture locale du PDF…')
  try{
- const lib=await pdfEngine()
- doc=await lib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false,useSystemFonts:true}).promise
- const n=doc.numPages===1?1:Number(prompt('Page à afficher entre 1 et '+doc.numPages,'1'))
+ const lib=await pdfEngine(),data=await file.arrayBuffer()
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('')
+ if(!current())return
+ if(plans.get(s))return message('Un fond est déjà chargé pour cet étage.')
+ const reuse=saved?.hash===hash
+ if(saved&&!reuse&&!confirm('PDF différent. Un nouvel étalonnage peut décaler le fond par rapport aux pièces et au réseau. Continuer avec ce nouveau plan ?'))return message('Échelle conservée.')
+ doc=await lib.getDocument({data,isEvalSupported:false,useSystemFonts:true}).promise
+ if(!current())return
+ const n=reuse?saved.page:doc.numPages===1?1:Number(prompt('Page à afficher entre 1 et '+doc.numPages,'1'))
  if(!Number.isInteger(n)||n<1||n>doc.numPages)throw Error()
  const page=await doc.getPage(n),v=page.getViewport({scale:1}),vp=page.getViewport({scale:3200/Math.max(v.width,v.height)})
  const canvas=document.createElement('canvas');canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height)
  await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise
  const blob=await new Promise(r=>canvas.toBlob(r))
- if(tab!==7||project!==d||id!==load||room()!==s)return
- if(plans.get(s)&&!confirm('Remplacer le PDF de cet étage pour toutes ses pièces ?')){paint();return}
- remember()
- plans.set(s,{url:URL.createObjectURL(blob),w:vp.width/100,h:vp.height/100,name:file.name+' · p. '+n,ready:false})
- mode=2;act('scale');fit();paint()
+ if(!current()||plans.get(s))return
+ plans.set(s,{url:URL.createObjectURL(blob),hash,page:n,w:reuse?saved.w:vp.width/100,h:reuse?saved.h:vp.height/100,name:file.name+' · p. '+n,ready:reuse})
+ mode=2;view=0;reset();if(!reuse)tool='scale'
+ refresh();fit();paint()
+ if(reuse)message('Échelle de l’étage restaurée.')
  }catch{if(tab===7)message('PDF non chargé. Vérifier la connexion, la page et la protection du fichier.')}finally{if(doc)doc.destroy()}
  }
  window.addEventListener('resize',()=>{if(tab===7&&el('stPlan'))paint()})
@@ -2332,7 +2377,7 @@ function addGroup(){record();d.units.push(group());d.points.forEach(p=>p.dist.pu
 function copyPart(i){record();d.lib.push(structuredClone(d.parts[i]));dirty=true;show(4)}
 function reuse(i){attach(structuredClone(d.lib[i]))}
 function removeItem(k,i){if(confirm('Retirer cet élément ?')){record();[d.parts,d.units,d.lib,d.points][k].splice(i,1);if(k==1)d.points.forEach(p=>p.dist.splice(i,1));change()}}
-function replaceProject(p){if(!dirty||confirm('Abandonner les modifications non enregistrées ?')){clearImage();sharedPlans.clear();approved19='';workMode=0;zoom=1;d=normal(p);if(!d.auto&&d.sumFlows===undefined)d.sumFlows=hasBalancedFlows(d);active=true;selected=d.parts.length;undo=[];redo=[];dirty=false;show(0)}}
+function replaceProject(p){if(!dirty||confirm('Abandonner les modifications non enregistrées ?')){clearImage();for(const plan of sharedPlans.values())URL.revokeObjectURL(plan.url);sharedPlans.clear();approved19='';workMode=0;zoom=1;d=normal(p);if(!d.auto&&d.sumFlows===undefined)d.sumFlows=hasBalancedFlows(d);active=true;selected=d.parts.length;undo=[];redo=[];dirty=false;show(0)}}
 function fresh(){projectForm()}
 el('creation').onsubmit=e=>{
  e.preventDefault();let name=el('projectName').value.trim(),rev=el('revision').value.trim()
@@ -2359,7 +2404,7 @@ function downloadText(filename,mime,content){
 function exportCSV(){
  const r=compute(d)
  if(r.warnings.some(t=>!t.includes('partage égal'))||d.parts.some(a=>a.flow<=0||!area(a))||r.levels.some(v=>!Number.isFinite(v)))return alert('Compléter les spectres, débits et diamètres et vérifier les répartitions avant export.')
- const rows=[['AcoustiFlow 0.19','SIMULATION NON VALIDÉE',d.name,d.rev,r.estimated?(r.warnings.some(t=>t.includes("partage égal"))?"Partage égal à vérifier":"Partage estimé selon les sections"):''],['Nœud','Amont','Composant','Débit m³/h','Section mm','Longueur 2D m','Vitesse m/s','Puissance %',...F.map(f=>'Lw '+f+' Hz'),'LwA','Origine','Référence']]
+ const rows=[['AcoustiFlow 0.19.1','SIMULATION NON VALIDÉE',d.name,d.rev,r.estimated?(r.warnings.some(t=>t.includes("partage égal"))?"Partage égal à vérifier":"Partage estimé selon les sections"):''],['Nœud','Amont','Composant','Débit m³/h','Section mm','Longueur 2D m','Vitesse m/s','Puissance %',...F.map(f=>'Lw '+f+' Hz'),'LwA','Origine','Référence']]
  r.values.forEach((v,i)=>{
  const a=d.parts[i-1]
  rows.push([i,a?.parent??'',a?.name??'Ventilateur',a?.flow??'',a?dimension(a):'',a?metres(lengthM(d,i)):'',a?fmt(speed(a)):'',a&&r.c[a.parent].length>1?r.shares[i]:100,...v.map(fmt),fmt(r.levels[i]),(a||d).origin||'À documenter',(a||d).ref||''])
@@ -2392,6 +2437,7 @@ function exportPlan(){
 function save(){if(!active)return fresh();let a=document.createElement('a');a.download=d.name.replace(/[^a-z0-9éàè_-]/gi,'_')+'.acoustiflow';a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);dirty=false}
 function valid(p){
 if(!Studio.valid(p.studio))return false
+if(p.planScales!==undefined&&(!Array.isArray(p.planScales)||p.planScales.length>500||!p.planScales.every(a=>a&&typeof a.key==='string'&&a.key.length<=1100&&typeof a.hash==='string'&&/^[a-f0-9]{64}$/.test(a.hash)&&Number.isSafeInteger(a.page)&&a.page>0&&[a.w,a.h].every(v=>Number.isFinite(v)&&v>0&&v<=100000))||new Set(p.planScales.map(a=>a.key)).size!==p.planScales.length))return false
 const ids=(p.studio||[]).map(t=>t.uid).filter(Boolean)
 if(new Set(ids).size!==ids.length)return false
 if(p.integrated!==undefined&&typeof p.integrated!=='boolean'||p.origin19!==undefined&&(!Array.isArray(p.origin19)||p.origin19.length!==2||!p.origin19.every(Number.isFinite)))return false

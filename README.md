@@ -1,8 +1,23 @@
-# AcoustiFlow 0.13
+# AcoustiFlow 0.14
 
 [Ouvrir le prototype](https://zytay1.github.io/AcoustiFlow/)
 
 Pré-étude indicative en français. Aucune validation pour une étude d’exécution. Le dépôt est public. Ne jamais y déposer de plans, de fiches privées ou d’affaires.
+
+## Estimer le niveau sonore dans une pièce
+
+1. Créer les pièces dans le projet. Dans **Réseau VMC**, saisir les huit puissances du ventilateur côté réseau au débit étudié, en dB non pondérés.
+2. Insérer un élément **Gaine** pour chaque longueur droite à comptabiliser. Étalonner le plan ou saisir la longueur réelle dans Tableau. Une liaison graphique vers un accessoire ne crée pas de longueur acoustique supplémentaire.
+3. Vérifier les pertes des terminaux, silencieux et registres au point de fonctionnement. Les huit champs de perte vides autorisent le modèle disponible. Une saisie en dB ou en dB/m remplace ce modèle. Une saisie partielle suspend le total. Quand le bruit propre reste vide, il est négligé. Aucun bruit d’écoulement n’est généré automatiquement.
+4. Sur chaque bouche ou diffuseur, choisir la pièce, la distance au même point d’écoute et le facteur de directivité Q. Renseigner une fois les dimensions intérieures et le coefficient d’absorption moyen pondéré par les surfaces. Les valeurs par octave priment sur la moyenne. Les remarques cliquables ouvrent les champs à compléter.
+5. Dans **Résultats**, vérifier les affectations, les contributions, les pertes et les parts de puissance. L’export CSV inclut les spectres et les niveaux estimés. Seuls les terminaux affectés à la pièce sont pris en compte. Un terminal affecté incomplet suspend son total.
+
+### Hypothèses du moteur 0.14
+
+- [ASHRAE Handbook 2019, chapitre 49](https://handbook.ashrae.org/handbooks/A19/SI/A19_Ch49/a19_ch49_si.aspx), tableaux 16, 19, 22 et 23. Gaines droites en tôle nue. En rectangulaire, interpolation linéaire en fonction du rapport périmètre/section entre les géométries publiées, avec rapport de côtés limité à 4. En circulaire, diamètre maximal 1 520 mm et aucune perte retenue à 8 kHz. Plafond de calcul de 50 dB par gaine et par octave. Les grandes longueurs demandent une vérification spécifique.
+- Coudes rectangulaires à 90° arrondis ou à angle vif sans aubes, largeur dans le plan du coude. Aucune atténuation retenue pour un coude circulaire. Aux dérivations, partage proportionnel aux sections de sortie, sinon égal si une section manque ou en mode manuel sans parts imposées. Pas de réflexion supplémentaire au té. Vérifier les anciennes affaires dont la répartition était égale avant la version 0.14.
+- Réduction progressive ou en sortie de dérivation sans crédit automatique. Pour un changement brusque isolé entre conduits circulaires, option de calcul en ondes planes avec m rapport des sections. Perte de 10 log₁₀((1+m)²/(4m)) si le bord supérieur de bande reste sous 0,586 × 343 / D, D étant le plus grand diamètre en mètres. Contrôler les réductions après redimensionnement.
+- [ASHRAE Fundamentals 2017, chapitre 8](https://handbook.ashrae.org/Handbooks/F17/SI/f17_ch08/f17_ch08_si.aspx). Local parallélépipédique de surface intérieure totale S, champ direct et diffus stationnaire, sources ponctuelles indépendantes. Par bande et par terminal, R = Sα/(1−α) et Lp = Lw + 10 log₁₀(Q/(4πr²) + 4/R). Somme énergétique au même point puis pondération A. Vérifier la validité en champ proche et aux basses fréquences. Hors bruit de fond, transmissions latérales et rayonnement des parois. Le résultat ne permet pas de vérifier le LnAT.
 
 ## Choisir une méthode de travail
 
@@ -15,7 +30,7 @@ Dans Réseau VMC, trois vues partagent la même affaire.
 ## Démarrer une étude
 
 1. Cliquer sur Nouvelle affaire et renseigner le nom et l’indice. Au démarrage, aucune affaire n’est chargée. Les copies locales existantes restent accessibles dans Affaires récentes.
-2. Dans Réseau VMC, renseigner la source en dB par octave. Sélectionner un élément et ajouter ses composants en aval. À une dérivation, le partage égal de la puissance acoustique est une hypothèse de préétude. Pour saisir des parts documentées totalisant 100 %, sélectionner une branche puis ouvrir « Bruit réparti ». Ne pas déduire deux fois cette répartition dans les pertes.
+2. Dans Réseau VMC, renseigner la source en dB par octave. Sélectionner un élément et ajouter ses composants en aval. À une dérivation, le partage par section de sortie est une hypothèse de préétude. Pour saisir des parts documentées totalisant 100 %, sélectionner une branche puis ouvrir « Bruit réparti ». Ne pas déduire deux fois cette répartition dans les pertes.
 3. Déplacer les symboles en vue Plan 2D. Le fond PDF (une page au choix), PNG ou JPEG est local et temporaire. Les positions des éléments sont enregistrées dans le projet, sans l’image. Le schéma SVG exporté ne contient pas le fond de plan.
 4. Saisir les données de chaque composant et leur origine. Une perte manquante suspend le calcul de la bande concernée. Laisser le bruit propre vide uniquement lorsqu’il est négligeable.
 5. Pour les groupes extérieurs, renseigner les puissances jour et nuit, Q et les distances. Ajouter les récepteurs dans Extérieur et renseigner les résiduels. Un seul rejet VMC peut être inclus à la fois.
@@ -47,9 +62,9 @@ Choisir une section circulaire ou rectangulaire. La vitesse découle du débit e
 
 ## Hypothèses et limites
 
-Une source VMC, branches sans boucle, gaines circulaires ou rectangulaires pour la vitesse, parts identiques à toutes les octaves. La bibliothèque est propre au projet. Les types des accessoires ne déterminent pas automatiquement leurs pertes. La simulation extérieure suppose des sources ponctuelles indépendantes en champ lointain sans écran ni météo. Les expressions sont décrites dans l’aide de l’application.
+Une source VMC, branches sans boucle, gaines circulaires ou rectangulaires pour la vitesse, parts identiques à toutes les octaves. La bibliothèque est propre au projet. Les modèles automatiques couvrent uniquement les cas décrits ci-dessus. La simulation extérieure suppose des sources ponctuelles indépendantes en champ lointain sans écran ni météo. Les expressions sont décrites dans l’aide de l’application.
 
-La CAO complète, les traitements de pièce, la cartographie, les catalogues exhaustifs, les comptes, le stockage distant, les imports DWG, l’IA, les rapports et la conformité normative restent à développer. Le fichier CSV ne remplace pas un classeur de calcul.
+La CAO complète, le traitement détaillé des réflexions, la cartographie, les catalogues exhaustifs, les comptes, le stockage distant, les imports DWG, l’IA, les rapports et la conformité normative restent à développer. Le fichier CSV ne remplace pas un classeur de calcul.
 
 ## Dessiner un réseau avec la version 0.13
 

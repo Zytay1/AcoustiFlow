@@ -73,10 +73,10 @@ body.drafting{background:#f5f7fb}
 <dialog id="newProject"><form id="creation"><h2 id=newTitle>Nouvelle affaire</h2><label>Nom du projet<input id="projectName" maxlength="80" required autofocus></label><label>Indice<input id="revision" maxlength="80" required></label><div id=info6 class=pair></div><div class=line><button type=button onclick="el('newProject').close()">Annuler</button><button class=primary id=createBtn>Créer l’affaire</button></div></form></dialog>
 <header><strong><svg viewBox="0 0 98 57" aria-label="AF"><path d="M1 54L31 5Q35 0 42 3L69 54H54L36 20L16 54Z" fill="#0058fb"/><path d="M42 3L69 54H54L35 18Z" fill="#032673"/><path d="M24 45L31 33H75L68 45ZM50 27L63 3H97L90 16H71L65 27Z" fill="#0452ef"/></svg>AcoustiFlow</strong>
 <nav id="nav"></nav><button id=saveBtn onclick="save()">Enregistrer ↓</button></header>
-<main><div class=context id=context><small id=status>SESSION LOCALE • 0.15</small><button onclick="el('upload').click()">Ouvrir une affaire</button></div><input hidden type=file id="upload" accept=".acoustiflow,.json">
-<div id="view"></div><footer>Version 0.15 • Simulation indicative uniquement • Aucune validation réglementaire<br>Copie de récupération locale toutes les 5 minutes. Enregistre le fichier avant de quitter.</footer>
+<main><div class=context id=context><small id=status>SESSION LOCALE • 0.16</small><button onclick="el('upload').click()">Ouvrir une affaire</button></div><input hidden type=file id="upload" accept=".acoustiflow,.json">
+<div id="view"></div><footer>Version 0.16 • Simulation indicative uniquement • Aucune validation réglementaire<br>Copie de récupération locale toutes les 5 minutes. Enregistre le fichier avant de quitter.</footer>
 <details><summary>Aide et hypothèses de calcul</summary><section>
-<p>Réseau VMC • Arbre de chemins à partir d’une source. Chaque branche reçoit la fraction de puissance saisie avant ses pertes et son bruit propre. Les distances extérieures sont propres à chaque récepteur. Saisis les puissances sonores non pondérées en dB par octave. Chaque tronçon soustrait sa perte en dB puis ajoute énergétiquement son bruit propre de sortie. Laisse vide uniquement si ce bruit est négligeable. Modèles pour gaines métalliques nues et coudes rectangulaires à 90° selon ASHRAE 2019, chap. 49, tableaux 16, 19, 22 et 23. Interpolation linéaire selon le périmètre divisé par la section en rectangulaire. Pas de crédit à 8 kHz en circulaire ni pour les coudes circulaires. Aucun bruit régénéré calculé automatiquement.</p>
+<p>Réseau VMC • Arbre de chemins à partir d’une source. Chaque branche reçoit la fraction de puissance saisie avant ses pertes et son bruit généré. Les distances extérieures sont propres à chaque récepteur. Saisis les puissances sonores non pondérées en dB par octave. Chaque tronçon soustrait sa perte en dB puis ajoute énergétiquement son bruit généré de sortie. Les cases vides activent la recherche automatique. Vérifier tout bruit inconnu. Modèles pour gaines métalliques nues et coudes rectangulaires à 90° selon ASHRAE 2019, chap. 49, tableaux 16, 19, 22 et 23. Interpolation linéaire selon le périmètre divisé par la section en rectangulaire. Pas de crédit à 8 kHz en circulaire ni pour les coudes circulaires. Bruit généré selon les données disponibles dans le catalogue et les points enregistrés dans l’affaire.</p>
 <p>Répartition proportionnelle aux sections de sortie en automatique, à parts égales si elles manquent. Réductions progressives et jonctions sans perte supplémentaire. Pour une transition circulaire brusque isolée, estimation 10 log₁₀((1+m)²/(4m)), m rapport des sections, si f√2 &lt; 0,586 × 343 / D maximal en mètres. Autres bandes à 0 dB.</p>
 <p>Local parallélépipédique, source ponctuelle et champ diffus stationnaire. Par octave, Lp = Lw + 10 log₁₀(Q/(4πr²) + 4/R), avec R = Sα/(1−α), S surface intérieure totale et α moyen pondéré par les surfaces (ASHRAE Fundamentals 2017, chap. 8). Addition énergétique des terminaux indépendants au même point avant pondération A. Vérifier la directivité, la distance et la diffusion du champ, notamment en basse fréquence.</p>
 <p>Somme énergétique = 10 log₁₀ Σ 10^(L/10). Pondération A de 63 à 8 000 Hz en dB : −26,2 / −16,1 / −8,6 / −3,2 / 0 / 1,2 / 1 / −1,1.</p>
@@ -131,7 +131,7 @@ function modelCard(i){
 function modelMenu(kind='',a=null){
  const list=products.filter(m=>!kind||(kind==='Silencieux'?m.len:!m.len))
  const current=list.find(m=>m.id===a?.model)||list.find(m=>m.dia===a?.dia&&(!m.net||m.net===a.net)&&(!m.q||m.q===a.flow))||list[0]
- return '<details class=makers '+(a?'':'open')+'><summary>Catalogue Lindab et VIM · '+list.length+'</summary><input type=search aria-label="Filtrer le catalogue" placeholder="Marque, gamme, diamètre…" oninput="filterModels(this.value)"><label>Modèle et raccordement (mm)<select id=prodChoice onchange="previewModel()">'+list.map(m=>'<option value="'+m.id+'" '+(current===m?'selected':'')+'>'+productTitle(m)+'</option>').join('')+'</select></label><div id=prodCard>'+modelCard(current.id)+'</div>'+btn(a?'Appliquer au composant':'Ajouter au réseau','applyModel()')+(a&&a.model!=null?btn('Dissocier la fiche','detachModel()'):'')+'<p>Vérifier le bruit propre et la perte de charge au débit réel. Les dimensions du produit ne remplacent pas la longueur de gaine.</p></details>'
+ return '<details class=makers '+(a?'':'open')+'><summary>Catalogue Lindab et VIM · '+list.length+'</summary><input type=search aria-label="Filtrer le catalogue" placeholder="Marque, gamme, diamètre…" oninput="filterModels(this.value)"><label>Modèle et raccordement (mm)<select id=prodChoice onchange="previewModel()">'+list.map(m=>'<option value="'+m.id+'" '+(current===m?'selected':'')+'>'+productTitle(m)+'</option>').join('')+'</select></label><div id=prodCard>'+modelCard(current.id)+'</div>'+btn(a?'Appliquer au composant':'Ajouter au réseau','applyModel()')+(a&&a.model!=null?btn('Dissocier la fiche','detachModel()'):'')+'<p>Vérifier le bruit généré et la perte de charge au débit réel. Les dimensions du produit ne remplacent pas la longueur de gaine.</p></details>'
 }
 function filterModels(term){
  const select=el('prodChoice')
@@ -148,18 +148,18 @@ function filterModels(term){
 }
 function previewModel(){el('prodCard').innerHTML=modelCard(+el('prodChoice').value)}
 function detachModel(){
- record();const a=d.parts[selected-1];delete a.model;a.origin='À documenter';change()
+ record();const a=d.parts[selected-1];delete a.model;delete a.valvePower;delete a.valveFlow;delete a.low63;a.origin='À documenter';change()
 }
 function applyModel(){
  const m=products[+el('prodChoice').value],name=productTitle(m),symbol=m.len?'Silencieux':'Bouche'
  const base={...part(name),symbol,model:m.id,ref:name,origin:'Fiche fabricant',net:m.net||d.net||nets[0],flow:m.q||null,dia:m.dia,rect:false,linear:false,loss:m.loss?.slice()||emptyBands()}
  if(tab===4){attach(base);return}
  const a=d.parts[selected-1]
- if(!a||!confirm('Appliquer '+name+' ? Le raccordement, les pertes et le bruit propre précédents seront remplacés. Vérifiez le débit et les données de fonctionnement.'))return
+ if(!a||!confirm('Appliquer '+name+' ? Le raccordement, les pertes et le bruit généré précédents seront remplacés. Vérifiez le débit et les données de fonctionnement.'))return
  record()
  base.flow=m.q||a.flow
  if(!m.net)base.net=a.net||base.net
- delete a.curve;delete a.useCurve;Object.assign(a,base,{drop:null,zeta:null,byK:false,rate:emptyBands()})
+ delete a.valvePower;delete a.valveFlow;delete a.low63;delete a.curve;delete a.useCurve;Object.assign(a,base,{drop:null,zeta:null,byK:false,rate:emptyBands()})
  delete a.autoDia
  if(a.beforeAuto)Object.assign(a.beforeAuto,{dia:m.dia,w:null,h:null})
  change()
@@ -227,9 +227,10 @@ function checks(r){
  if(info.issue==='length'||a.linear&&!(lengthM(d,j)>0))todo.push(issueBtn(j,'length',name+' · longueur en mètres ou étalonnage'))
  if(!['length','size'].includes(info.issue)&&(!bands||bands.includes(null)))todo.push(issueBtn(j,a.linear?'rate':'loss',name+' · atténuation '+(a.linear?'en dB/m':'en dB')+' · '+missingBands(bands)))
  if(info.step?.includes(null))todo.push(issueBtn(j,'step','Réduction '+a.step.key+' · liaison '+j+' · atténuation · '+missingBands(a.step.loss)))
- if(a.useCurve&&generatedNoise(a).includes(null))todo.push(issueBtn(j,'curve',name+' · vérifier les deux spectres et les vitesses encadrant le régime'))
- if(!a.useCurve&&a.noise.some(Number.isFinite)&&a.noise.includes(null))todo.push(issueBtn(j,'noise',name+' · bruit propre partiel · '+missingBands(a.noise)))
- if(!a.useCurve&&a.noise.every(x=>x==null)&&['Bouche','Diffuseur','Silencieux','Registre'].includes(a.symbol||a.name))todo.push(issueBtn(j,'noise',name+' · bruit propre négligé, à vérifier'))
+ const sound=noiseInfo(a)
+ if(a.useCurve&&sound.blocked)todo.push(issueBtn(j,'curve',name+' · vérifier les deux spectres et les vitesses encadrant le régime'))
+ if(!a.useCurve&&a.noise.some(Number.isFinite)&&a.noise.includes(null))todo.push(issueBtn(j,'noise',name+' · bruit généré partiel · '+missingBands(a.noise)))
+ if(!a.useCurve&&a.noise.every(x=>x==null)&&!sound.bands.every(Number.isFinite)&&(sound.blocked||(a.symbol||a.name)!=='Gaine'))todo.push(issueBtn(j,'sound',name+' · '+esc(sound.label)+(sound.blocked?'':' · bruit négligé')))
  const m=products[a.model]
  if(m?.loss&&(a.linear||a.loss.some((x,i)=>x!==m.loss[i])))todo.push(issueBtn(j,'model',name+' · atténuation modifiée, contrôler la fiche'))
  if(m&&(m.dia!==a.dia||a.rect||m.q&&a.flow!==m.q||m.net&&m.net!==a.net))todo.push(issueBtn(j,'model',name+' · vérifier la compatibilité avec la fiche'))
@@ -245,7 +246,7 @@ function checks(r){
 }
 function checkList(r){
  const todo=checks(r)
- return '<div class=check13><b>'+ (todo.length?todo.length+' point'+(todo.length>1?'s':'')+' à vérifier':'Données de base renseignées')+'</b><p>Puissance en gaine de 63 à 8 000 Hz. Saisir le Lw du ventilateur au débit étudié et les pertes non modélisées. Pour la pression dans une pièce, renseigner ses dimensions, son absorption et chaque point de diffusion. Le bruit propre laissé vide est négligé. Vérifier ce choix avec les fiches.</p>'+todo.join('')+'</div>'
+ return '<div class=check13><b>'+ (todo.length?todo.length+' point'+(todo.length>1?'s':'')+' à vérifier':'Données de base renseignées')+'</b><p>Puissance en gaine de 63 à 8 000 Hz. Saisir le Lw du ventilateur au débit étudié et les pertes non modélisées. Pour la pression dans une pièce, renseigner ses dimensions, son absorption et chaque point de diffusion. Un bruit généré inconnu est négligé et peut conduire à sous-estimer le niveau. Vérifier ce choix avec les fiches.</p>'+todo.join('')+'</div>'
 }
 function markFields(fields){
  const list=Array.from(fields).filter(Boolean)
@@ -267,6 +268,13 @@ function resolveIssue(j,what){
  const all=s=>[...document.querySelectorAll(s)]
  if(what==='room')return d.rooms?.length?markFields([el('roomSelect')]):projectForm(true)
  if(what==='split')return markFields([el('splitButton')])
+ if(what==='pressure16')return markFields([a.byK?document.querySelector('.inspector select[onchange*="byK"]'):get(k+'drop')])
+ if(what==='sound'){
+ const m=products[a.model]
+ if(m&&!operatingPoint(a,m))return markFields([el('prodChoice')])
+ if(corrections16[m?.line])return markFields([get(k+(a.valveFlow===a.flow&&a.valvePower!=null&&m.line==='KI'&&a.low63==null?'low63':'valvePower'))])
+ return markFields([el('soundPanel')])
+ }
  if(what==='curve'){
  const fields=all('[data-k^="'+k+'curve."],[data-k^="'+k+'noise."]')
  return markFields(fields.some(v=>!v.value)?fields.filter(v=>!v.value):fields.filter(v=>v.dataset.k.includes('curve.')))
@@ -372,7 +380,7 @@ function compute(p){
  for(let a of p.parts){
  const detail=acousticLoss(p,values.length,c),loss=detail.total
  losses.push(detail)
- const noise=generatedNoise(a),partial=(a.useCurve||noise.some(Number.isFinite))&&noise.includes(null)
+ const {bands:noise,blocked:partial}=noiseInfo(a,p)
  if(a.linear&&detail.loss.includes(null))warnings.push('Tronçon '+values.length+' • compléter les dB/m et étalonner le tracé.');const x=values[a.parent],split=c[a.parent].length>1?10*Math.log10(shares[values.length]/100):0
  values.push(x.map((v,i)=>partial||blocked.has(a.parent)||loss[i]===null?NaN:sum([v+split-loss[i],noise[i]??-Infinity])))
  }
@@ -862,7 +870,7 @@ function network(){
  const a=d.parts[selected-1],k='parts.'+(selected-1),c=topology(d)
  if(a)a.rate??=emptyBands()
  let props=selected?'<details><summary>Raccordement et dimensions</summary>'+field(k+'.name','Désignation')+'<label>Amont<select onchange="connectTo(+this.value)">'+c.slice(0,selected).map((_,i)=>'<option value="'+i+'" '+(i===a.parent?'selected':'')+'>'+nameOf(i)+'</option>').join('')+'</select></label>'+sizing(a,k)+'</details>'+localFields(a,k)+splitControls(a,c)+'<details><summary>Insérer sur la gaine</summary>'+insertUI()+'</details>':'<p>Renseigne le spectre au départ du réseau, sans pondération A.</p>'
- return '<div class=split><section class=canvas>'+(workMode===2?schedule():'')+'<div class=planFrame '+(workMode===2?'hidden':'')+'>'+compactTools()+'<div class=tool>'+liveBar()+'<div class=line><nav>'+kinds.map((t,i)=>btn(toolIcon(i)+t,'addKind(kinds['+i+'])').replace('<button','<button draggable="true" data-kind="'+i+'"')).join('')+'</nav><nav>'+btn('↶ Annuler','revert(true)')+btn('↷ Rétablir','revert(false)')+btn('−','scalePlan(-.15)')+btn('＋','scalePlan(.15)')+(planMode?'<button id=percent onclick="setZoom(1)" title="Retour à 100 %"></button>'+btn('Cadrer','fitPlan()'):'')+'</nav></div></div><div id=planStatus></div><div id=plan></div><div class="line bottom12"><span>'+(tracing?'Cliquez pour prolonger le réseau · Échap pour finir':'Glissez un accessoire sur une gaine pour l’insérer')+'</span>'+btn('Exporter SVG','exportPlan()')+'</div></div><div id=warning></div></section><section class=inspector><h2>Propriétés · '+nameOf(selected)+'</h2>'+acousticsPanel(a)+props+'<div id=out></div>'+(selected?btn('Copier en bibliothèque','copyPart(selected-1)')+' '+btn('Retirer','cut()'):'')+'</section></div><details class=panel12><summary>Données acoustiques par octave</summary>'+source(selected?k+'.':'')+table(['Hz',...F],selected?[[a.linear?'Perte (dB/m)':'Perte (dB)',...spectrum(k+(a.linear?'.rate':'.loss'))],['Lw propre (dB)',...spectrum(k+'.noise')]]:[['Lw (dB)',...spectrum('fan')]])+(selected?curveUI(a,k):'')+'<div id=applied></div><p>En mode linéaire, seule la valeur en dB/m multipliée par la longueur du tracé depuis le nœud amont est appliquée. Laisser les huit pertes vides pour utiliser un modèle disponible. Une saisie partielle suspend le résultat. Une case de bruit propre vide indique un bruit négligé. Le partage du bruit est indiqué dans Résultats. Ne déduis pas cette répartition deux fois.</p></details><details class=panel12><summary>Résultats par tronçon</summary><div id=routes></div></details>'
+ return '<div class=split><section class=canvas>'+(workMode===2?schedule():'')+'<div class=planFrame '+(workMode===2?'hidden':'')+'>'+compactTools()+'<div class=tool>'+liveBar()+'<div class=line><nav>'+kinds.map((t,i)=>btn(toolIcon(i)+t,'addKind(kinds['+i+'])').replace('<button','<button draggable="true" data-kind="'+i+'"')).join('')+'</nav><nav>'+btn('↶ Annuler','revert(true)')+btn('↷ Rétablir','revert(false)')+btn('−','scalePlan(-.15)')+btn('＋','scalePlan(.15)')+(planMode?'<button id=percent onclick="setZoom(1)" title="Retour à 100 %"></button>'+btn('Cadrer','fitPlan()'):'')+'</nav></div></div><div id=planStatus></div><div id=plan></div><div class="line bottom12"><span>'+(tracing?'Cliquez pour prolonger le réseau · Échap pour finir':'Glissez un accessoire sur une gaine pour l’insérer')+'</span>'+btn('Exporter SVG','exportPlan()')+'</div></div><div id=warning></div></section><section class=inspector><h2>Propriétés · '+nameOf(selected)+'</h2>'+acousticsPanel(a)+props+'<div id=out></div>'+(selected?btn('Copier en bibliothèque','copyPart(selected-1)')+' '+btn('Retirer','cut()'):'')+'</section></div><details class=panel12><summary>Données acoustiques par octave</summary>'+source(selected?k+'.':'')+table(['Hz',...F],selected?[[a.linear?'Perte (dB/m)':'Perte (dB)',...spectrum(k+(a.linear?'.rate':'.loss'))],[(a.useCurve?'Spectre bas (dB)':'Bruit généré par l’accessoire (dB)')+' <abbr tabindex="0" title="Puissance sonore produite par le passage de l’air, ajoutée après atténuation. Ne pas recopier les pertes.">ⓘ</abbr>',...spectrum(k+'.noise')]]:[['Lw (dB)',...spectrum('fan')]])+(selected?'<details><summary>Comment renseigner le bruit généré ?</summary>Il s’agit du bruit créé par le passage de l’air dans cet élément. La ligne Perte réduit le bruit entrant. Le bruit généré est ajouté ensuite par somme énergétique. Laisser les huit cases vides pour la recherche automatique. Une saisie manuelle est prioritaire. Sans spectre disponible, la contribution est négligée.</details>'+soundPanel(a,k)+curveUI(a,k):'')+'<div id=applied></div><p>En mode linéaire, seule la valeur en dB/m multipliée par la longueur du tracé depuis le nœud amont est appliquée. Laisser les huit pertes vides pour utiliser un modèle disponible. Une saisie partielle suspend le résultat. Le tableau Lw retenu indique le spectre utilisé. Le partage du bruit est indiqué dans Résultats. Ne déduis pas cette répartition deux fois.</p></details><details class=panel12><summary>Résultats par tronçon</summary><div id=routes></div></details>'
 }
 function scalePlan(x){setZoom(zoom*(x>0?1.25:.8))}
 function setZoom(value,e){
@@ -1144,7 +1152,89 @@ function soloReport(){
  return '<aside><small>RÉVERBÉRATION T60 · 500 Hz</small><div class=big>'+(ready?rt[3].toFixed(2).replace('.',','):'—')+' s</div>Volume '+fmt(V>0?V:NaN)+' m³ · surface totale '+fmt(S>0&&V>0?S:NaN)+' m²</aside>'+advice+'<aside><small>PRESSION AU POINT D’ÉCOUTE</small><div class=big>'+fmt(level)+' dB(A)</div>'+(sources.length?'Somme énergétique des sources':'Ajouter une source pour calculer le niveau sonore.')+'</aside>'+(notes?'<div class=check13><b>À compléter</b>'+notes+'</div>':'')+(ready?table(['Hz','α moyen','T60 (s)',...(!multi&&sources.length?['Lp (dB)']:[])],F.map((f,i)=>[f,alpha[i].toFixed(3).replace('.',','),rt[i].toFixed(2).replace('.',','),...(!multi&&sources.length?[fmt(sum(sources.map(t=>t.bands[i])))]:[])])):'')+(sources.length?table(['Source','Distance (m)','Q','LpA (dB)'],sources.map(t=>[esc(t.a.name),fmt(t.a.distance),fmt(t.a.directivity),fmt(t.level)])):'')+(multi?'<p>Approximation globale pour les sources LwA avec l’absorption à 1 000 Hz. Préférer les octaves si disponibles.</p>':'')+'<p>Sabine · T60 = 0,161 V / (S α). Champ direct et diffus, sources ponctuelles indépendantes. Estimation moins fiable en champ proche, aux basses fréquences ou en local très absorbant. Hors bruit de fond et transmissions entre locaux.</p>'
 }
 function focusSolo(k){markFields([k.startsWith('#')?document.querySelectorAll('[data-finish]')[+k[1]]:document.querySelector('[data-k="'+k+'"]')])}
-function generatedNoise(a){
+// Lindab air valves, technical data p. 2, duct mounting. Missing corrections remain unknown.
+const corrections16={
+ KSU:{125:[-7,-7,-6,-5,-8,-4,-12,-28],160:[-3,-3,-7,-5,-2,-12,-16,-29],200:[-5,-5,-7,-8,-2,-9,-13,-30]},
+ KI:{125:[null,2,4,-2,-7,-14,-25,-37],160:[null,6,5,-3,-9,-14,-26,-36],200:[null,5,5,-2,-8,-16,-24,-36]}
+}
+function operatingPoint(a,m){
+ return !!m&&!a.rect&&a.dia===m.dia&&a.flow>0&&(!m.net||m.net===a.net)&&(!m.q||m.q===a.flow)
+}
+function silencerPoints(p,a){
+ return (p.soundPoints||[]).filter(t=>t.model===a.model&&t.net===a.net).sort((a,b)=>a.flow-b.flow)
+}
+function noiseInfo(a,p=d){
+ const m=products[a.model],match=operatingPoint(a,m),coeff=corrections16[m?.line]?.[m?.dia]
+ const result=(bands,label,blocked=false)=>({bands,label,blocked})
+ if(a.useCurve){
+  const bands=curveNoise(a)
+  return bands.includes(null)?result(bands,'Interpolation impossible · vérifier les spectres et les vitesses',true):result(bands,'Estimation · interpolation selon la vitesse')
+ }
+ if(a.noise.some(Number.isFinite))return result(a.noise,a.noise.includes(null)?'Saisie incomplète':'Spectre saisi · vérifier le régime',a.noise.includes(null))
+ if(coeff&&Number.isFinite(a.valvePower)){
+  if(!match||a.valveFlow!==a.flow)return result(emptyBands(),'Régime modifié · actualiser la puissance ou vérifier le raccordement',true)
+  const bands=coeff.map(v=>v==null?a.low63??null:a.valvePower+v)
+  return result(bands,'Lindab · LwA saisi + corrections '+m.line+(m.line==='KI'?(bands[0]==null?' · 63 Hz à compléter':' · 63 Hz saisi'):''),bands.includes(null))
+ }
+ if(m&&!match)return result(emptyBands(),'Inconnu · vérifier débit, réseau et diamètre')
+ if(m?.len){
+  const points=silencerPoints(p,a),exact=points.find(t=>t.flow===a.flow)
+  if(exact)return result(exact.bands,'Fiche enregistrée dans l’affaire · '+exact.ref)
+  const i=points.findIndex(t=>t.flow>a.flow)
+  if(i>0){
+   const lo=points[i-1],hi=points[i],f=Math.log(a.flow/lo.flow)/Math.log(hi.flow/lo.flow)
+   return result(lo.bands.map((v,b)=>v+f*(hi.bands[b]-v)),'Estimation · entre '+lo.flow+' et '+hi.flow+' m³/h · '+lo.ref+' / '+hi.ref)
+  }
+  if(points.length)return result(emptyBands(),'Inconnu · débit hors des points enregistrés')
+ }
+ if(m?.lwa){
+  const pressure=a.byK?null:a.drop
+  const global=m.lwa[[70,100,136,160].indexOf(pressure)]
+  if(global!=null)return result(emptyBands(),'VIM · '+global+' dB(A) à '+pressure+' Pa · global uniquement, hors calcul')
+  return result(emptyBands(),'VIM · spectre inconnu, consulter les niveaux globaux selon la pression')
+ }
+ return result(emptyBands(),coeff?'Inconnu · renseigner le LwA de la bouche':'Inconnu · aucun spectre disponible')
+}
+function generatedNoise(a){return noiseInfo(a).bands}
+function saveNoisePoint(){
+ const a=d.parts[selected-1],m=products[a.model]
+ if(!m?.len||!nets.includes(a.net)||!operatingPoint(a,m)||a.useCurve||!a.noise.every(Number.isFinite))return alert('Vérifier le diamètre, le débit et les huit valeurs du spectre fixe.')
+ const ref=prompt('Référence de la fiche du bruit généré, page ou sélection fabricant (80 caractères maximum)')
+ if(!ref?.trim()||ref.trim().length>80)return
+ const old=silencerPoints(d,a).find(t=>t.flow===a.flow)
+ if(old&&!confirm('Remplacer le spectre enregistré pour ce débit dans toute l’affaire ?'))return
+ if(!old&&d.soundPoints?.length>=500)return alert('Limite de 500 points.')
+ record()
+ d.soundPoints??=[]
+ if(old)d.soundPoints.splice(d.soundPoints.indexOf(old),1)
+ d.soundPoints.push({model:a.model,net:a.net,flow:a.flow,bands:a.noise.slice(),ref:ref.trim()})
+ a.noise=emptyBands();change();resolveIssue(selected,'sound')
+}
+function removeNoisePoint(i){
+ if(!confirm('Retirer ce point de toute l’affaire ?'))return
+ record();d.soundPoints.splice(i,1);change();resolveIssue(selected,'sound')
+}
+function soundPanel(a,k){
+ const m=products[a.model],coeff=corrections16[m?.line]?.[m?.dia]
+ let html='<div id=soundPanel tabindex="-1"><div id=noiseStatus aria-live=polite></div>'
+ if(!a.useCurve&&coeff)html+='<p>Lire le LwA émis par la bouche sur l’abaque au débit et au réglage étudiés. Les corrections par octave sont appliquées automatiquement. <a target="_blank" rel="noopener" href="https://itsolution.lindab.com/lindabwebproductsdoc/pdf/documentation/ads/lindab/technical/'+m.line.toLowerCase()+'.pdf#page=2">Abaque Lindab ↗</a></p><div class=pair>'+field(k+'.valvePower','Puissance de la bouche LwA · dB(A)')+(m.line==='KI'?field(k+'.low63','63 Hz · dB, à documenter séparément'):'')+'</div>'
+ if(!a.useCurve&&m?.lwa)html+='<p>Le niveau global dépend de la perte locale en Pa. Les valeurs 70, 100, 136 et 160 Pa sont documentées pour ce modèle. Un niveau global seul ne permet pas de déduire les octaves.</p>'+btn('Vérifier la pression','resolveIssue('+selected+',&quot;pressure16&quot;)')
+ if(!a.useCurve&&m?.len){
+  const points=silencerPoints(d,a)
+  html+='<p>Les pertes du silencieux ne donnent pas son bruit généré. Pour réutiliser un spectre fabricant, saisir les huit valeurs ci-dessus au débit actuel puis enregistrer le point. Entre deux débits, estimation automatique pour la même référence et le même réseau.</p>'+btn('Enregistrer ce spectre fabricant','saveNoisePoint()')
+  if(points.length)html+=table(['Débit m³/h','Source',''],points.map(t=>[t.flow,esc(t.ref),btn('Retirer','removeNoisePoint('+d.soundPoints.indexOf(t)+')')]))
+ }
+ return html+'</div>'
+}
+function noiseStatus(a){
+ const info=noiseInfo(a),complete=info.bands.every(Number.isFinite)
+ return '<aside><b>Bruit généré par l’accessoire</b> · '+fmt(a.flow)+' m³/h · '+fmt(speed(a))+' m/s<br>'+esc(info.label)+(info.blocked?' · calcul suspendu':complete?'':' · contribution négligée, résultat potentiellement sous-estimé')+'</aside>'+(info.bands.some(Number.isFinite)?table(['Hz',...F],[['Lw retenu (dB)',...info.bands.map(fmt)]]):'')
+}
+function noiseSummary(){
+ return '<details><summary>Bruit généré par les accessoires · sources et valeurs retenues</summary>'+table(['Élément','Origine',...F],d.parts.map((a,i)=>[nameOf(i+1),esc(noiseInfo(a).label),...generatedNoise(a).map(fmt)]))+'</details>'
+}
+
+function curveNoise(a){
  if(!a.useCurve)return a.noise
  const v=speed(a),{low,high,upper}=a.curve
  if(!(low>0&&high>low&&v>=low&&v<=high))return emptyBands()
@@ -1157,7 +1247,7 @@ function toggleCurve(){
 }
 function curveUI(a,k){
  const key=k+'.curve.'
- return '<details id=curvePanel '+(a.useCurve?'open':'')+'><summary>Bruit propre selon la vitesse</summary>'+btn(a.useCurve?'Utiliser le spectre fixe':'Interpoler entre deux régimes','toggleCurve()')+(a.useCurve?'<p>Utiliser deux mesures du même accessoire, à réglage et section identiques. Saisir le spectre bas dans la ligne Lw propre ci-dessus et le haut ici. Interpolation en dB selon log(v), sans extrapolation. Vérifier les mesures après redimensionnement.</p><div class=pair>'+field(key+'low','Vitesse basse (m/s)',.01,150)+field(key+'high','Vitesse haute (m/s)',.01,150)+'</div>'+table(F,[spectrum(key+'upper')])+'<div id=regenerated></div>':'')+'</details>'
+ return '<details id=curvePanel '+(a.useCurve?'open':'')+'><summary>Estimer le bruit généré entre deux vitesses</summary>'+btn(a.useCurve?'Utiliser le spectre fixe':'Interpoler entre deux régimes','toggleCurve()')+(a.useCurve?'<p>Utiliser deux mesures du même accessoire, à réglage et section identiques. Saisir le spectre bas dans la ligne Spectre bas ci-dessus et le haut ici. Interpolation en dB selon log(v), sans extrapolation. Vérifier les mesures après redimensionnement.</p><div class=pair>'+field(key+'low','Vitesse basse (m/s)',.01,150)+field(key+'high','Vitesse haute (m/s)',.01,150)+'</div>'+table(F,[spectrum(key+'upper')])+'<div id=regenerated></div>':'')+'</details>'
 }
 function options15(r){
  let html='<h2>Pistes de réduction du bruit</h2>'
@@ -1166,41 +1256,44 @@ function options15(r){
  const dia=sizesSR.find(v=>speed({...a,dia:v})<=limit(a))
  return [btn(nameOf(i+1)+' · '+fmt(speed(a))+' m/s · '+(dia?'étudier Ø'+dia+' mm':'étudier une section plus grande'),'choose('+(i+1)+')')]
  })
- html+=tips.join('')+'<p>Objectif de pression au point d’écoute à préciser dans les propriétés de la pièce. Comparaison à diamètre constant, juste après le ventilateur. Vérifier le débit, le bruit propre du silencieux, son encombrement et sa perte de charge avant sélection.</p>'
+ html+=tips.join('')+'<p>Objectif de pression au point d’écoute à préciser dans les propriétés de la pièce. Comparaison à diamètre constant, juste après le ventilateur. Vérifier le débit, le bruit généré du silencieux, son encombrement et sa perte de charge avant sélection.</p>'
  const first=d.parts[r.c[0][0]-1]
  const candidates=r.c[0].length===1&&!first.rect&&first.flow>0?products.filter(m=>m.len&&m.dia===first.dia):[]
  const targets=r.rooms.filter(t=>Number.isFinite(t.room.goal)&&Number.isFinite(t.level))
  if(!targets.length)return html
  if(r.warnings.length||d.parts.some((a,i)=>!a.flow||!area(a)||!r.c[i+1].length&&(!terminal(a)||!r.rooms.some(t=>t.nodes.includes(i+1)))))return html+'<aside>Compléter le réseau, les affectations et les débits avant comparaison.</aside>'
- const trials=candidates.map(m=>({m,rooms:compute({...d,fan:d.fan.map((x,i)=>x==null?null:x-m.loss[i])}).rooms}))
+ const trials=candidates.map(m=>{
+ const info=noiseInfo({...part('Silencieux'),model:m.id,flow:first.flow,dia:first.dia,net:first.net})
+ return {m,info,rooms:compute({...d,fan:d.fan.map((x,i)=>x==null?null:sum([x-m.loss[i],info.bands[i]??-Infinity]))}).rooms}
+ })
  for(const t of targets){
  const gap=t.level-t.room.goal
  html+='<h3>'+esc(t.room.label)+' · objectif '+fmt(t.room.goal)+' dB(A)</h3>'
  if(gap<=0){html+='<p>Niveau estimé inférieur ou égal à la cible.</p>';continue}
  html+='<p>Écart estimé +'+fmt(gap)+' dB. Vérifier en priorité la contribution de '+nameOf(t.sources.reduce((a,b)=>a.level>b.level?a:b).j)+'.</p>'
  if(!trials.length){html+='<p>Comparaison disponible pour un départ circulaire unique de débit et diamètre connus, présent au catalogue.</p>';continue}
- const list=trials.map(q=>({m:q.m,v:q.rooms[r.rooms.indexOf(t)].level})).filter(q=>Number.isFinite(q.v))
+ const list=trials.map(q=>({m:q.m,info:q.info,v:q.rooms[r.rooms.indexOf(t)].level})).filter(q=>Number.isFinite(q.v))
  const rows=['Lindab','VIM'].flatMap(b=>{
  const line=list.filter(q=>q.m.brand===b).sort((a,b)=>a.v-b.v)
  const pick=line.filter(x=>x.v<=t.room.goal).sort((a,b)=>a.m.len-b.m.len)[0]||line[0]
  if(!pick)return []
- return [['<a href="'+pick.m.url+'" target="_blank" rel="noopener">'+productTitle(pick.m)+'</a>',fmt(pick.v),fmt(t.level-pick.v),pick.v<=t.room.goal?'Atteinte en simulation':'Insuffisant']]
+ return [['<a href="'+pick.m.url+'" target="_blank" rel="noopener">'+productTitle(pick.m)+'</a>',pick.info.bands.every(Number.isFinite)?esc(pick.info.label):'Inconnu · négligé',fmt(pick.v),fmt(t.level-pick.v),pick.v<=t.room.goal?'Atteinte en simulation':'Insuffisant']]
  })
- html+=table(['Silencieux étudié','LpA estimé','Gain (dB)','Cible'],rows)
- if(list.length&&list.every(q=>q.v>t.room.goal))html+='<p>Étudier le bruit propre des accessoires en aval et le traitement absorbant de la pièce.</p>'
+ html+=table(['Silencieux étudié','Bruit généré','LpA estimé','Gain (dB)','Cible'],rows)
+ if(list.length&&list.every(q=>q.v>t.room.goal))html+='<p>Étudier le bruit généré des accessoires en aval et le traitement absorbant de la pièce.</p>'
  }
  return html
 }
 function studyHTML(){
  const solo=tab===6,s=d.solo
- let h='<h1>AcoustiFlow · Note de préétude acoustique</h1><p>'+esc(d.name)+' · Indice '+esc(d.rev)+' · '+new Date().toLocaleDateString('fr-FR')+' · v0.15</p>'
+ let h='<h1>AcoustiFlow · Note de préétude acoustique</h1><p>'+esc(d.name)+' · Indice '+esc(d.rev)+' · '+new Date().toLocaleDateString('fr-FR')+' · v0.16</p>'
  function geometry(t){
  return '<h3>'+esc(t.label)+'</h3><p>'+roomKeys.map(k=>fmt(t[k])).join(' × ')+' m · '+(t.bySurface?t.finish.map((v,i)=>surfaces[i]+' '+(finishes[v]?.[0]||'—')).join(' / ')+' · extrêmes estimés à 63 et 8 000 Hz':'Absorption saisie')+'</p>'+table(['Hz',...F],[['α',...F.map((_,i)=>absorption(t,i)?.toFixed(3)??'—')]])
  }
  if(solo)h+=geometry(s)+soloReport()+table(['Source','LwA',...F],s.sources.map(a=>[esc(a.name),a.octaves?fmt(wa(a.bands.map(v=>v??NaN))):fmt(a.lwa),...F.map((_,i)=>a.octaves?fmt(a.bands[i]):'—')]))
  else{
  const r=compute(d)
- h+=roomReport(r)+r.rooms.map(t=>geometry(t.room)+table(['Terminal','Distance (m)','Q','LpA'],t.sources.map(v=>[nameOf(v.j),fmt(d.parts[v.j-1].distance),fmt(d.parts[v.j-1].directivity),fmt(v.level)]))).join('')+options15(r)+routeTable(r)+table(['Lw sortie',...F],r.values.map((v,i)=>[nameOf(i),...v.map(fmt)]))+table(['Pertes dB',...F],r.losses.slice(1).map((v,i)=>[nameOf(i+1)+' · '+v.method,...v.total.map(fmt)]))+table(['Bruit propre',...F],d.parts.map((a,i)=>[nameOf(i+1)+(a.useCurve?' · interpolé':''),...generatedNoise(a).map(fmt)]))+'<h2>Points à contrôler</h2>'+checks(r).map(x=>'<div>'+x+'</div>').join('')
+ h+=roomReport(r)+r.rooms.map(t=>geometry(t.room)+table(['Terminal','Distance (m)','Q','LpA'],t.sources.map(v=>[nameOf(v.j),fmt(d.parts[v.j-1].distance),fmt(d.parts[v.j-1].directivity),fmt(v.level)]))).join('')+options15(r)+routeTable(r)+table(['Lw sortie',...F],r.values.map((v,i)=>[nameOf(i),...v.map(fmt)]))+table(['Pertes dB',...F],r.losses.slice(1).map((v,i)=>[nameOf(i+1)+' · '+v.method,...v.total.map(fmt)]))+table(['Bruit généré','Origine',...F],d.parts.map((a,i)=>[nameOf(i+1),esc(noiseInfo(a).label),...generatedNoise(a).map(fmt)]))+'<h2>Points à contrôler</h2>'+checks(r).map(x=>'<div>'+x+'</div>').join('')
  }
  return h+'<p>Par source, Lp = Lw + 10 log₁₀(Q/(4πr²) + 4(1−α)/(Sα)). Somme énergétique au même point. Les tirets indiquent une donnée absente ou sans objet. Estimation indicative sans validation réglementaire.</p>'
 }
@@ -1293,7 +1386,7 @@ function metrics(){
  if(el('autoInfo')){let a=d.parts[selected-1];el('autoInfo').innerHTML='<aside>'+(!a.flow?'Raccorder les bouches ou diffuseurs et renseigner leurs débits.':!limit(a)?'Vitesse de projet à renseigner.':a.flow+' m³/h • limite '+limit(a)+' m/s<br><b>'+(area(a)?dimension(a)+' mm':'Section hors gamme')+'</b>')+'</aside>'}
  const l=lengthM(d,selected),a=d.parts[selected-1]
  el('metrics').innerHTML='<aside><small>LONGUEUR EN PLAN　 /　 VITESSE</small><br><b>'+metres(l)+' m　 ·　 '+fmt(speed(a))+' m/s</b>'+(a.linear&&!(l>0)?'<br>Étalonnez le plan et vérifiez le tracé.':'')+'</aside>'
- if(el('regenerated'))el('regenerated').innerHTML='Vitesse '+fmt(speed(a))+' m/s'+table(F,[generatedNoise(a).map(fmt)])
+ el('noiseStatus').innerHTML=noiseStatus(a)
  el('applied').innerHTML=acousticLoss(d,selected,topology(d)).method+table(['Pertes cumulées du tronçon',...F],[['dB',...lossBands(d,selected).map(fmt)]])
 }
 let planMode=true,backdrop='',dragging=false
@@ -1541,7 +1634,7 @@ function outside(r){
 }
 function results(r){
  let leaves=r.c.flatMap((a,i)=>a.length?[]:[i])
- return roomReport(r)+'<details><summary>Atténuations appliquées · dB</summary>'+table(['Élément','Méthode','Part %',...F],r.losses.slice(1).map((v,i)=>[nameOf(i+1),v.method,fmt(r.shares[i+1]??100),...v.total.map(fmt)]))+'</details><div class=line><h2>Sorties du réseau</h2>'+btn('Tableau CSV • Excel','exportCSV()')+'</div><p>Puissances en dB par octave. Le niveau en gaine ne donne pas directement la pression dans une pièce.</p>'+(r.estimated?'<aside>Estimation avec partage du bruit selon les sections connues, sinon à parts égales, sur les dérivations automatiques. À vérifier avant utilisation.</aside>':'')+table(['Sortie',...F,'LwA'],leaves.map(i=>[nameOf(i),...r.values[i].map(fmt),fmt(r.levels[i])]))+checkList(r)+'<br>'+outside(r)+'<h2>Détail des chemins</h2>'+leaves.map(i=>{
+ return roomReport(r)+noiseSummary()+'<details><summary>Atténuations appliquées · dB</summary>'+table(['Élément','Méthode','Part %',...F],r.losses.slice(1).map((v,i)=>[nameOf(i+1),v.method,fmt(r.shares[i+1]??100),...v.total.map(fmt)]))+'</details><div class=line><h2>Sorties du réseau</h2>'+btn('Tableau CSV • Excel','exportCSV()')+'</div><p>Puissances en dB par octave. Le niveau en gaine ne donne pas directement la pression dans une pièce.</p>'+(r.estimated?'<aside>Estimation avec partage du bruit selon les sections connues, sinon à parts égales, sur les dérivations automatiques. À vérifier avant utilisation.</aside>':'')+table(['Sortie',...F,'LwA'],leaves.map(i=>[nameOf(i),...r.values[i].map(fmt),fmt(r.levels[i])]))+checkList(r)+'<br>'+outside(r)+'<h2>Détail des chemins</h2>'+leaves.map(i=>{
  let chain=[i];while(i){i=d.parts[i-1].parent;chain.unshift(i)}
  return '<details><summary>'+nameOf(chain.at(-1))+' • '+chain.length+' étapes</summary>'+(r.estimated?'<aside>Estimation avec partage du bruit selon les sections connues, sinon à parts égales, sur les dérivations automatiques. À vérifier avant utilisation.</aside>':'')+table(['Sortie',...F,'LwA'],chain.map(n=>[nameOf(n),...r.values[n].map(fmt),fmt(r.levels[n])]))+'</details>'}).join('')
 }
@@ -1661,7 +1754,7 @@ el('creation').onsubmit=e=>{
 document.addEventListener('focusin',e=>{if(e.target.dataset.k||e.target.dataset.origin)record()})
 document.addEventListener('input',e=>{let a=e.target;if(a.dataset.origin){let [o,k]=path(a.dataset.origin);o[k]=a.value;dirty=true;return}
 if(!a.dataset.k)return;if(!a.validity.valid||a.type=='text'&&a.required&&!a.value.trim()){if(el('liveData'))el('liveData').textContent='Corrigez la saisie pour reprendre le calcul.';a.setCustomValidity('Champ à compléter ou hors plage');if(el('out'))el('out').innerHTML='<aside class=warn>Saisie incomplète • résultats suspendus</aside>';return}
-let [o,k]=path(a.dataset.k);a.classList.remove('required13');if(k==='dia')delete o.autoDia;o[k]=a.type=='number'?a.value===''?null:+a.value:a.value;if(a.type=='number'&&/^(fan|parts|units)\./.test(a.dataset.k)&&!a.dataset.k.endsWith('.r')){let prefix=a.dataset.k.replace(/(fan|loss|noise|rate)\.\d+$|[^.]+$/,'');let [obj]=path(prefix+'origin');obj.origin='À documenter';let sel=document.querySelector('[data-origin="'+prefix+'origin"]');if(sel)sel.value=obj.origin}dirty=true;if(!document.querySelector('#view input:invalid'))update()})
+let [o,k]=path(a.dataset.k);a.classList.remove('required13');if(k==='dia')delete o.autoDia;if(k==='valvePower')o.valveFlow=o.flow;o[k]=a.type=='number'?a.value===''?null:+a.value:a.value;if(a.type=='number'&&/^(fan|parts|units)\./.test(a.dataset.k)&&!a.dataset.k.endsWith('.r')&&!/\.(noise|valvePower|low63|curve)\b/.test(a.dataset.k)){let prefix=a.dataset.k.replace(/(fan|loss|noise|rate)\.\d+$|[^.]+$/,'');let [obj]=path(prefix+'origin');obj.origin='À documenter';let sel=document.querySelector('[data-origin="'+prefix+'origin"]');if(sel)sel.value=obj.origin}dirty=true;if(!document.querySelector('#view input:invalid'))update()})
 document.addEventListener('input',e=>e.target.setCustomValidity(''),true)
 document.addEventListener('click',e=>{let a=document.querySelector('#view input:invalid');if(a&&e.target.closest('button')&&!el('newProject').open){e.stopPropagation();a.reportValidity()}},true)
 function downloadText(filename,mime,content){
@@ -1674,7 +1767,7 @@ function downloadText(filename,mime,content){
 function exportCSV(){
  const r=compute(d)
  if(r.warnings.some(t=>!t.includes('partage égal'))||d.parts.some(a=>a.flow<=0||!area(a))||r.levels.some(v=>!Number.isFinite(v)))return alert('Compléter les spectres, débits et diamètres et vérifier les répartitions avant export.')
- const rows=[['AcoustiFlow 0.15','SIMULATION NON VALIDÉE',d.name,d.rev,r.estimated?(r.warnings.some(t=>t.includes("partage égal"))?"Partage égal à vérifier":"Partage estimé selon les sections"):''],['Nœud','Amont','Composant','Débit m³/h','Section mm','Longueur 2D m','Vitesse m/s','Puissance %',...F.map(f=>'Lw '+f+' Hz'),'LwA','Origine','Référence']]
+ const rows=[['AcoustiFlow 0.16','SIMULATION NON VALIDÉE',d.name,d.rev,r.estimated?(r.warnings.some(t=>t.includes("partage égal"))?"Partage égal à vérifier":"Partage estimé selon les sections"):''],['Nœud','Amont','Composant','Débit m³/h','Section mm','Longueur 2D m','Vitesse m/s','Puissance %',...F.map(f=>'Lw '+f+' Hz'),'LwA','Origine','Référence']]
  r.values.forEach((v,i)=>{
  const a=d.parts[i-1]
  rows.push([i,a?.parent??'',a?.name??'Ventilateur',a?.flow??'',a?dimension(a):'',a?metres(lengthM(d,i)):'',a?fmt(speed(a)):'',a&&r.c[a.parent].length>1?r.shares[i]:100,...v.map(fmt),fmt(r.levels[i]),(a||d).origin||'À documenter',(a||d).ref||''])
@@ -1683,6 +1776,8 @@ function exportCSV(){
  d.parts.forEach((a,i)=>{if(a.step)rows.push([a.step.key,i+1,a.step.drop??'',...r.losses[i+1].step.map(fmt)])})
  rows.push([],['Élément','Atténuation appliquée',...F])
  r.losses.slice(1).forEach((v,i)=>rows.push([i+1,v.method,...v.total.map(fmt)]))
+ rows.push([],['Bruit généré','Origine',...F])
+ d.parts.forEach((a,i)=>rows.push([i+1,noiseInfo(a).label,...generatedNoise(a).map(fmt)]))
  rows.push([],['Pièce','Terminaux affectés',...F.map(f=>'Lp '+f+' Hz'),'LpA estimé hors bruit de fond'])
  for(const t of r.rooms)rows.push([t.room.label,t.nodes.join(' / '),...t.bands.map(fmt),Number.isFinite(t.level)?fmt(t.level):'Incomplet'])
  rows.push([],['Récepteur','Période','Résiduel dB(A)','Sources dB(A)','Ambiant dB(A)','Émergence dB',...(d.emerge?['Limite globale dB','Ambiant cible dB(A)','Sources max. dB(A)']:[])])
@@ -1710,6 +1805,8 @@ if(p.solo!==undefined){
  if(!str(s.label)||!num(s.targetRT??null,.01,100)||!roomValid(s)||!Array.isArray(s.sources)||s.sources.length>100||!s.sources.every(a=>str(a.name)&&typeof a.octaves==='boolean'&&num(a.lwa??null)&&arr(a.bands,num)&&num(a.distance??null,.1,10000)&&num(a.directivity??null,.01,100)))return false
 }
 if(!(p.rooms||[]).every(roomValid)||![...p.parts,...p.lib].every(a=>(a.useCurve===undefined||typeof a.useCurve==='boolean')&&(!a.useCurve&&a.curve===undefined||a.curve&&num(a.curve.low??null,.01,150)&&num(a.curve.high??null,.01,150)&&arr(a.curve.upper,num))))return false
+if(p.soundPoints!==undefined&&(!Array.isArray(p.soundPoints)||p.soundPoints.length>500||!p.soundPoints.every(t=>Number.isInteger(t.model)&&products[t.model]?.len&&nets.includes(t.net)&&t.flow>0&&num(t.flow,0,1e6)&&str(t.ref)&&arr(t.bands,v=>Number.isFinite(v)&&num(v)))))return false
+if(![...p.parts,...p.lib].every(a=>num(a.valvePower??null)&&num(a.low63??null)&&num(a.valveFlow??null,0,1e6)))return false
 if(p.autoSound!==undefined&&typeof p.autoSound!=='boolean')return false
 if(p.rooms&&(!Array.isArray(p.rooms)||new Set(p.rooms.map(t=>t.id)).size!==p.rooms.length))return false
 if(!p.parts.every(a=>num(a.distance??null,.1,10000)&&num(a.directivity??null,.01,100)&&[a.square,a.abrupt,a.step?.abrupt].every(v=>v===undefined||typeof v==='boolean')))return false

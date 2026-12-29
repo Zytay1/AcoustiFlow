@@ -1,10 +1,10 @@
-# AcoustiFlow 0.19.1
+# AcoustiFlow 0.19.2
 
 [Ouvrir le prototype](https://zytay1.github.io/AcoustiFlow/)
 
 Pré-étude indicative en français. Aucune validation pour une étude d’exécution. Le dépôt est public. Ne jamais y déposer de plans, de fiches privées ou d’affaires.
 
-## Étude complète · version 0.19.1
+## Étude complète · version 0.19.2
 
 Créer une affaire et choisir **Étude complète**, **Réseau seul** ou **Pièce seule**. La navigation comprend Accueil, Bâtiment, Réseaux CVC, Visualisation 3D, Acoustique, Environnement, Bibliothèque et Résultats. Les commandes de climatisation restent accessibles dans Réseaux CVC. La synchronisation spatiale concerne le réseau VMC.
 
@@ -133,7 +133,9 @@ Renseigner les débits terminaux puis contrôler les vitesses de dimensionnement
 
 ## Pertes de charge
 
-Le calcul utilise les longueurs 2D, le diamètre hydraulique, la rugosité saisie et les propriétés de l’air modifiables. La méthode de Darcy–Weisbach avec Colebrook est limitée ici aux conduits rigides en régime turbulent établi. Les sections rectangulaires donnent une approximation. Voir [ASHRAE, Duct Design](https://handbook.ashrae.org/handbooks/f17/si/F17_Ch21/f17_ch21_si.aspx).
+Dans Réseaux CVC → Pertes de charge, la rugosité absolue par défaut est de 0,09 mm pour une gaine rigide en acier galvanisé (hypothèse moyenne ASHRAE, chapitre 21, tableau 1). Vérifier la construction, les joints et leur espacement. La valeur de l’affaire prime sur cette hypothèse. Dans les propriétés d’un élément, « Rugosité de la liaison » permet de remplacer cette valeur pour la gaine entrante uniquement. Effacer une saisie pour revenir à la valeur héritée. Zéro reste une valeur explicite.
+
+Le tableau donne la rugosité retenue et sa provenance, puis la rugosité relative ε/Dh sans unité. Par exemple, pour une gaine de diamètre 200 mm en galva, 0,09 / 200 = 0,00045. Le calcul utilise les longueurs de liaison, le diamètre hydraulique, la rugosité relative et les propriétés de l’air modifiables. La méthode de Darcy–Weisbach avec Colebrook est limitée ici aux conduits rigides en régime turbulent établi. Les sections rectangulaires donnent une approximation. Voir [ASHRAE, Duct Design](https://handbook.ashrae.org/handbooks/f17/si/F17_Ch21/f17_ch21_si.aspx).
 
 Saisir les pertes locales au débit étudié en Pa ou indiquer un coefficient basé sur la vitesse entrante. Pour les tés, répartir les pertes entre le té et les compléments des branches sans double compte. Justifier chaque zéro. Le chemin le plus résistant apparaît lorsque toutes les branches sont renseignées. Vérifier à nouveau les données fabricant après changement de débit.
 

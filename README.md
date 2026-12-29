@@ -1,8 +1,17 @@
-# AcoustiFlow 0.16
+# AcoustiFlow 0.17
 
 [Ouvrir le prototype](https://zytay1.github.io/AcoustiFlow/)
 
 Pré-étude indicative en français. Aucune validation pour une étude d’exécution. Le dépôt est public. Ne jamais y déposer de plans, de fiches privées ou d’affaires.
+
+## Régulateurs RDR et bouches BDOP · 0.17
+
+- Sélectionner Registre puis la référence VIM RDR et le diamètre réel. Raccorder le terminal et renseigner le débit et la pression différentielle du régulateur en Pa. Les plages dépendent de la variante exacte. Respecter les distances minimales au terminal de trois diamètres au soufflage et un en extraction.
+- VIM 2025, p. 1410–1411. Les 196 niveaux tabulés à 50, 100, 150 et 200 Pa sont utilisés pour les RDR. La plage mécanique peut être plus large que les points acoustiques. Faute de tableau HP distinct, saisir la puissance globale documentée pour un RDR HP. Un registre générique accepte aussi une puissance globale.
+- Sélectionner Bouche puis VIM BDOP, préciser diamètre, débit, sens et nombre de déflecteurs fermés au soufflage. Reprise et extraction utilisent la colonne extraction sans déflecteur. Les 114 couples de pression et de puissance de la page 1387 alimentent les deux calculs. Quand le fabricant indique moins de 20 dB(A), la valeur de 20 est retenue comme borne haute au point documenté.
+- Interpolation linéaire de préétude entre points adjacents valides, sans extrapolation ni interpolation acoustique à partir des bornes. Une case absente ne vaut pas zéro. Un point inconnu pour ces références suspend le total en l’absence de saisie complémentaire.
+- Ordre de priorité acoustique des nouvelles références, du plus prioritaire au moins prioritaire — spectre par octave, LwA saisi pour le régime, valeur de catalogue. Les puissances globales sont ajoutées énergétiquement au total pondéré A, sans inventer d’octaves. Elles suivent le partage aux dérivations sans crédit d’atténuation aval, même en présence d’un silencieux. En pièce, leur correction utilise l’absorption à 1 000 Hz. Le total peut donc différer du calcul basé uniquement sur les octaves affichées. Préférer un spectre documenté pour une étude détaillée.
+- En mode automatique, une atténuation absente sur un registre ou une BDOP est traitée comme 0 dB de perte par hypothèse. Vérifier les hypothèses, le réglage et le montage avant utilisation.
 
 ## Bruit généré par les accessoires · 0.16
 

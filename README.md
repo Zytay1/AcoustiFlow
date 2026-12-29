@@ -1,8 +1,23 @@
-# AcoustiFlow 0.14
+# AcoustiFlow 0.15
 
 [Ouvrir le prototype](https://zytay1.github.io/AcoustiFlow/)
 
 Pré-étude indicative en français. Aucune validation pour une étude d’exécution. Le dépôt est public. Ne jamais y déposer de plans, de fiches privées ou d’affaires.
+
+## Pièce seule · sans réseau
+
+Depuis l’accueil, cliquer sur **Simuler une pièce seule**. La simulation est enregistrée dans le fichier de l’affaire, indépendamment des bouches du réseau. Une seule simulation indépendante est conservée par fichier.
+
+- Pour la réverbération seule, saisir les trois dimensions intérieures et les revêtements ou un coefficient moyen. Les profils Bureau, Séjour et Local technique proposent des hypothèses modifiables. Utiliser les fiches des matériaux réels dès que possible.
+- Le calcul de [Sabine](https://www.montana.edu/rmaher/eele217_sp13/reverberation_time.pdf) donne un temps indicatif par octave. Le coefficient moyen pondère les parois par leur surface. Les valeurs de [référence](https://www.acousticalsurfaces.com/acoustic_IOI/101home.htm) de 125 à 4 000 Hz sont prolongées par la valeur voisine aux deux extrémités. Mobilier, ouvertures et occupants ne sont pas modélisés séparément. La cible facultative à 500 Hz donne une aire équivalente supplémentaire, à distinguer de la surface physique à poser.
+- Pour la pression, ajouter les sources et renseigner leur puissance sonore, distance et directivité au même point. Préférer les huit octaves. Avec une puissance globale LwA, la correction est approchée avec l’absorption à 1 000 Hz. Une valeur de pression LpA relevée à une distance donnée ne remplace pas la puissance.
+- **Note PDF** ouvre la fenêtre d’impression. Choisir l’enregistrement au format PDF. Les résultats restent indicatifs et ne traitent pas l’isolement entre locaux.
+
+## Assistances réseau · 0.15
+
+Dans les propriétés de la pièce, fixer un objectif de pression. Dans Résultats, la comparaison simule un silencieux après le ventilateur sur un départ circulaire unique, au même diamètre. Elle conserve les bruits propres aval. Pour chaque marque, elle indique le modèle le plus court atteignant la cible parmi les références disponibles, sinon celui donnant le niveau le plus faible. Chaque pièce est étudiée séparément. Vérifier la vitesse, le bruit propre du silencieux ajouté, la pression disponible et la mise en œuvre avant toute sélection. Le simulateur ne modifie pas le réseau.
+
+Dans Données acoustiques par octave, le bruit propre peut suivre la vitesse si deux spectres documentés pour le même accessoire, le même réglage et la même section sont disponibles. Interpolation par octave en dB proportionnelle au logarithme du rapport des vitesses, sans extrapolation. Il s’agit d’une approximation de projet. Le mode fixe reste disponible. La note PDF réseau est accessible dans Résultats.
 
 ## Estimer le niveau sonore dans une pièce
 
@@ -64,7 +79,7 @@ Choisir une section circulaire ou rectangulaire. La vitesse découle du débit e
 
 Une source VMC, branches sans boucle, gaines circulaires ou rectangulaires pour la vitesse, parts identiques à toutes les octaves. La bibliothèque est propre au projet. Les modèles automatiques couvrent uniquement les cas décrits ci-dessus. La simulation extérieure suppose des sources ponctuelles indépendantes en champ lointain sans écran ni météo. Les expressions sont décrites dans l’aide de l’application.
 
-La CAO complète, le traitement détaillé des réflexions, la cartographie, les catalogues exhaustifs, les comptes, le stockage distant, les imports DWG, l’IA, les rapports et la conformité normative restent à développer. Le fichier CSV ne remplace pas un classeur de calcul.
+La CAO complète, le traitement détaillé des réflexions, la cartographie, les catalogues exhaustifs, les comptes, le stockage distant, les imports DWG, l’IA, les rapports d’exécution et la conformité normative restent à développer. Le fichier CSV ne remplace pas un classeur de calcul.
 
 ## Dessiner un réseau avec la version 0.13
 

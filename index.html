@@ -69,12 +69,15 @@ body.drafting{background:#f5f7fb}
 @media(max-width:1490px){header nav{order:3;flex:1 0 100%;justify-content:start;overflow:auto;flex-wrap:nowrap}header nav button{white-space:nowrap}}
 #study15{display:none}
 @media print{body:has(#study15)>:not(#study15){display:none!important}body{background:white}#study15{display:block;font:10pt/1.45 system-ui}#study15 .scroll{overflow:visible;margin:10px 0}#study15 table{width:100%;min-width:0;font-size:8pt;table-layout:auto}#study15 td,#study15 th{white-space:normal;overflow-wrap:anywhere;min-width:0;padding:4px}#study15 tr,#study15 aside{break-inside:avoid}#study15 h2,#study15 h3{break-after:avoid}#study15 details,#study15 .check13{display:none}#study15 .big{font-size:20pt}}
+.st button:not(.primary):not(.on):hover{color:#06398e;background:#e6eeff}.stpad details{margin-top:12px}.st{padding:0;overflow:hidden}.sthead,.sttools,#stStats{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sthead{padding:13px 18px;border-bottom:1px solid #d5deed}.sthead h2,.st h2{margin:0}.sthead select{width:auto;max-width:45%;margin:0}.sthead span{margin-left:auto;font-size:13px}.stbody{display:grid;grid-template-columns:minmax(0,1fr) 335px}.stleft,.stright{min-width:0}.stright{border-left:1px solid #d4dfef}.stpad{padding:15px}.stpad label{margin:10px 0}.sttools{padding:10px;border-bottom:1px solid #dae3ef;gap:4px}.stpad .sttools{padding:8px 0}.sttools button{padding:8px;font-size:13px}.st button.on{background:#104deb;color:white}.st .stcheck{display:flex;align-items:center;gap:9px}.stcheck input{width:auto;margin:0}.stcanvas{display:flex;height:clamp(390px,56vh,820px);background:#fafcff}.stcanvas svg{width:0;flex:1;touch-action:none;cursor:grab}.stcanvas svg+svg{border-left:1px solid #dce5ef;background:linear-gradient(155deg,#fff,#edf3fb)}#stHint,#stStats,#stResults{padding:10px 16px;font-size:13px}#stStats{justify-content:space-between;color:#123775;background:#edf5ff}#stAlert:not(:empty){padding:10px;background:#fff0ee;color:#952c15;margin-top:8px}#stPlan{cursor:crosshair}.stpad input:invalid{border-color:#b92233}
+@media(max-width:980px){.stbody{grid-template-columns:1fr}.stcanvas{height:365px}.stright{border-top:1px solid #dae3ef}.sthead select{max-width:100%}.sthead span{margin:0}}
+@media(max-width:630px){.stcanvas:has(svg:first-child[style*="block"]+svg[style*="block"]){flex-direction:column;height:565px}.stcanvas svg{width:100%;height:0}.stcanvas svg+svg{border-top:1px solid #dae3ef}}
 </style>
 <dialog id="newProject"><form id="creation"><h2 id=newTitle>Nouvelle affaire</h2><label>Nom du projet<input id="projectName" maxlength="80" required autofocus></label><label>Indice<input id="revision" maxlength="80" required></label><div id=info6 class=pair></div><div class=line><button type=button onclick="el('newProject').close()">Annuler</button><button class=primary id=createBtn>Créer l’affaire</button></div></form></dialog>
 <header><strong><svg viewBox="0 0 98 57" aria-label="AF"><path d="M1 54L31 5Q35 0 42 3L69 54H54L36 20L16 54Z" fill="#0058fb"/><path d="M42 3L69 54H54L35 18Z" fill="#032673"/><path d="M24 45L31 33H75L68 45ZM50 27L63 3H97L90 16H71L65 27Z" fill="#0452ef"/></svg>AcoustiFlow</strong>
 <nav id="nav"></nav><button id=saveBtn onclick="save()">Enregistrer ↓</button></header>
-<main><div class=context id=context><small id=status>SESSION LOCALE • 0.17</small><button onclick="el('upload').click()">Ouvrir une affaire</button></div><input hidden type=file id="upload" accept=".acoustiflow,.json">
-<div id="view"></div><footer>Version 0.17 • Simulation indicative uniquement • Aucune validation réglementaire<br>Copie de récupération locale toutes les 5 minutes. Enregistre le fichier avant de quitter.</footer>
+<main><div class=context id=context><small id=status>SESSION LOCALE • 0.18</small><button onclick="el('upload').click()">Ouvrir une affaire</button></div><input hidden type=file id="upload" accept=".acoustiflow,.json">
+<div id="view"></div><footer>Version 0.18 • Simulation indicative uniquement • Aucune validation réglementaire<br>Copie de récupération locale toutes les 5 minutes. Enregistre le fichier avant de quitter.</footer>
 <details><summary>Aide et hypothèses de calcul</summary><section>
 <p>Réseau VMC • Arbre de chemins à partir d’une source. Chaque branche reçoit la fraction de puissance saisie avant ses pertes et son bruit généré. Les distances extérieures sont propres à chaque récepteur. Saisis les puissances sonores non pondérées en dB par octave. Chaque tronçon soustrait sa perte en dB puis ajoute énergétiquement son bruit généré de sortie. Les cases vides activent la recherche automatique. Vérifier tout bruit inconnu. Modèles pour gaines métalliques nues et coudes rectangulaires à 90° selon ASHRAE 2019, chap. 49, tableaux 16, 19, 22 et 23. Interpolation linéaire selon le périmètre divisé par la section en rectangulaire. Pas de crédit à 8 kHz en circulaire ni pour les coudes circulaires. Bruit généré selon les données disponibles dans le catalogue et les points enregistrés dans l’affaire.</p>
 <p>Répartition proportionnelle aux sections de sortie en automatique, à parts égales si elles manquent. Réductions progressives et jonctions sans perte supplémentaire. Pour une transition circulaire brusque isolée, estimation 10 log₁₀((1+m)²/(4m)), m rapport des sections, si f√2 &lt; 0,586 × 343 / D maximal en mètres. Autres bandes à 0 dB.</p>
@@ -90,7 +93,7 @@ const group=()=>({name:'PAC',day:null,night:null,r:null,q:null})
 const blank=()=>({name:'',rev:'',room:'',fan:emptyBands(),parts:[],units:[],bg:[null,null],include:false,r:null,q:null,lib:[]})
 let d=blank(),tab=0,dirty=false
 
-const pages=['Accueil','Réseau VMC','Climatisation','Extérieur','Bibliothèque','Résultats','Pièce seule'],esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),fmt=n=>Number.isFinite(n)?n.toFixed(1).replace('.',','):'—',sum=a=>10*Math.log10(a.reduce((s,x)=>s+10**(x/10),0)),lp=(l,r,q)=>[l,r,q].every(Number.isFinite)?l+10*Math.log10(q/(4*Math.PI*r*r)):NaN,wa=x=>sum(x.map((v,i)=>v+A[i]))
+const pages=['Accueil','Réseau VMC','Climatisation','Extérieur','Bibliothèque','Résultats','Pièce seule','Pièce 3D'],esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),fmt=n=>Number.isFinite(n)?n.toFixed(1).replace('.',','):'—',sum=a=>10*Math.log10(a.reduce((s,x)=>s+10**(x/10),0)),lp=(l,r,q)=>[l,r,q].every(Number.isFinite)?l+10*Math.log10(q/(4*Math.PI*r*r)):NaN,wa=x=>sum(x.map((v,i)=>v+A[i]))
 let selected=d.parts.length,zoom=1,undo=[],redo=[]
 const kinds=['Gaine','Coude','Té','Réduction','Silencieux','Registre','Diffuseur','Bouche']
 function normal(p){
@@ -1372,7 +1375,7 @@ function options15(r){
 }
 function studyHTML(){
  const solo=tab===6,s=d.solo
- let h='<h1>AcoustiFlow · Note de préétude acoustique</h1><p>'+esc(d.name)+' · Indice '+esc(d.rev)+' · '+new Date().toLocaleDateString('fr-FR')+' · v0.17</p>'
+ let h='<h1>AcoustiFlow · Note de préétude acoustique</h1><p>'+esc(d.name)+' · Indice '+esc(d.rev)+' · '+new Date().toLocaleDateString('fr-FR')+' · v0.18</p>'
  function geometry(t){
  return '<h3>'+esc(t.label)+'</h3><p>'+roomKeys.map(k=>fmt(t[k])).join(' × ')+' m · '+(t.bySurface?t.finish.map((v,i)=>surfaces[i]+' '+(finishes[v]?.[0]||'—')).join(' / ')+' · extrêmes estimés à 63 et 8 000 Hz':'Absorption saisie')+'</p>'+table(['Hz',...F],[['α',...F.map((_,i)=>absorption(t,i)?.toFixed(3)??'—')]])
  }
@@ -1767,11 +1770,11 @@ function art(i){
 }
 let active=false
 function home(){
- let a=recent(),r=compute(d),alerts=active&&(d.parts.length||!d.solo||d.fan.some(Number.isFinite))?checks(r):[]
+ let a=recent(),r=compute(d),alerts=active&&(d.parts.length||(!d.solo&&!d.studio)||d.fan.some(Number.isFinite))?checks(r):[]
 
  if(d.units.some(u=>[u.r,u.day,u.night,u.q].includes(null)))alerts.push(issueBtn(0,'clim','Données de climatisation à compléter'))
  let cards=[1,3,4].map((n,i)=>'<article class="card">'+art(i)+'<h2>'+icon(n)+pages[n]+'</h2><p>'+['Dessiner le réseau et calculer le bruit par octave.','Étudier les niveaux sonores au voisinage.','Retrouver les composants de l’affaire.'][i]+'</p>'+btn('Ouvrir le module　→','show('+n+')')+'</article>').join('')
- return '<div class="line intro"><div><h1>Bonjour,</h1><p>Bienvenue dans AcoustiFlow, votre espace d’études acoustiques CVC.</p></div><button class=primary onclick="fresh()">＋ Nouvelle affaire</button><button onclick="show(6)">Simuler une pièce seule →</button></div>'+
+ return '<div class="line intro"><div><h1>Bonjour,</h1><p>Bienvenue dans AcoustiFlow, votre espace d’études acoustiques CVC.</p></div><button class=primary onclick="fresh()">＋ Nouvelle affaire</button><button onclick="show(6)">Simuler une pièce seule →</button><button onclick="show(7)">Créer une pièce 3D →</button></div>'+
  (active?'<section><div class=line><h2>'+icon(6)+'Affaire en cours</h2>'+btn('Conserver cet indice','archive()')+'</div><div class=grid>'+field('name','Affaire')+field('rev','Indice')+field('room','Récepteur principal')+'</div></section>'+summary6():'')+
  '<div class="split board"><section><div class=line><h2>'+icon(6)+'Affaires récentes</h2><button class=plain onclick="el(\'upload\').click()">Ouvrir un fichier　↗</button></div><div class=saved>'+table(['Projet','Indice','Enregistrement',''],a.map(({data:v,date},j)=>[btn(icon(6)+esc(v.name),'openLocal('+j+')'),esc(v.rev),esc(date),btn('Supprimer','removeLocal('+j+')')]))+'</div>'+
  (a.length?'':'<div class=empty>'+icon(6)+'<b>Aucune affaire enregistrée</b><p>Créez une affaire ou ouvrez un fichier .acoustiflow.</p></div>')+
@@ -1786,16 +1789,255 @@ function library(){
  return '<div class=split><section><h2>'+icon(4)+'Composants de l’affaire</h2>'+table(['Modèle','Section mm','m³/h','Favori'],d.lib.map((v,j)=>[btn(esc(v.name),'libIndex='+j+';show(4)'),dimension(v),v.flow??'—',btn(v.favorite?'★':'☆','favorite('+j+')')]))+'</section><section><h2>'+esc(a.name)+'</h2><p>'+esc(a.ref||'Référence à renseigner')+'</p><h3>Atténuation par octave '+(a.linear?'(dB/m)':'(dB)')+'</h3>'+chart(a.linear?a.rate:a.loss)+'<br>'+btn('Ajouter après la sélection','reuse('+libIndex+')')+' '+btn('Retirer','removeItem(2,'+libIndex+')')+'</section></div>'
 }
 
+const Studio=(()=>{
+ const blankRoom=()=>({building:'',floor:'',name:'',points:[],height:null,end:null,slope:false,closed:false,alpha:emptyBands(),uniform:false,mean:null})
+ let idx=0,mode=0,view=1,angle=-.52,pitch=.58,cam,tool='',first,result,history=[],drag,project,load=0
+ const plans=new WeakMap(),room=()=>d.studio[idx],dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+ const num=(v,n=2)=>Number.isFinite(v)?v.toFixed(n).replace('.',','):'—'
+ const valid=x=>x===undefined||Array.isArray(x)&&x.length>0&&x.length<=50&&x.every(s=>{
+ const ok=(v,max)=>v==null||Number.isFinite(v)&&v>0&&v<=max
+ return (s.rect18===undefined||typeof s.rect18==='boolean')&&['name','building','floor'].every(k=>typeof s[k]==='string'&&s[k].length<=80)&&['closed','slope','uniform'].every(k=>typeof s[k]==='boolean')&&['height','end','length','width'].every(k=>ok(s[k],2000))&&ok(s.mean,1)&&Array.isArray(s.alpha)&&s.alpha.length===8&&s.alpha.every(v=>ok(v,1))&&Array.isArray(s.points)&&s.points.length<=200&&s.points.every(p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&Math.abs(v)<1e6))
+ })
+ function box(p){
+ const x=p.map(v=>v[0]),y=p.map(v=>v[1]),l=Math.min(...x),t=Math.min(...y)
+ return {l,t,w:Math.max(...x)-l,h:Math.max(...y)-t}
+ }
+ function geometry(s){
+ const p=s.points,b=box(p),n=p.length
+ if(!s.closed||n<3)return {error:'Fermer le contour avec au moins trois sommets.'}
+ const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1])
+ let twice=0,moment=0
+ for(let i=0;i<n;i++){
+ const a=p[i],z=p[(i+1)%n],next=p[(i+2)%n],w=cross(p[0],a,z)
+ twice+=w;moment+=w*(p[0][0]+a[0]+z[0])
+ if(dist(a,z)<.01||Math.abs(cross(a,z,next))<1e-8&&(a[0]-z[0])*(next[0]-z[0])+(a[1]-z[1])*(next[1]-z[1])>0)return {error:'Vérifier les sommets superposés ou trop proches.'}
+ for(let j=i+2;j<n;j++){
+ if(i===0&&j===n-1)continue
+ const u=p[j],v=p[(j+1)%n]
+ if([0,1].some(k=>Math.max(a[k],z[k])<Math.min(u[k],v[k])||Math.min(a[k],z[k])>Math.max(u[k],v[k])))continue
+ if(cross(a,z,u)*cross(a,z,v)<=0&&cross(u,v,a)*cross(u,v,z)<=0)return {error:'Deux murs se croisent. Déplacer un sommet.'}
+ }
+ }
+ const area=Math.abs(twice)/2
+ if(area<.01)return {error:'Contour sans surface exploitable.'}
+ const error=s.rect18&&!(s.length>0&&s.width>0)?'Compléter les dimensions du rectangle.':!(s.height>0)||s.slope&&!(s.end>0)?'Renseigner les hauteurs du local.':''
+ const dh=s.slope?s.end-s.height:0,H=x=>s.height+dh*(x-b.l)/b.w
+ const volume=area*H(moment/(3*twice)),walls=p.map((a,i)=>{const z=p[(i+1)%n];return dist(a,z)*H((a[0]+z[0])/2)})
+ return {area,error,volume:error?NaN:volume,H,surface:area*(1+Math.hypot(1,dh/b.w))+walls.reduce((a,b)=>a+b,0)}
+ }
+ function invalidate(){dirty=true;result=null}
+ function remember(){
+ const s=room()
+ history.push({p:structuredClone(s.points),closed:s.closed,rect18:s.rect18,length:s.length,width:s.width,plan:plans.get(s)})
+ if(history.length>25)history.shift()
+ invalidate()
+ }
+ function fit(){
+ const s=room(),plan=plans.get(s),b=plan?{l:0,t:0,w:plan.w,h:plan.h}:s.points.length>1?box(s.points):{l:0,t:0,w:10,h:7}
+ cam={x:b.l+b.w/2,y:b.t+b.h/2,width:Math.max(.5,b.w,b.h*(el("stPlan")?.clientWidth/(el("stPlan")?.clientHeight||1)||1.3))*1.32}
+ }
+ function open(){
+ if(project!==d){project=d;idx=0;mode=0;view=1;history=[];tool='';result=null;cam=null}
+ d.studio??=[blankRoom()]
+ idx=Math.min(idx,d.studio.length-1)
+ if(!cam)fit()
+ const s=room()
+ const input=(key,title,val=s[key],text=false,max=2000)=>'<label>'+title+'<input id="st_'+key+'" '+(text?'maxlength=80':'type=number step=any min=0.0001 max='+max)+' value="'+esc(val??'')+'" oninput="Studio.edit(this)"></label>'
+ const buttons=(labels,action,active)=>labels.map((v,i)=>'<button class="'+(i===active?'on':'')+'" onclick="Studio.act(\''+action+'\','+i+')">'+v+'</button>').join('')
+ const plan=plans.get(s)
+ return '<section class=st><div class=sthead><h2>Pièce 3D</h2><select aria-label="Local" onchange="Studio.act(\'select\',+this.value)">'+d.studio.map((a,i)=>'<option '+(i===idx?'selected':'')+' value='+i+'>'+esc([a.building,a.floor,a.name].filter(Boolean).join(' / ')||'Local '+(i+1))+'</option>').join('')+'</select>'+btn('＋ Local','Studio.act(&quot;new&quot;)')+'<span id=stState></span><button class=primary onclick="Studio.act(\'run\')">Calculer le T60</button></div><div class=stbody><div class=stleft><div class=sttools>'+buttons(['2D','2D + 3D','3D'],'view',view)+btn('−','Studio.zoom(1.25)')+btn('＋','Studio.zoom(.8)')+btn('Cadrer','Studio.act(&quot;fit&quot;)')+btn('↶ Annuler le tracé','Studio.act(&quot;undo&quot;)')+'</div><div class=stcanvas><svg id=stPlan aria-label="Plan modifiable" style="display:'+(view===2?'none':'block')+'"></svg><svg id=stModel aria-label="Vue en volume" style="display:'+(view===0?'none':'block')+'"></svg></div><div id=stHint></div><div id=stStats></div><div id=stResults></div></div><div class=stright><div class=sttools>'+buttons(['Géométrie','Absorption'],'step',mode===3?1:0)+'</div><div class=stpad>'+
+ (mode===3?'<h2>Absorption du local</h2><p>Coefficient moyen pondéré par les surfaces, entre 0 exclu et 1 inclus. Fournir des valeurs documentées.</p>'+buttons(['Par octave','Valeur commune'],'uniform',+s.uniform)+(s.uniform?input('mean','α commun aux 8 bandes',s.mean,false,1):'<div class=pair>'+F.map((f,i)=>input('a'+i,f+' Hz',s.alpha[i],false,1)).join('')+'</div>')+'<p>Le calcul de réverbération suppose un champ diffus. Aucun niveau de bruit des équipements n’est calculé ici.</p>':
+ '<h2>Créer la pièce</h2>'+input('name','Nom du local',s.name,true)+'<div class=pair>'+input('building','Bâtiment',s.building,true)+input('floor','Étage',s.floor,true)+'</div><div class=sttools>'+buttons(['Dimensions','Tracé libre','Plan PDF'],'mode',mode)+'</div>'+
+ (mode===0?'<div class=pair>'+input('length','Longueur (m)')+input('width','Largeur (m)')+'</div>'+btn('Créer le rectangle','Studio.act(&quot;rect&quot;)'):
+ (mode===2?'<label>Fond de plan local<input type=file accept="application/pdf" onchange="Studio.pdf(this.files[0])"></label>'+(plan?'<p>'+esc(plan.name)+' · '+(plan.ready?'Étalonné':'À étalonner')+'</p>'+btn('Étalonner le plan','Studio.act(&quot;scale&quot;)')+btn('Retirer le fond','Studio.act(&quot;remove&quot;)'):'')+'<small>Fond temporaire à réimporter après réouverture. Le contour en mètres est enregistré.</small>':'')+'<div class=sttools>'+btn('Tracer','Studio.act(&quot;draw&quot;)')+btn('Fermer','Studio.act(&quot;close&quot;)')+btn('Déplacer','Studio.act(&quot;move&quot;)')+'</div>')+
+ '<label class=stcheck><input type=checkbox '+(s.slope?'checked':'')+' onchange="Studio.act(\'slope\')"> Plafond incliné</label>'+input('height',s.slope?'Hauteur à gauche (m)':'Hauteur (m)')+(s.slope?input('end','Hauteur à droite (m)'):'')+'<div class=sttools>'+btn('Effacer le contour','Studio.act(&quot;clear&quot;)')+'<button class=primary onclick="Studio.act(\'next\')">Valider le contour</button></div>')+
+ '<div id=stAlert role=alert></div><details><summary>Gestion du local</summary>'+btn('Supprimer le local','Studio.act(&quot;delete&quot;)')+'</details></div></div></div></section>'
+ }
+ function edit(e){
+ const s=room(),key=e.id.slice(3),v=e.type==='number'?(e.validity.valid&&e.value!==''?+e.value:null):e.value
+ if(/^a\d$/.test(key))s.alpha[+key[1]]=v
+ else s[key]=v
+ if(['width','length'].includes(key)&&s.rect18&&s.closed&&s.points.length===4&&s[key]>0&&!plans.get(s)&&s.points.every((a,i)=>a[i%2?0:1]===s.points[(i+1)%4][i%2?0:1])){
+ const b=box(s.points)
+ if(b.w*b.h>0){s.points=s.points.map(([x,y])=>[key==='length'?b.l+(x-b.l)*v/b.w:x,key==='width'?b.t+(y-b.t)*v/b.h:y]);fit()}
+ }
+ if(e.type==='text')el('view').querySelector('.sthead select').options[idx].textContent=[s.building,s.floor,s.name].filter(Boolean).join(' / ')||'Local '+(idx+1)
+ invalidate();paint()
+ }
+ function message(t){el('stAlert').textContent=t}
+ function reset(){tool='';first=null;drag=null}
+ function refresh(){el('view').innerHTML=open();bind()}
+ function act(action,i){
+ const s=room(),g=geometry(s)
+ if(action==='run'||action==='next'){
+ const invalid=el('view').querySelector('.st input:invalid')
+ if(invalid){invalid.focus();return message('Calcul bloqué · corriger la saisie hors plage.')}
+ if(g.error){mode=mode===3?1:mode;refresh();return message(g.error)}
+ if(action==='next'){mode=3;reset();return refresh()}
+ const alpha=s.uniform?F.map(()=>s.mean):s.alpha
+ if(!alpha.every(v=>v>=.0001&&v<=1)){reset();mode=3;refresh();message('Calcul bloqué · compléter les coefficients d’absorption.');el('view').querySelector('.st input:invalid,.st input[value=""]')?.focus();return}
+ result=alpha.map(v=>.161*g.volume/(g.surface*v));reset();return paint()
+ }
+ if(action==='delete'){
+ if(!confirm('Supprimer ce local et son tracé ?'))return
+ d.studio.splice(idx,1);if(!d.studio.length)d.studio.push(blankRoom())
+ idx=Math.min(idx,d.studio.length-1);mode=0;history=[];invalidate();reset();fit();refresh();return
+ }
+ if(action==='select'||action==='new'){
+ if(action==='new'){if(d.studio.length>=50)return message('Limite de 50 locaux.');d.studio.push({...blankRoom(),building:s.building,floor:s.floor});i=d.studio.length-1;dirty=true}
+ idx=i;mode=room().points.length&&!room().length?1:0;history=[];result=null;reset();fit()
+ }else if(action==='view'){view=i;if(i===2)reset()}
+ else if(action==='step'||action==='mode'){mode=action==='step'?(i?3:s.length?0:1):i;reset();if(mode!==3&&view===2)view=1}
+ else if(action==='fit'){if(view===2){angle=-.52;pitch=.58}fit()}
+ else if(action==='undo'){
+ const h=history.pop();if(!h)return message('Aucune modification de contour à annuler.')
+ Object.assign(s,{points:h.p,closed:h.closed,rect18:h.rect18,length:h.length,width:h.width});plans.set(s,h.plan);invalidate();reset();fit()
+ }else if(action==='slope'){s.slope=!s.slope;invalidate()}
+ else if(action==='uniform'){s.uniform=!!i;invalidate()}
+ else if(action==='scale'){reset();tool='scale';view=0}
+ else if(action==='remove'){remember();plans.delete(s);reset();fit()}
+ else if(action==='move')reset()
+ else if(action==='close'){if(s.points.length<3)return message('Placer au moins trois points.');remember();s.closed=true;reset()}
+ else if(action==='draw'){
+ if(plans.get(s)&&!plans.get(s).ready)return message('Étalonner le fond avant le tracé.')
+ if(s.closed){if(!confirm('Recommencer le contour ?'))return;remember();s.points=[];s.closed=false}
+ reset();tool='draw';if(view===2)view=1
+ }else if(action==='clear'||action==='rect'){
+ if(action==='rect'&&!(s.width>0&&s.length>0))return message('Compléter les deux dimensions.')
+ if(s.points.length&&!confirm('Remplacer le contour actuel ?'))return
+ remember();reset();s.closed=action==='rect';s.rect18=s.closed
+ if(s.closed){plans.delete(s);s.points=[[0,0],[s.length,0],[s.length,s.width],[0,s.width]]}
+ else{s.points=[];s.rect18=false;s.length=s.width=null}
+ fit()
+ }
+ refresh()
+ }
+ function paint(){
+ const s=room(),p=s.points,g=geometry(s),svg=el('stPlan'),model=el('stModel'),plan=plans.get(s)
+ if(!svg)return
+ const w=svg.clientWidth||480,h=svg.clientHeight||480,u=cam.width/w,ox=cam.x-w*u/2,oy=cam.y-h*u/2
+ const xy=([x,y])=>[(x-ox)/u,(y-oy)/u]
+ svg.setAttribute('viewBox','0 0 '+w+' '+h)
+ const pts=p.map(xy)
+ const tag=([x,y],v)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#16386e" style="paint-order:stroke;stroke:white;stroke-width:4px;font-size:13px;font-weight:600">'+v+'</text>'
+ const grid=10**Math.floor(Math.log10(u*85))/u
+ svg.innerHTML='<defs><pattern id=stGrid width="'+grid+'" height="'+grid+'" x="'+(-ox/u)+'" y="'+(-oy/u)+'" patternUnits="userSpaceOnUse"><path d="M'+grid+' 0H0V'+grid+'" fill="none" stroke="#d8e4f2"/></pattern></defs><rect width="100%" height="100%" fill="url(#stGrid)"/>'+
+ (plan?'<image x="'+(-ox/u)+'" y="'+(-oy/u)+'" width="'+plan.w/u+'" height="'+plan.h/u+'" opacity=".65" href="'+plan.url+'"/>':'')+
+ '<polyline points="'+pts.concat(s.closed&&p.length?[pts[0]]:[]).join(' ')+'" stroke="#1057f4" stroke-width="3" fill="'+(s.closed?'#125eff16':'none')+'"/>'+
+ pts.map(([x,y],i)=>{
+ const b=pts[(i+1)%p.length]
+ return (s.closed||i+1<p.length?tag([(x+b[0])/2+10,(y+b[1])/2-9],num(dist(p[i],p[(i+1)%p.length]))+' m'):'')+'<circle data-index="'+i+'" cx="'+x+'" cy="'+y+'" r="6" fill="white" stroke="#1356ff" stroke-width="2" style="cursor:move"/>'
+ }).join('')+(first?'<circle cx="'+xy(first)[0]+'" cy="'+xy(first)[1]+'" r="6" fill="#ef7411"/>':'')+
+ (!p.length&&!plan&&!tool?tag([w/2,h/2],'Saisir les dimensions ou tracer la pièce'):'')
+ model.setAttribute('viewBox','0 0 540 510')
+ if(g.error)model.innerHTML=tag([270,250],'Aperçu 3D après saisie du contour et des hauteurs')
+ else{
+ const b=box(p),rot=([x,y],z)=>{
+ x-=b.l+b.w/2;y-=b.t+b.h/2
+ const j=x*Math.sin(angle)+y*Math.cos(angle)
+ return [x*Math.cos(angle)-y*Math.sin(angle),j*Math.sin(pitch)-z*Math.cos(pitch),j]
+ }
+ const a=p.map(q=>rot(q,0)),c=p.map(q=>rot(q,g.H(q[0]))),bb=box([...a,...c]),k=Math.min(445/bb.w,386/bb.h)
+ const projectPt=([x,y])=>[270+k*(x-bb.l-bb.w/2),250+k*(y-bb.t-bb.h/2)]
+ const face=(arr,color)=>'<polygon points="'+arr.map(projectPt).join(' ')+'" fill="'+color+'" stroke="#527096" stroke-width="1.3" stroke-linejoin="round"/>'
+ const walls=a.map((v,i)=>{const j=(i+1)%a.length;return {dist:v[2]+a[j][2],html:face([v,a[j],c[j],c[i]],v[2]+a[j][2]<0?'#d8e6faf2':'#a2c6fa38')}}).sort((a,b)=>a.dist-b.dist)
+ model.innerHTML=face(a,'#e1d5bd')+walls.map(v=>v.html).join('')+face(c,'#5297ff14')+tag([270,479],'Glisser pour tourner · '+num(g.volume)+' m³')
+ }
+ el('stHint').textContent=tool==='scale'?(first?'Cliquer le second point de référence.':'Cliquer le premier point de référence.'):tool==='draw'?'Placer les sommets puis cliquer le premier pour fermer. Maj pour tracer droit, Alt pour déplacer le plan.':'Glisser les sommets pour ajuster le contour. Molette pour zoomer.'
+ el('stStats').innerHTML=['Sol · '+num(g.area)+' m²','Volume · '+num(g.volume)+' m³','Parois totales · '+num(g.error?NaN:g.surface)+' m²'].map(t=>'<b>'+t+'</b>').join('')
+ el('stState').textContent=result?'● Calcul terminé':'● Calcul en attente'
+ el('stState').style.color=result?'#13794b':'#9b5600'
+ el('stResults').innerHTML=result?'<h2>Réverbération estimée</h2>'+table(['Hz',...F],[['T60 (s)',...result.map(t=>num(t,3))]])+'<small>🟠 Absorption saisie, à vérifier　 🔵 Calcul de préétude</small>':''
+ message(g.error&&s.closed?g.error:'')
+ }
+ function zoom(f,pt){
+ if(!cam)return
+ const ratio=Math.max(.15,Math.min(5000,cam.width*f))/cam.width
+ if(pt){cam.x=pt[0]+(cam.x-pt[0])*ratio;cam.y=pt[1]+(cam.y-pt[1])*ratio}
+ cam.width*=ratio;paint()
+ }
+ function bind(){
+ const s=room(),svg=el('stPlan'),m=el('stModel')
+ const coord=e=>{const r=svg.getBoundingClientRect(),u=cam.width/r.width;return [cam.x+(e.clientX-r.left-r.width/2)*u,cam.y+(e.clientY-r.top-r.height/2)*u]}
+ svg.onwheel=e=>{e.preventDefault();zoom(e.deltaY>0?1.12:1/1.12,coord(e))}
+ svg.onpointerdown=e=>{
+ const q=coord(e),i=e.target.dataset.index
+ if(tool==='scale'){
+ if(!first){first=q;paint();return}
+ const l=dist(first,q);if(l<1e-6)return
+ const val=Number((prompt('Distance réelle en mètres')||'').replace(',','.'))
+ if(!(val>0&&val<=2000))return message('Distance invalide · cliquer à nouveau le second point.')
+ const plan=plans.get(s),r=val/l
+ if(!plan||Math.max(plan.w,plan.h)*r>100000)return message('Vérifier la référence.')
+ remember();s.points=s.points.map(v=>v.map(t=>t*r));plans.set(s,{...plan,ready:true,w:plan.w*r,h:plan.h*r});cam={x:cam.x*r,y:cam.y*r,width:cam.width*r};reset();refresh();return
+ }
+ if(tool==='draw'&&e.button===0&&!e.altKey){
+ if(i==='0'&&s.points.length>=3)return act('close')
+ if(s.points.length>=200)return message('Limite de 200 sommets.')
+ const v=s.points.at(-1)
+ if(e.shiftKey&&v){const k=Math.abs(q[0]-v[0])<Math.abs(q[1]-v[1])?0:1;q[k]=v[k]}
+ remember();s.rect18=false;s.length=s.width=null;s.points.push(q);paint();return
+ }
+ if(i!=null)remember()
+ drag={i,x:e.clientX,y:e.clientY,a:cam.x,b:cam.y};svg.setPointerCapture(e.pointerId)
+ }
+ svg.onpointermove=e=>{
+ if(!drag||!svg.hasPointerCapture(e.pointerId)){
+ const anchor=tool==='scale'?first:tool==='draw'?s.points.at(-1):null
+ if(!anchor)return
+ const q=coord(e),r=svg.getBoundingClientRect(),u=cam.width/r.width
+ if(e.shiftKey&&tool==='draw'){const i=Math.abs(q[0]-anchor[0])<Math.abs(q[1]-anchor[1])?0:1;q[i]=anchor[i]}
+ const xy=([x,y])=>[(x-cam.x)/u+r.width/2,(y-cam.y)/u+r.height/2]
+ const a=xy(anchor),b=xy(q)
+ svg.querySelector('.preview18')?.remove()
+ svg.insertAdjacentHTML('beforeend','<g class="preview18" pointer-events="none"><path d="M'+a+'L'+b+'" fill="none" stroke="#1465ee" stroke-width="2" stroke-dasharray="6 4"/>'+(tool==='draw'?'<text x="'+(b[0]+10)+'" y="'+(b[1]-9)+'" fill="#18429d">'+num(dist(anchor,q))+' m</text>':'')+'</g>')
+ return
+ }
+ if(drag.i!=null){s.points[drag.i]=coord(e);s.rect18=false;s.length=s.width=null;const x=el('st_length'),y=el('st_width');if(x)x.value=y.value=''}
+ else{const u=cam.width/svg.clientWidth;cam.x=drag.a+(drag.x-e.clientX)*u;cam.y=drag.b+(drag.y-e.clientY)*u}
+ paint()
+ }
+ svg.onlostpointercapture=()=>drag=null
+ m.onpointerdown=e=>{m.setPointerCapture(e.pointerId);let x=e.clientX,y=e.clientY
+ m.onpointermove=v=>{if(!m.hasPointerCapture(v.pointerId))return;angle+=(v.clientX-x)*.01;pitch=Math.min(1.46,Math.max(.1,pitch+(v.clientY-y)*.008));x=v.clientX;y=v.clientY;paint()}}
+ paint()
+ }
+ async function pdf(file){
+ if(!file)return
+ const s=room(),id=++load
+ let doc
+ message('Lecture locale du PDF…')
+ try{
+ const lib=await pdfEngine()
+ doc=await lib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false,useSystemFonts:true}).promise
+ const n=doc.numPages===1?1:Number(prompt('Page à afficher entre 1 et '+doc.numPages,'1'))
+ if(!Number.isInteger(n)||n<1||n>doc.numPages)throw Error()
+ const page=await doc.getPage(n),v=page.getViewport({scale:1}),vp=page.getViewport({scale:3200/Math.max(v.width,v.height)})
+ const canvas=document.createElement('canvas');canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height)
+ await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise
+ const blob=await new Promise(r=>canvas.toBlob(r))
+ if(tab!==7||project!==d||id!==load||room()!==s)return
+ if(s.points.length&&!confirm('Remplacer le contour et tracer sur ce nouveau fond ?')){paint();return}
+ remember();s.points=[];s.closed=false;s.rect18=false;s.width=s.length=null
+ plans.set(s,{url:URL.createObjectURL(blob),w:vp.width/100,h:vp.height/100,name:file.name+' · p. '+n,ready:false})
+ mode=2;act('scale');fit();paint()
+ }catch{if(tab===7)message('PDF non chargé. Vérifier la connexion, la page et la protection du fichier.')}finally{if(doc)doc.destroy()}
+ }
+ window.addEventListener('resize',()=>{if(tab===7&&el('stPlan'))paint()})
+ return {open,valid,bind,act,edit,zoom,pdf,geometry}
+})()
 function show(i=tab){
+if(i===7&&!active){d=normal({...blank(),name:'Pièce 3D',rev:'A'});active=true;selected=0}
 if(i===6&&!active){d=normal({...blank(),name:'Pièce seule',rev:'A'});active=true;selected=0}
 if(i!==1||!planMode)pickInk=false;
 const previous=el('plan'),sx=previous?.scrollLeft||0,sy=previous?.scrollTop||0
 if(i!==1||!planMode)tracing=false;drawing=0;firstPoint=null;if(i!==tab)window.scrollTo(0,0);
-tab=i;document.body.classList.toggle('drafting',i===1&&active);dimensionNetwork();el('nav').innerHTML=pages.map((t,j)=>'<button class="'+(i==j?'active':'')+'" onclick="show('+j+')">'+icon(j)+t+'</button>').join('')
+tab=i;document.body.classList.toggle('drafting',i===1&&active);dimensionNetwork();el('nav').innerHTML=pages.map((t,j)=>'<button class="'+(i==j?'active':'')+'" onclick="show('+j+')">'+(j===7?'<svg class=ico viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width="1.6"><path d="M2 7L12 2L22 7V17L12 22L2 17ZM2 7L12 12L22 7M12 12V22"/></svg>':icon(j))+t+'</button>').join('')
 let html='<h1>'+esc(d.name)+'　/　'+pages[i]+'</h1>'
 el('context').style.display=i?'flex':'none'
 el('saveBtn').hidden=!active;if(!i)html=home()
 if(i&&!active){el('view').innerHTML='<section class=empty>'+icon(i)+'<h2>'+pages[i]+'</h2><p>Créez ou ouvrez une affaire pour commencer.</p><button class=primary onclick="fresh()">＋ Nouvelle affaire</button></section>';return}
+if(i===7){el('view').innerHTML=Studio.open();Studio.bind();return}
 if(i===6)html+=soloPage()
 if(i==1)html+=workTabs()+autoControls()+network()+'<details class=panel12><summary>Pertes de charge</summary>'+pressureFields()+'</details>'
 if(i==2)html+='<section><p>Puissances LwA en dB(A) issues des fiches fabricants. Les distances se rapportent à '+esc(d.room||'point principal')+'.</p>'+d.units.map((a,j)=>{let k='units.'+j;return '<article><div class=grid>'+field(k+'.name','Groupe')+field(k+'.day','Jour')+field(k+'.night','Nuit')+field(k+'.r','Distance (m)',.1,10000)+field(k+'.q','Directivité Q',.01,100)+'</div>'+source(k+'.')+'<aside id="unit'+j+'"></aside>'+btn('Retirer','removeItem(1,'+j+')')+'</article>'}).join('')+'<br>'+btn('＋ Groupe','addGroup()')+' '+go(3)+'</section>'
@@ -1853,7 +2095,7 @@ function downloadText(filename,mime,content){
 function exportCSV(){
  const r=compute(d)
  if(r.warnings.some(t=>!t.includes('partage égal'))||d.parts.some(a=>a.flow<=0||!area(a))||r.levels.some(v=>!Number.isFinite(v)))return alert('Compléter les spectres, débits et diamètres et vérifier les répartitions avant export.')
- const rows=[['AcoustiFlow 0.17','SIMULATION NON VALIDÉE',d.name,d.rev,r.estimated?(r.warnings.some(t=>t.includes("partage égal"))?"Partage égal à vérifier":"Partage estimé selon les sections"):''],['Nœud','Amont','Composant','Débit m³/h','Section mm','Longueur 2D m','Vitesse m/s','Puissance %',...F.map(f=>'Lw '+f+' Hz'),'LwA','Origine','Référence']]
+ const rows=[['AcoustiFlow 0.18','SIMULATION NON VALIDÉE',d.name,d.rev,r.estimated?(r.warnings.some(t=>t.includes("partage égal"))?"Partage égal à vérifier":"Partage estimé selon les sections"):''],['Nœud','Amont','Composant','Débit m³/h','Section mm','Longueur 2D m','Vitesse m/s','Puissance %',...F.map(f=>'Lw '+f+' Hz'),'LwA','Origine','Référence']]
  r.values.forEach((v,i)=>{
  const a=d.parts[i-1]
  rows.push([i,a?.parent??'',a?.name??'Ventilateur',a?.flow??'',a?dimension(a):'',a?metres(lengthM(d,i)):'',a?fmt(speed(a)):'',a&&r.c[a.parent].length>1?r.shares[i]:100,...v.map(fmt),fmt(r.levels[i]),(a||d).origin||'À documenter',(a||d).ref||''])
@@ -1885,6 +2127,7 @@ function exportPlan(){
 
 function save(){if(!active)return fresh();let a=document.createElement('a');a.download=d.name.replace(/[^a-z0-9éàè_-]/gi,'_')+'.acoustiflow';a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);dirty=false}
 function valid(p){
+if(!Studio.valid(p.studio))return false
 const str=v=>typeof v=='string'&&v.trim()&&v.length<=80,num=(v,a=-150,b=180)=>v===null||Number.isFinite(v)&&v>=a&&v<=b,arr=(v,f,n=8)=>Array.isArray(v)&&v.length===n&&v.every(x=>f(x)),loc=a=>num(a.r,.1,10000)&&num(a.q,.01,100),parts=a=>Array.isArray(a)&&a.length<=500&&a.every(v=>str(v.name)&&arr(v.loss,x=>num(x,0))&&arr(v.noise,x=>x===null||num(x))&&num(v.dia,1,10000)&&num(v.flow,0,1e6))
 const roomValid=t=>roomKeys.every(k=>num(t[k]??null,.1,10000))&&num(t.alpha??null,.001,.999)&&num(t.goal??null,-50,150)&&(t.absBands===undefined||arr(t.absBands,v=>num(v,.001,.999)))&&(t.bySurface===undefined||typeof t.bySurface==='boolean')&&(!t.bySurface&&t.finish===undefined||arr(t.finish,x=>x===null||Number.isInteger(x)&&x>=0&&x<finishes.length,3))
 if(p.solo!==undefined){

@@ -1,8 +1,19 @@
-# AcoustiFlow 0.15
+# AcoustiFlow 0.16
 
 [Ouvrir le prototype](https://zytay1.github.io/AcoustiFlow/)
 
 Pré-étude indicative en français. Aucune validation pour une étude d’exécution. Le dépôt est public. Ne jamais y déposer de plans, de fiches privées ou d’affaires.
+
+## Bruit généré par les accessoires · 0.16
+
+Dans Réseau VMC, ouvrir **Données acoustiques par octave**. La perte réduit la puissance entrante. Le passage de l’air dans un accessoire crée une puissance supplémentaire qui s’ajoute énergétiquement après atténuation. Les cases de saisie restent indépendantes du spectre retenu, affiché avec sa provenance. Une case vide et 0 dB ont des significations différentes.
+
+- Laisser les huit cases vides pour rechercher les données locales. Un spectre fixe saisi prime sur la recherche. Une saisie partielle bloque le calcul. Le mode à deux vitesses utilise les cases comme spectre bas.
+- Silencieux Lindab SLU et VIM SIL VMC ou SIL VMC AL. Les fiches d’atténuation ne suffisent pas à calculer le bruit généré. Pour enregistrer une sélection fabricant, vérifier la référence, la section, le réseau et le débit, saisir huit niveaux de puissance, puis choisir **Enregistrer ce spectre fabricant** et indiquer sa provenance. Les points sont conservés dans le fichier de l’affaire. Leur enregistrement ou retrait affecte tous les silencieux de même référence et réseau en mode automatique.
+- À débit identique, la valeur enregistrée est reprise. Entre deux débits Q1 et Q2, à section constante, estimation par bande selon L1 + (L2 − L1) × log(Q/Q1) / log(Q2/Q1). Vérifier que les conditions de montage et de mesure sont identiques. Hors plage, aucune extrapolation. Il s’agit d’une approximation de préétude. La comparaison des silencieux prend aussi en compte ces points.
+- Bouches Lindab montées en conduit. Lire le LwA au point de fonctionnement dans l’abaque et le saisir. Les corrections par octave de la page 2 des fiches [KSU](https://itsolution.lindab.com/lindabwebproductsdoc/pdf/documentation/ads/lindab/technical/ksu.pdf) et [KI](https://itsolution.lindab.com/lindabwebproductsdoc/pdf/documentation/ads/lindab/technical/ki.pdf) sont ajoutées automatiquement pour les diamètres 125, 160 et 200 mm. La KI nécessite une donnée séparée à 63 Hz. En cas de changement de débit, actualiser la saisie.
+- VIM ALIZÉ AUTO 15 et 30 m³/h. La perte locale saisie à 70, 100, 136 ou 160 Pa sélectionne le niveau global du catalogue à titre indicatif. Il ne remplace pas un spectre.
+- Aucune interrogation en direct des fabricants. Un bruit inconnu est signalé et omis de la somme, ce qui peut sous-estimer le résultat. Vérifier les hypothèses dans le détail des résultats et les exports.
 
 ## Pièce seule · sans réseau
 
@@ -23,7 +34,7 @@ Dans Données acoustiques par octave, le bruit propre peut suivre la vitesse si 
 
 1. Créer les pièces dans le projet. Dans **Réseau VMC**, saisir les huit puissances du ventilateur côté réseau au débit étudié, en dB non pondérés.
 2. Insérer un élément **Gaine** pour chaque longueur droite à comptabiliser. Étalonner le plan ou saisir la longueur réelle dans Tableau. Une liaison graphique vers un accessoire ne crée pas de longueur acoustique supplémentaire.
-3. Vérifier les pertes des terminaux, silencieux et registres au point de fonctionnement. Les huit champs de perte vides autorisent le modèle disponible. Une saisie en dB ou en dB/m remplace ce modèle. Une saisie partielle suspend le total. Quand le bruit propre reste vide, il est négligé. Aucun bruit d’écoulement n’est généré automatiquement.
+3. Vérifier les pertes des terminaux, silencieux et registres au point de fonctionnement. Les huit champs de perte vides autorisent le modèle disponible. Une saisie en dB ou en dB/m remplace ce modèle. Une saisie partielle suspend le total. Si aucun spectre n’est disponible après recherche, le bruit généré est négligé.
 4. Sur chaque bouche ou diffuseur, choisir la pièce, la distance au même point d’écoute et le facteur de directivité Q. Renseigner une fois les dimensions intérieures et le coefficient d’absorption moyen pondéré par les surfaces. Les valeurs par octave priment sur la moyenne. Les remarques cliquables ouvrent les champs à compléter.
 5. Dans **Résultats**, vérifier les affectations, les contributions, les pertes et les parts de puissance. L’export CSV inclut les spectres et les niveaux estimés. Seuls les terminaux affectés à la pièce sont pris en compte. Un terminal affecté incomplet suspend son total.
 
@@ -137,7 +148,7 @@ Cliquer sur la transition pour saisir son atténuation par octave et sa perte de
 
 ## Contrôle acoustique
 
-Ouvrir Acoustique dans les propriétés ou consulter Résultats. Cliquer sur un point à vérifier pour atteindre les champs surlignés. Les huit bandes de 63 Hz à 8 kHz attendent des puissances non pondérées pour le ventilateur, des pertes par insertion pour les composants et, si nécessaire, les puissances de bruit propre au point de fonctionnement. Une perte linéique nécessite une longueur. Le bruit propre laissé vide est négligé. Les pertes de charge en Pa sont indépendantes des atténuations en dB. Le niveau en gaine ne suffit pas pour conclure sur le bruit dans la pièce.
+Ouvrir Acoustique dans les propriétés ou consulter Résultats. Cliquer sur un point à vérifier pour atteindre les champs surlignés. Les huit bandes de 63 Hz à 8 kHz attendent des puissances non pondérées pour le ventilateur, des pertes par insertion pour les composants et, si nécessaire, les puissances de bruit propre au point de fonctionnement. Une perte linéique nécessite une longueur. Le bruit généré inconnu est négligé. Les pertes de charge en Pa sont indépendantes des atténuations en dB. Le niveau en gaine ne suffit pas pour conclure sur le bruit dans la pièce.
 
 ## Sélection de références fabricants
 

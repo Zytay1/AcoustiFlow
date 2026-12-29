@@ -77,8 +77,8 @@ body.drafting{background:#f5f7fb}
 <dialog id="newProject"><form id="creation"><h2 id=newTitle>Nouvelle affaire</h2><label>Nom du projet<input id="projectName" maxlength="80" required autofocus></label><label>Indice<input id="revision" maxlength="80" required></label><div id=info6 class=pair></div><div class=line><button type=button onclick="el('newProject').close()">Annuler</button><button class=primary id=createBtn>Créer l’affaire</button></div></form></dialog>
 <header><strong><svg viewBox="0 0 98 57" aria-label="AF"><path d="M1 54L31 5Q35 0 42 3L69 54H54L36 20L16 54Z" fill="#0058fb"/><path d="M42 3L69 54H54L35 18Z" fill="#032673"/><path d="M24 45L31 33H75L68 45ZM50 27L63 3H97L90 16H71L65 27Z" fill="#0452ef"/></svg>AcoustiFlow</strong>
 <nav id="nav"></nav><button id=saveBtn onclick="save()">Enregistrer ↓</button></header>
-<main><div class=context id=context><small id=status>SESSION LOCALE • 0.19.1</small><button onclick="el('upload').click()">Ouvrir une affaire</button></div><input hidden type=file id="upload" accept=".acoustiflow,.json">
-<div id="view"></div><footer>Version 0.19.1 • Simulation indicative uniquement • Aucune validation réglementaire<br>Copie de récupération locale toutes les 5 minutes. Enregistre le fichier avant de quitter.</footer>
+<main><div class=context id=context><small id=status>SESSION LOCALE • 0.19.2</small><button onclick="el('upload').click()">Ouvrir une affaire</button></div><input hidden type=file id="upload" accept=".acoustiflow,.json">
+<div id="view"></div><footer>Version 0.19.2 • Simulation indicative uniquement • Aucune validation réglementaire<br>Copie de récupération locale toutes les 5 minutes. Enregistre le fichier avant de quitter.</footer>
 <details><summary>Aide et hypothèses de calcul</summary><section>
 <p>Réseau VMC • Arbre de chemins à partir d’une source. Chaque branche reçoit la fraction de puissance saisie avant ses pertes et son bruit généré. Les distances extérieures sont propres à chaque récepteur. Saisis les puissances sonores non pondérées en dB par octave. Chaque tronçon soustrait sa perte en dB puis ajoute énergétiquement son bruit généré de sortie. Les cases vides activent la recherche automatique. Vérifier tout bruit inconnu. Modèles pour gaines métalliques nues et coudes rectangulaires à 90° selon ASHRAE 2019, chap. 49, tableaux 16, 19, 22 et 23. Interpolation linéaire selon le périmètre divisé par la section en rectangulaire. Pas de crédit à 8 kHz en circulaire ni pour les coudes circulaires. Bruit généré selon les données disponibles dans le catalogue et les points enregistrés dans l’affaire.</p>
 <p>Répartition proportionnelle aux sections de sortie en automatique, à parts égales si elles manquent. Réductions progressives et jonctions sans perte supplémentaire. Pour une transition circulaire brusque isolée, estimation 10 log₁₀((1+m)²/(4m)), m rapport des sections, si f√2 &lt; 0,586 × 343 / D maximal en mètres. Autres bandes à 0 dB.</p>
@@ -369,6 +369,7 @@ function resolveIssue(j,what){
  if(what==='size')return markFields([get(k+(a.rect?'w':'dia')),get(k+'h'),get(k+'vmax'),get('custom'),document.querySelector('.inspector select[onchange*="rect"]')])
  if(what==='flow')return markFields([get(k+'flow')])
  if(['drop','zeta','extra','step.drop'].includes(what))return markFields([get(k+what)])
+ if(what==='rough'&&a?.rough!=null)return markFields([get(k+'rough')])
  if(['density','viscosity','rough'].includes(what))return markFields([get(what)])
  const prefix=what==='fan'?'fan':k+(what==='step'?'step.loss':what)
  const inputs=F.map((_,i)=>get(prefix+'.'+i)).filter(Boolean)
@@ -610,7 +611,7 @@ function insertDuctItem(j,t,offset){
  let xy=verts[i].map((x,k)=>x+(verts[i+1][k]-x)*left/(segments[i]||1))
  if(crowded(xy))return noSpace()
  record()
- let a={...part(t),level19:node19(d,parent).level19,z19:node19(d,parent).z19,symbol:t,net:old.net,extra:old.extra,vertical:old.vertical,xy,parent,via:verts.slice(1,i+1),share:old.share,flow:old.flow,rect:!!old.rect,dia:old.dia,w:old.w,h:old.h,zone:old.zone,vmax:old.vmax}
+ let a={...part(t),level19:node19(d,parent).level19,z19:node19(d,parent).z19,symbol:t,net:old.net,extra:old.extra,rough:old.rough,vertical:old.vertical,xy,parent,via:verts.slice(1,i+1),share:old.share,flow:old.flow,rect:!!old.rect,dia:old.dia,w:old.w,h:old.h,zone:old.zone,vmax:old.vmax}
  if(old.manualM!=null){
  const total=segments.reduce((s,n)=>s+n,0)
  a.manualM=old.manualM*(total&&offset!=null?Math.min(1,Math.max(0,offset/total)):.5);old.manualM-=a.manualM
@@ -858,20 +859,34 @@ function bindPlan(svg){
  svg.ondrop=e=>{e.preventDefault();reset();let t=e.dataTransfer.getData('text/plain');if(kinds.includes(t))place(e,t,true)}
  if(tracing){svg.style.cursor='crosshair';svg.onpointermove=aim;svg.onpointerleave=reset;svg.onclick=e=>place(e,'Gaine',false)}
 }
+// ASHRAE Handbook — Fundamentals, ch. 21, table 1, conduits rigides de rugosité moyenne.
+const galvaMm=.09
+const roughValue=a=>a?.rough??d.rough??galvaMm
+const roughText=a=>String(roughValue(a)).replace('.',',')
+function roughInput(key,title,hint){
+ return field(key,title,0,10).replace('placeholder="—"','placeholder="'+hint+'"')
+}
 function pressureFields(){
- return '<section><h2>Pertes de charge • air</h2><div class=grid>'+field('rough','Rugosité absolue (mm)',0,10)+field('density','Masse volumique (kg/m³)',.1,5)+field('viscosity','Viscosité cinématique (mm²/s)',1,100)+'</div><p>Air initial à titre indicatif. Renseignez la rugosité de vos conduits et étalonnez le plan. Les longueurs saisies dans le tableau priment sur le tracé 2D. Un accessoire nécessite sa perte locale ou son coefficient ζ. Saisir zéro uniquement si justifié.</p><div id=lossTable></div><details><summary>Hypothèses et calcul</summary>Darcy–Weisbach, diamètre hydraulique 4S/P et Colebrook pour Re ≥ 4 000. Conduits rigides en régime turbulent établi. Approximation pour les rectangles. Perte locale au débit étudié en Pa ou ζ × ρv²/2, vitesse de la liaison entrante. Pour un té, saisir la perte propre à chaque branche en aval dans le champ complémentaire et éviter les doubles comptes. Le total inclut les longueurs de liaison et les pertes renseignées. Il exclut les éléments hors dessin et la réserve de pression du ventilateur. <a href="https://handbook.ashrae.org/handbooks/f17/si/F17_Ch21/f17_ch21_si.aspx" target="_blank" rel="noopener">ASHRAE • Duct Design</a></details></section>'
+ return '<section><h2>Pertes de charge • air</h2><div class=grid>'+roughInput('rough','Rugosité du réseau (mm)','Auto · galva 0,09')+field('density','Masse volumique (kg/m³)',.1,5)+field('viscosity','Viscosité cinématique (mm²/s)',1,100)+'</div><p>Par défaut, acier galvanisé rigide · ε = 0,09 mm (estimation ASHRAE). Pour un autre matériau, saisis sa rugosité absolue ici ou dans les propriétés du tronçon. Efface la valeur pour revenir au réglage par défaut. Étalonne le plan pour mesurer les longueurs. Les longueurs saisies dans le tableau priment sur le tracé 2D. Un accessoire nécessite sa perte locale ou son coefficient ζ. Saisir zéro uniquement si justifié.</p><div id=lossTable></div><details><summary>Hypothèses et calcul</summary>La rugosité relative ε/Dh est calculée par liaison. La rugosité absolue dépend aussi des assemblages et de leur espacement. Darcy–Weisbach, diamètre hydraulique 4S/P et Colebrook pour Re ≥ 4 000. Conduits rigides en régime turbulent établi. Approximation pour les rectangles. Perte locale au débit étudié en Pa ou ζ × ρv²/2, vitesse de la liaison entrante. Pour un té, saisir la perte propre à chaque branche en aval dans le champ complémentaire et éviter les doubles comptes. Le total inclut les longueurs de liaison et les pertes renseignées. Il exclut les éléments hors dessin et la réserve de pression du ventilateur. <a href="https://handbook.ashrae.org/handbooks/f17/si/F17_Ch21/f17_ch21_si.aspx" target="_blank" rel="noopener">ASHRAE • Duct Design</a></details></section>'
 }
 function localFields(a,k){
  const device=products[a.model]?.device
- return device17(a,k)+'<label>Réseau et sens de circulation<select onchange="record();d.parts[selected-1].net=this.value;change()">'+nets.map(v=>'<option '+(a.net===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'+(device?'':'<details><summary>Perte locale</summary><div class=pair><label>Mode<select onchange="flip(\'byK\')"><option '+(!a.byK?'selected':'')+'>Pa</option><option '+(a.byK?'selected':'')+'>ζ</option></select></label>'+field(k+(a.byK?'.zeta':'.drop'),a.byK?'Coefficient ζ':'Perte (Pa)',0,1e5)+'</div>'+field(k+'.extra','Complément éventuel (Pa)',0,1e5)+'<div id=lossOne></div></details>')+(device?field(k+'.extra','Complément éventuel (Pa)',0,1e5)+'<div id=lossOne></div>':'')
+ return device17(a,k)+'<details><summary id=roughSummary>Rugosité de la liaison</summary>'+roughInput(k+'.rough','Rugosité du tronçon (mm)','Réseau · '+roughText())+'<small>Valeur de la gaine en amont de cet élément. Laisser vide pour suivre le réseau. Les pertes des accessoires sont traitées séparément.</small></details><label>Réseau et sens de circulation<select onchange="record();d.parts[selected-1].net=this.value;change()">'+nets.map(v=>'<option '+(a.net===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'+(device?'':'<details><summary>Perte locale</summary><div class=pair><label>Mode<select onchange="flip(\'byK\')"><option '+(!a.byK?'selected':'')+'>Pa</option><option '+(a.byK?'selected':'')+'>ζ</option></select></label>'+field(k+(a.byK?'.zeta':'.drop'),a.byK?'Coefficient ζ':'Perte (Pa)',0,1e5)+'</div>'+field(k+'.extra','Complément éventuel (Pa)',0,1e5)+'<div id=lossOne></div></details>')+(device?field(k+'.extra','Complément éventuel (Pa)',0,1e5)+'<div id=lossOne></div>':'')
 }
 function hydraulics(){
  const totals=[0],children=topology(d),rows=[],leaves=[],reasons=['']
  d.parts.forEach((a,i)=>{
  let j=i+1,v=speed(a),L=lengthM(d,j),D=a.rect?2*a.w*a.h/(a.w+a.h)/1000:a.dia/1000
  let re=v*D*1e6/d.viscosity,q=d.density*v*v/2,f=.02,per=NaN
- let why=!(v>0)?'Section ou débit':!d.density||!d.viscosity?'Air':!(re>=4000)?'Re < 4 000':d.rough==null?'Rugosité':d.rough/1000/D>.05?'Rugosité hors plage':''
- if(!why){for(let n=0;n<16;n++)f=1/(-2*Math.log10(d.rough/1000/D/3.7+2.51/(re*Math.sqrt(f))))**2;per=f*q/D}
+ const relative=D>0?roughValue(a)/(D*1000):NaN
+ const source=a.rough!=null?'Tronçon':d.rough!=null?'Réseau':'Galva auto'
+ const ratio=Number.isFinite(relative)?Number(relative.toPrecision(4)).toString().replace('.',','):'—'
+ if(selected===j&&el('roughSummary')){
+ el('roughSummary').textContent='Rugosité · '+roughText(a)+' mm · '+source
+ el('roughSummary').parentElement.querySelector('input').placeholder='Réseau · '+roughText()
+ }
+ let why=!(v>0)?'Section ou débit':!d.density||!d.viscosity?'Air':!(re>=4000)?'Re < 4 000':relative>.05?'Rugosité hors plage':''
+ if(!why){for(let n=0;n<16;n++)f=1/(-2*Math.log10(relative/3.7+2.51/(re*Math.sqrt(f))))**2;per=f*q/D}
  const device=(a.symbol||a.name)!=='Gaine'
  let entry=products[a.model]?.line==='BDOP'?point17(a)?.drop:a.byK?a.zeta:a.drop
  let loc=entry==null?(device?NaN:0):a.byK?(d.density?entry*q:NaN):entry
@@ -886,12 +901,12 @@ function hydraulics(){
  }
  const lin=linearReady?per*L:NaN,total=totals[a.parent]+lin+loc
  totals.push(total);reasons[j]=pressureHint(a,j,why)||reasons[a.parent]
- rows.push([nameOf(j),metres(per),fmt(lin),fmt(loc),fmt(total),reasons[j]?(why?'':'Amont · ')+reasons[j]:'Calculé'])
+ rows.push([nameOf(j),roughText(a)+' · '+source,ratio,metres(per),fmt(lin),fmt(loc),fmt(total),reasons[j]?(why?'':'Amont · ')+reasons[j]:'Calculé'])
  if(selected===j&&el('lossOne'))el('lossOne').innerHTML=why?pressureHint(a,j,why):'Tronçon • '+fmt(lin+loc)+' Pa'
  if(!children[j].length)leaves.push({j,total})
  })
  let worst=leaves.length&&leaves.every(o=>Number.isFinite(o.total))?leaves.sort((a,b)=>b.total-a.total)[0]:null
- return '<aside>'+(worst?'Chemin le plus résistant • '+nameOf(worst.j)+' • <b>'+fmt(worst.total)+' Pa</b>':'Chemin critique en attente des données de toutes les branches.')+'</aside>'+table(['Tronçon','Pa/m','Linéaire Pa','Locale Pa','Cumul Pa','État'],rows)
+ return '<aside>'+(worst?'Chemin le plus résistant • '+nameOf(worst.j)+' • <b>'+fmt(worst.total)+' Pa</b>':'Chemin critique en attente des données de toutes les branches.')+'</aside>'+table(['Tronçon','ε (mm)','ε/Dh','Pa/m','Linéaire Pa','Locale Pa','Cumul Pa','État'],rows)
 }
 
 document.addEventListener('dragstart',e=>{
@@ -1384,7 +1399,7 @@ function options15(r){
 }
 function studyHTML(){
  const solo=tab===6,s=d.solo
- let h='<h1>AcoustiFlow · Note de préétude acoustique</h1><p>'+esc(d.name)+' · Indice '+esc(d.rev)+' · '+new Date().toLocaleDateString('fr-FR')+' · v0.19.1</p>'
+ let h='<h1>AcoustiFlow · Note de préétude acoustique</h1><p>'+esc(d.name)+' · Indice '+esc(d.rev)+' · '+new Date().toLocaleDateString('fr-FR')+' · v0.19.2</p>'
  function geometry(t){
  if(t.surface)return '<h3>'+esc(t.label)+'</h3><p>Surface intérieure totale · '+fmt(t.surface)+' m²</p>'
  return '<h3>'+esc(t.label)+'</h3><p>'+roomKeys.map(k=>fmt(t[k])).join(' × ')+' m · '+(t.bySurface?t.finish.map((v,i)=>surfaces[i]+' '+(finishes[v]?.[0]||'—')).join(' / ')+' · extrêmes estimés à 63 et 8 000 Hz':'Absorption saisie')+'</p>'+table(['Hz',...F],[['α',...F.map((_,i)=>absorption(t,i)?.toFixed(3)??'—')]])
@@ -2390,8 +2405,8 @@ el('creation').onsubmit=e=>{
 }
 document.addEventListener('focusin',e=>{if(e.target.dataset.k||e.target.dataset.origin)record()})
 document.addEventListener('input',e=>{let a=e.target;if(a.dataset.origin){let [o,k]=path(a.dataset.origin);o[k]=a.value;dirty=true;return}
-if(!a.dataset.k)return;if(!a.validity.valid||a.type=='text'&&a.required&&!a.value.trim()){if(el('liveData'))el('liveData').textContent='Corrigez la saisie pour reprendre le calcul.';a.setCustomValidity('Champ à compléter ou hors plage');if(el('out'))el('out').innerHTML='<aside class=warn>Saisie incomplète • résultats suspendus</aside>';return}
-let [o,k]=path(a.dataset.k);a.classList.remove('required13');if(k==='dia')delete o.autoDia;if(k==='valvePower')o.valveFlow=o.flow;if(k==='global17')o.regime17=regime17(o);o[k]=a.type=='number'?a.value===''?null:+a.value:a.value;if(a.type=='number'&&/^(fan|parts|units)\./.test(a.dataset.k)&&!a.dataset.k.endsWith('.r')&&!/\.(noise|valvePower|low63|curve)\b/.test(a.dataset.k)){let prefix=a.dataset.k.replace(/(fan|loss|noise|rate)\.\d+$|[^.]+$/,'');let [obj]=path(prefix+'origin');obj.origin='À documenter';let sel=document.querySelector('[data-origin="'+prefix+'origin"]');if(sel)sel.value=obj.origin}dirty=true;if(!document.querySelector('#view input:invalid'))update()})
+if(!a.dataset.k)return;if((a.dataset.k==='rough'||a.dataset.k.endsWith('.rough'))&&!a.validity.valid&&el('lossTable')){el('lossTable').textContent='Rugosité invalide · saisir de 0 à 10 mm.';if(el('lossOne'))el('lossOne').textContent='Calcul suspendu'}if(!a.validity.valid||a.type=='text'&&a.required&&!a.value.trim()){if(el('liveData'))el('liveData').textContent='Corrigez la saisie pour reprendre le calcul.';a.setCustomValidity('Champ à compléter ou hors plage');if(el('out'))el('out').innerHTML='<aside class=warn>Saisie incomplète • résultats suspendus</aside>';return}
+let [o,k]=path(a.dataset.k);a.classList.remove('required13');if(k==='dia')delete o.autoDia;if(k==='valvePower')o.valveFlow=o.flow;if(k==='global17')o.regime17=regime17(o);o[k]=a.type=='number'?a.value===''?null:+a.value:a.value;if(a.type=='number'&&/^(fan|parts|units)\./.test(a.dataset.k)&&!a.dataset.k.endsWith('.r')&&!/\.(noise|valvePower|low63|curve|rough)\b/.test(a.dataset.k)){let prefix=a.dataset.k.replace(/(fan|loss|noise|rate)\.\d+$|[^.]+$/,'');let [obj]=path(prefix+'origin');obj.origin='À documenter';let sel=document.querySelector('[data-origin="'+prefix+'origin"]');if(sel)sel.value=obj.origin}dirty=true;if(!document.querySelector('#view input:invalid'))update()})
 document.addEventListener('input',e=>e.target.setCustomValidity(''),true)
 document.addEventListener('click',e=>{let a=document.querySelector('#view input:invalid');if(a&&e.target.closest('button')&&!el('newProject').open){e.stopPropagation();a.reportValidity()}},true)
 function downloadText(filename,mime,content){
@@ -2404,7 +2419,7 @@ function downloadText(filename,mime,content){
 function exportCSV(){
  const r=compute(d)
  if(r.warnings.some(t=>!t.includes('partage égal'))||d.parts.some(a=>a.flow<=0||!area(a))||r.levels.some(v=>!Number.isFinite(v)))return alert('Compléter les spectres, débits et diamètres et vérifier les répartitions avant export.')
- const rows=[['AcoustiFlow 0.19.1','SIMULATION NON VALIDÉE',d.name,d.rev,r.estimated?(r.warnings.some(t=>t.includes("partage égal"))?"Partage égal à vérifier":"Partage estimé selon les sections"):''],['Nœud','Amont','Composant','Débit m³/h','Section mm','Longueur 2D m','Vitesse m/s','Puissance %',...F.map(f=>'Lw '+f+' Hz'),'LwA','Origine','Référence']]
+ const rows=[['AcoustiFlow 0.19.2','SIMULATION NON VALIDÉE',d.name,d.rev,r.estimated?(r.warnings.some(t=>t.includes("partage égal"))?"Partage égal à vérifier":"Partage estimé selon les sections"):''],['Nœud','Amont','Composant','Débit m³/h','Section mm','Longueur 2D m','Vitesse m/s','Puissance %',...F.map(f=>'Lw '+f+' Hz'),'LwA','Origine','Référence']]
  r.values.forEach((v,i)=>{
  const a=d.parts[i-1]
  rows.push([i,a?.parent??'',a?.name??'Ventilateur',a?.flow??'',a?dimension(a):'',a?metres(lengthM(d,i)):'',a?fmt(speed(a)):'',a&&r.c[a.parent].length>1?r.shares[i]:100,...v.map(fmt),fmt(r.levels[i]),(a||d).origin||'À documenter',(a||d).ref||''])
@@ -2457,7 +2472,7 @@ if(p.autoSound!==undefined&&typeof p.autoSound!=='boolean')return false
 if(p.rooms&&(!Array.isArray(p.rooms)||new Set(p.rooms.map(t=>t.id)).size!==p.rooms.length))return false
 if(!p.parts.every(a=>num(a.distance??null,.1,10000)&&num(a.directivity??null,.01,100)&&[a.square,a.abrupt,a.step?.abrupt].every(v=>v===undefined||typeof v==='boolean')))return false
 if(p.mpp!==undefined&&(!Number.isFinite(p.mpp)||p.mpp<=0||p.mpp>20000))return false
-if(!num(p.rough??null,0,10)||!num(p.density??null,.1,5)||!num(p.viscosity??null,1,100)||![...p.parts,...p.lib].every(a=>['extra','zeta','drop'].every(k=>num(a[k]??null,0,1e5))))return false
+if(!num(p.rough??null,0,10)||!num(p.density??null,.1,5)||!num(p.viscosity??null,1,100)||![...p.parts,...p.lib].every(a=>num(a.rough??null,0,10)&&['extra','zeta','drop'].every(k=>num(a[k]??null,0,1e5))))return false
 if(p.planColors!==undefined&&!arr(p.planColors,x=>x===null||Number.isInteger(x)&&x>=0&&x<13,nets.length))return false
 if(p.sumFlows!==undefined&&typeof p.sumFlows!=='boolean')return false
 if(p.symbolSize!==undefined&&![.08,.18,.42,.75].includes(p.symbolSize))return false

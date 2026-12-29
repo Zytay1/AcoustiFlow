@@ -72,12 +72,13 @@ body.drafting{background:#f5f7fb}
 .st button:not(.primary):not(.on):hover{color:#06398e;background:#e6eeff}.stpad details{margin-top:12px}.st{padding:0;overflow:hidden}.sthead,.sttools,#stStats{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sthead{padding:13px 18px;border-bottom:1px solid #d5deed}.sthead h2,.st h2{margin:0}.sthead select{width:auto;max-width:45%;margin:0}.sthead span{margin-left:auto;font-size:13px}.stbody{display:grid;grid-template-columns:minmax(0,1fr) 335px}.stleft,.stright{min-width:0}.stright{border-left:1px solid #d4dfef}.stpad{padding:15px}.stpad label{margin:10px 0}.sttools{padding:10px;border-bottom:1px solid #dae3ef;gap:4px}.stpad .sttools{padding:8px 0}.sttools button{padding:8px;font-size:13px}.st button.on{background:#104deb;color:white}.st .stcheck{display:flex;align-items:center;gap:9px}.stcheck input{width:auto;margin:0}.stcanvas{display:flex;height:clamp(390px,56vh,820px);background:#fafcff}.stcanvas svg{width:0;flex:1;touch-action:none;cursor:grab}.stcanvas svg+svg{border-left:1px solid #dce5ef;background:linear-gradient(155deg,#fff,#edf3fb)}#stHint,#stStats,#stResults{padding:10px 16px;font-size:13px}#stStats{justify-content:space-between;color:#123775;background:#edf5ff}#stAlert:not(:empty){padding:10px;background:#fff0ee;color:#952c15;margin-top:8px}#stPlan{cursor:crosshair}.stpad input:invalid{border-color:#b92233}
 @media(max-width:980px){.stbody{grid-template-columns:1fr}.stcanvas{height:365px}.stright{border-top:1px solid #dae3ef}.sthead select{max-width:100%}.sthead span{margin:0}}
 @media(max-width:630px){.stcanvas:has(svg:first-child[style*="block"]+svg[style*="block"]){flex-direction:column;height:565px}.stcanvas svg{width:100%;height:0}.stcanvas svg+svg{border-top:1px solid #dae3ef}}
+.link19{margin:10px 0;padding:10px;background:white;border-radius:10px}.scene19{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:14px}.scene19 svg{width:100%;height:min(68vh,750px);background:linear-gradient(145deg,#fff,#eaf1fa);touch-action:none;cursor:grab}.scene19 [data-part]{cursor:pointer}.scene19 [data-part]:hover{opacity:.7}.scene19 aside{margin:10px 0}#nav{flex-wrap:nowrap;overflow:auto;max-width:100%}#nav button{white-space:nowrap;padding:10px 9px}@media(max-width:850px){.scene19{display:block}.scene19 svg{height:370px}}
 </style>
 <dialog id="newProject"><form id="creation"><h2 id=newTitle>Nouvelle affaire</h2><label>Nom du projet<input id="projectName" maxlength="80" required autofocus></label><label>Indice<input id="revision" maxlength="80" required></label><div id=info6 class=pair></div><div class=line><button type=button onclick="el('newProject').close()">Annuler</button><button class=primary id=createBtn>Créer l’affaire</button></div></form></dialog>
 <header><strong><svg viewBox="0 0 98 57" aria-label="AF"><path d="M1 54L31 5Q35 0 42 3L69 54H54L36 20L16 54Z" fill="#0058fb"/><path d="M42 3L69 54H54L35 18Z" fill="#032673"/><path d="M24 45L31 33H75L68 45ZM50 27L63 3H97L90 16H71L65 27Z" fill="#0452ef"/></svg>AcoustiFlow</strong>
 <nav id="nav"></nav><button id=saveBtn onclick="save()">Enregistrer ↓</button></header>
-<main><div class=context id=context><small id=status>SESSION LOCALE • 0.18</small><button onclick="el('upload').click()">Ouvrir une affaire</button></div><input hidden type=file id="upload" accept=".acoustiflow,.json">
-<div id="view"></div><footer>Version 0.18 • Simulation indicative uniquement • Aucune validation réglementaire<br>Copie de récupération locale toutes les 5 minutes. Enregistre le fichier avant de quitter.</footer>
+<main><div class=context id=context><small id=status>SESSION LOCALE • 0.19</small><button onclick="el('upload').click()">Ouvrir une affaire</button></div><input hidden type=file id="upload" accept=".acoustiflow,.json">
+<div id="view"></div><footer>Version 0.19 • Simulation indicative uniquement • Aucune validation réglementaire<br>Copie de récupération locale toutes les 5 minutes. Enregistre le fichier avant de quitter.</footer>
 <details><summary>Aide et hypothèses de calcul</summary><section>
 <p>Réseau VMC • Arbre de chemins à partir d’une source. Chaque branche reçoit la fraction de puissance saisie avant ses pertes et son bruit généré. Les distances extérieures sont propres à chaque récepteur. Saisis les puissances sonores non pondérées en dB par octave. Chaque tronçon soustrait sa perte en dB puis ajoute énergétiquement son bruit généré de sortie. Les cases vides activent la recherche automatique. Vérifier tout bruit inconnu. Modèles pour gaines métalliques nues et coudes rectangulaires à 90° selon ASHRAE 2019, chap. 49, tableaux 16, 19, 22 et 23. Interpolation linéaire selon le périmètre divisé par la section en rectangulaire. Pas de crédit à 8 kHz en circulaire ni pour les coudes circulaires. Bruit généré selon les données disponibles dans le catalogue et les points enregistrés dans l’affaire.</p>
 <p>Répartition proportionnelle aux sections de sortie en automatique, à parts égales si elles manquent. Réductions progressives et jonctions sans perte supplémentaire. Pour une transition circulaire brusque isolée, estimation 10 log₁₀((1+m)²/(4m)), m rapport des sections, si f√2 &lt; 0,586 × 343 / D maximal en mètres. Autres bandes à 0 dB.</p>
@@ -225,7 +226,7 @@ function applyModel(){
  record()
  base.flow=m.q||a.flow
  if(!m.net)base.net=a.net||base.net
- delete a.global17;delete a.regime17;delete a.fins;delete a.valvePower;delete a.valveFlow;delete a.low63;delete a.curve;delete a.useCurve;Object.assign(a,base,{drop:null,zeta:null,byK:false,rate:emptyBands()})
+ delete a.caseX;delete a.caseY;delete a.caseZ;delete a.global17;delete a.regime17;delete a.fins;delete a.valvePower;delete a.valveFlow;delete a.low63;delete a.curve;delete a.useCurve;Object.assign(a,base,{drop:null,zeta:null,byK:false,rate:emptyBands()})
  delete a.autoDia
  if(a.beforeAuto)Object.assign(a.beforeAuto,{dia:m.dia,w:null,h:null})
  change()
@@ -274,7 +275,7 @@ function missingBands(values){
  return f.length===8?'8 octaves':f.join(', ')+' Hz'
 }
 function checks(r){
- const todo=[]
+ const todo=notices19()
  if(d.fan.includes(null))todo.push(issueBtn(0,'fan','Ventilateur · puissance Lw en dB · '+missingBands(d.fan)))
  d.parts.forEach((a,i)=>{
  const j=i+1,name=nameOf(j),kids=r.c[j],info=r.losses[j],bands=a.linear?a.rate:info.loss
@@ -332,7 +333,9 @@ function resolveIssue(j,what){
  selected=j;show(1)
  const a=d.parts[j-1],k='parts.'+(j-1)+'.',get=s=>document.querySelector('[data-k="'+s+'"]')
  const all=s=>[...document.querySelectorAll(s)]
- if(what==='room')return d.rooms?.length?markFields([el('roomSelect')]):projectForm(true)
+ if(what==='z19')return markFields([get((j?k:'')+'z19')])
+ if(what==='geometry'&&d.integrated){openRoom19(d.studio.findIndex(s=>s.uid===a.roomId));return Studio.act('step',1)}
+ if(what==='room')return d.integrated||d.rooms?.length?markFields([el('roomSelect')]):projectForm(true)
  if(what==='split')return markFields([el('splitButton')])
  if(what==='pressure16')return markFields([a.byK?document.querySelector('.inspector select[onchange*="byK"]'):get(k+'drop')])
  if(what==='sound'){
@@ -431,7 +434,7 @@ function hasBalancedFlows(p){
  return p.parts.length>0&&p.parts.every((a,i)=>terminal(a)?!c[i+1].length&&a.flow>0:c[i+1].length&&a.flow>0&&Math.abs(a.flow-c[i+1].reduce((s,n)=>s+p.parts[n-1].flow,0))<.001)
 }
 function toggleFlows(){record();d.sumFlows=!d.sumFlows;change()}
-function compute(p){
+function compute(p,preview=false){
  const shares=[100],estimated=[],losses=[null],globals=[-Infinity]
  const c=topology(p),values=[p.fan.map(v=>v??NaN)],warnings=[],blocked=new Set()
  c.forEach((nodes,j)=>{
@@ -456,6 +459,7 @@ function compute(p){
  losses.push(detail)
  const {bands:noise,blocked:partial,global}=noiseInfo(a,p)
  if(a.linear&&detail.loss.includes(null))warnings.push('Tronçon '+values.length+' • compléter les dB/m et étalonner le tracé.');const x=values[a.parent],split=c[a.parent].length>1?10*Math.log10(shares[values.length]/100):0
+ if(preview){globals.push(-Infinity);values.push(F.map(()=>NaN));continue}
  globals.push(sum([globals[a.parent]+split,global??-Infinity]))
  values.push(x.map((v,i)=>partial||blocked.has(a.parent)||loss[i]===null?NaN:sum([v+split-loss[i],noise[i]??-Infinity])))
  }
@@ -477,9 +481,10 @@ function nameOf(n){return n?n+' · '+esc(d.parts[n-1].name):'0 · Ventilateur'}
 function choose(n){if(document.querySelector('#view input:invalid'))return;selected=n;show(1)}
 function addKind(t){pickInk=false;tracing=false;attach({...part(t),symbol:t,net:d.net||nets[0]})}
 function attach(a){
- if(d.parts.length>=500)return alert('Limite de 500 éléments.');if(selected&&terminal(d.parts[selected-1]))return alert('Sélectionnez le tronçon amont pour créer une branche, ou utilisez « Insérer avant » sur ce terminal.')
+ if(d.integrated&&invalid19())return show(7);if(d.parts.length>=500)return alert('Limite de 500 éléments.');if(selected&&terminal(d.parts[selected-1]))return alert('Sélectionnez le tronçon amont pour créer une branche, ou utilisez « Insérer avant » sur ce terminal.')
  record()
  delete a.step;delete a.beforeAuto;delete a.manualM;delete a.roomId;delete a.xy;delete a.via;a.parent=selected;a.share=100
+ if(d.integrated){a.level19=node19(d,selected).level19;a.z19=node19(d,selected).z19??null}
  a.xy=nextSlot(selected);d.parts.push(a);orient(d.parts.length)
  if(d.outlet===selected)d.outlet=d.parts.length
  selected=d.parts.length;dirty=true;show(1)
@@ -521,8 +526,11 @@ function projectForm(edit=false){
  el('creation').reset();el('projectName').value=p.name||'';el('revision').value=p.rev||''
  el('newTitle').textContent=edit?'Paramètres de l’affaire':'Nouvelle affaire'
  el('createBtn').textContent=edit?'Appliquer':'Créer l’affaire'
- el('info6').innerHTML=selectBox('building','Bâtiment',types,p.building)+selectBox('work','Travaux',['Neuf','Extension','Rénovation'],p.work)+selectBox('system','Ventilation',systems,p.system)+selectBox('env','Environnement',surroundings,p.env)+'<label>Commune et code postal<input id=city maxlength=80 value="'+esc(p.city||'')+'"></label><label>Vitesse de projet (m/s) hors profil<input type=number id=custom min=".1" max="60" step=any value="'+(p.custom??'')+'"></label><div class=wide><b>Pièces desservies</b><div id=roomList></div>'+btn('＋ Ajouter une pièce','roomRow();return false')+'</div>'
+ el('info6').innerHTML=(edit?'':'<label>Mode d’étude<select id=kind19><option value="full">Étude complète</option><option value="network">Réseau seul</option><option value="room">Pièce seule</option></select></label>')+selectBox('building','Bâtiment',types,p.building)+selectBox('work','Travaux',['Neuf','Extension','Rénovation'],p.work)+selectBox('system','Ventilation',systems,p.system)+selectBox('env','Environnement',surroundings,p.env)+'<label>Commune et code postal<input id=city maxlength=80 value="'+esc(p.city||'')+'"></label><label>Vitesse de projet (m/s) hors profil<input type=number id=custom min=".1" max="60" step=any value="'+(p.custom??'')+'"></label><div class=wide><b>Pièces desservies</b><div id=roomList></div>'+btn('＋ Ajouter une pièce','roomRow();return false')+'</div>'
  ;(p.rooms?.length?p.rooms:[{}]).forEach(roomRow)
+ const toggle19=()=>{el('roomList').parentElement.hidden=edit?!!d.integrated:el('kind19').value!=='network'}
+ if(!edit)el('kind19').onchange=toggle19
+ toggle19()
  el('newProject').showModal()
 }
 function roomRow(r={}){
@@ -543,6 +551,7 @@ function target(r){
  return ['Chambre','Séjour'].includes(r.use)?'30 dB(A)':r.use==='Cuisine'?'35 dB(A)':'À définir'
 }
 function summary6(){
+ if(d.integrated)return '<section><div class=line><h2>Bâtiment · étude complète</h2>'+btn('Gérer les locaux','show(7)')+'</div>'+((d.studio||[]).length?table(['Local','Surface au sol','Terminaux affectés'],d.studio.map((s,i)=>[btn(esc(named19(s)||'Local '+(i+1)),'openRoom19('+i+')'),fmt(Studio.geometry(s).area)+' m²',d.parts.filter(a=>terminal(a)&&a.roomId===s.uid).length])):'Créer les pièces avant de tracer le réseau.')+'</section>'
  return '<section><div class=line><h2>Contexte acoustique</h2>'+btn('Modifier le projet','projectForm(true)')+'</div><p>'+[d.city,d.env,d.building,d.work,d.system].filter(Boolean).map(esc).join(' · ')+'</p>'+((d.rooms||[]).length?table(['Pièce','Usage','VMC • objectif LnAT'],d.rooms.map(r=>[esc(r.label),esc(r.use),target(r)])):'<p>Aucune pièce renseignée.</p>')+'<p>Repères en logement neuf soumis à l’arrêté du 30 juin 1999, VMC au débit minimal, bruit de l’installation complète. <a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006831794" target="_blank" rel="noopener">Article 6</a>. Le LpA estimé au point d’écoute et la puissance en gaine ne permettent pas de conclure sur le LnAT.</p></section>'
 }
 const terminal=a=>['Bouche','Diffuseur'].includes(a.symbol||a.name)
@@ -552,7 +561,7 @@ function limit(a){
  if(profile()&&!a.zone)return 4
  return d.custom||(!profile()&&d.auto?4:null)
 }
-function dimensionNetwork(){sizeDucts();syncTransitions()}
+function dimensionNetwork(){setup19();sizeDucts();syncTransitions()}
 function sizeDucts(){
  if(!d.auto&&!d.sumFlows)return
  let c=topology(d),flows=[]
@@ -601,7 +610,7 @@ function insertDuctItem(j,t,offset){
  let xy=verts[i].map((x,k)=>x+(verts[i+1][k]-x)*left/(segments[i]||1))
  if(crowded(xy))return noSpace()
  record()
- let a={...part(t),symbol:t,net:old.net,extra:old.extra,vertical:old.vertical,xy,parent,via:verts.slice(1,i+1),share:old.share,flow:old.flow,rect:!!old.rect,dia:old.dia,w:old.w,h:old.h,zone:old.zone,vmax:old.vmax}
+ let a={...part(t),level19:node19(d,parent).level19,z19:node19(d,parent).z19,symbol:t,net:old.net,extra:old.extra,vertical:old.vertical,xy,parent,via:verts.slice(1,i+1),share:old.share,flow:old.flow,rect:!!old.rect,dia:old.dia,w:old.w,h:old.h,zone:old.zone,vmax:old.vmax}
  if(old.manualM!=null){
  const total=segments.reduce((s,n)=>s+n,0)
  a.manualM=old.manualM*(total&&offset!=null?Math.min(1,Math.max(0,offset/total)):.5);old.manualM-=a.manualM
@@ -807,7 +816,7 @@ function extendAt(pt,t,net){
  let split=d.parts.some(a=>a.parent===selected)
  if(split||(p[0]===old[0])!==(old[0]===xy[0]))last.symbol=last.name=split?'Té':'Coude'
  }
- d.parts.push({...part(symbol),symbol,net,xy,drawn:true,parent:selected,share:100})
+ d.parts.push({...part(symbol),level19:node19(d,selected).level19,z19:node19(d,selected).z19,symbol,net,xy,drawn:true,parent:selected,share:100})
  if(d.outlet===selected)d.outlet=d.parts.length
  selected=d.parts.length
  }
@@ -890,7 +899,7 @@ document.addEventListener('dragstart',e=>{
  if(b){e.dataTransfer.setData('text/plain',kinds[+b.dataset.kind]);e.dataTransfer.effectAllowed='copy'}
 })
 let workMode=0
-function switchWork(n){workMode=n;tracing=pickInk=false;planMode=true;show(1)}
+function switchWork(n){if(d.integrated&&n===1)return show(7);workMode=n;tracing=pickInk=false;planMode=true;show(1)}
 function workTabs(){
  return '<div class=worktabs><nav>'+['Dessin 2D','Import de plan','Tableau'].map((v,i)=>'<button class="'+(workMode===i?'active':'')+'" onclick="switchWork('+i+')">'+v+'</button>').join('')+'</nav><span>'+esc(d.name)+' · '+esc(d.rev)+'</span>'+btn('Paramètres','projectForm(true)')+'</div>'
 }
@@ -946,7 +955,7 @@ function network(){
  const a=d.parts[selected-1],k='parts.'+(selected-1),c=topology(d)
  if(a)a.rate??=emptyBands()
  let props=selected?'<details><summary>Raccordement et dimensions</summary>'+field(k+'.name','Désignation')+'<label>Amont<select onchange="connectTo(+this.value)">'+c.slice(0,selected).map((_,i)=>'<option value="'+i+'" '+(i===a.parent?'selected':'')+'>'+nameOf(i)+'</option>').join('')+'</select></label>'+sizing(a,k)+'</details>'+localFields(a,k)+splitControls(a,c)+'<details><summary>Insérer sur la gaine</summary>'+insertUI()+'</details>':'<p>Renseigne le spectre au départ du réseau, sans pondération A.</p>'
- return '<div class=split><section class=canvas>'+(workMode===2?schedule():'')+'<div class=planFrame '+(workMode===2?'hidden':'')+'>'+compactTools()+'<div class=tool>'+liveBar()+'<div class=line><nav>'+kinds.map((t,i)=>btn(toolIcon(i)+t,'addKind(kinds['+i+'])').replace('<button','<button draggable="true" data-kind="'+i+'"')).join('')+'</nav><nav>'+btn('↶ Annuler','revert(true)')+btn('↷ Rétablir','revert(false)')+btn('−','scalePlan(-.15)')+btn('＋','scalePlan(.15)')+(planMode?'<button id=percent onclick="setZoom(1)" title="Retour à 100 %"></button>'+btn('Cadrer','fitPlan()'):'')+'</nav></div></div><div id=planStatus></div><div id=plan></div><div class="line bottom12"><span>'+(tracing?'Cliquez pour prolonger le réseau · Échap pour finir':'Glissez un accessoire sur une gaine pour l’insérer')+'</span>'+btn('Exporter SVG','exportPlan()')+'</div></div><div id=warning></div></section><section class=inspector><h2>Propriétés · '+nameOf(selected)+'</h2>'+acousticsPanel(a)+props+'<div id=out></div>'+(selected?btn('Copier en bibliothèque','copyPart(selected-1)')+' '+btn('Retirer','cut()'):'')+'</section></div><details class=panel12><summary>Données acoustiques par octave</summary>'+source(selected?k+'.':'')+table(['Hz',...F],selected?[[a.linear?'Perte (dB/m)':'Perte (dB)',...spectrum(k+(a.linear?'.rate':'.loss'))],[(a.useCurve?'Spectre bas (dB)':'Bruit généré par l’accessoire (dB)')+' <abbr tabindex="0" title="Puissance sonore produite par le passage de l’air, ajoutée après atténuation. Ne pas recopier les pertes.">ⓘ</abbr>',...spectrum(k+'.noise')]]:[['Lw (dB)',...spectrum('fan')]])+(selected?'<details><summary>Comment renseigner le bruit généré ?</summary>Il s’agit du bruit créé par le passage de l’air dans cet élément. La ligne Perte réduit le bruit entrant. Le bruit généré est ajouté ensuite par somme énergétique. Laisser les huit cases vides pour la recherche automatique. Une saisie manuelle est prioritaire. Sans spectre disponible, la contribution est négligée.</details>'+soundPanel(a,k)+curveUI(a,k):'')+'<div id=applied></div><p>En mode linéaire, seule la valeur en dB/m multipliée par la longueur du tracé depuis le nœud amont est appliquée. Laisser les huit pertes vides pour utiliser un modèle disponible. Une saisie partielle suspend le résultat. Le tableau Lw retenu indique le spectre utilisé. Le partage du bruit est indiqué dans Résultats. Ne déduis pas cette répartition deux fois.</p></details><details class=panel12><summary>Résultats par tronçon</summary><div id=routes></div></details>'
+ return '<div class=split><section class=canvas>'+(workMode===2?schedule():'')+'<div class=planFrame '+(workMode===2?'hidden':'')+'>'+compactTools()+'<div class=tool>'+liveBar()+'<div class=line><nav>'+kinds.map((t,i)=>btn(toolIcon(i)+t,'addKind(kinds['+i+'])').replace('<button','<button draggable="true" data-kind="'+i+'"')).join('')+'</nav><nav>'+btn('↶ Annuler','revert(true)')+btn('↷ Rétablir','revert(false)')+btn('−','scalePlan(-.15)')+btn('＋','scalePlan(.15)')+(planMode?'<button id=percent onclick="setZoom(1)" title="Retour à 100 %"></button>'+btn('Cadrer','fitPlan()'):'')+'</nav></div></div><div id=planStatus></div><div id=plan></div><div class="line bottom12"><span>'+(tracing?'Cliquez pour prolonger le réseau · Échap pour finir':'Glissez un accessoire sur une gaine pour l’insérer')+'</span>'+btn('Exporter SVG','exportPlan()')+'</div></div><div id=warning></div></section><section class=inspector><h2>Propriétés · '+nameOf(selected)+'</h2>'+elevation19()+acousticsPanel(a)+props+'<div id=out></div>'+(selected?btn('Copier en bibliothèque','copyPart(selected-1)')+' '+btn('Retirer','cut()'):'')+'</section></div><details class=panel12><summary>Données acoustiques par octave</summary>'+source(selected?k+'.':'')+table(['Hz',...F],selected?[[a.linear?'Perte (dB/m)':'Perte (dB)',...spectrum(k+(a.linear?'.rate':'.loss'))],[(a.useCurve?'Spectre bas (dB)':'Bruit généré par l’accessoire (dB)')+' <abbr tabindex="0" title="Puissance sonore produite par le passage de l’air, ajoutée après atténuation. Ne pas recopier les pertes.">ⓘ</abbr>',...spectrum(k+'.noise')]]:[['Lw (dB)',...spectrum('fan')]])+(selected?'<details><summary>Comment renseigner le bruit généré ?</summary>Il s’agit du bruit créé par le passage de l’air dans cet élément. La ligne Perte réduit le bruit entrant. Le bruit généré est ajouté ensuite par somme énergétique. Laisser les huit cases vides pour la recherche automatique. Une saisie manuelle est prioritaire. Sans spectre disponible, la contribution est négligée.</details>'+soundPanel(a,k)+curveUI(a,k):'')+'<div id=applied></div><p>En mode linéaire, seule la valeur en dB/m multipliée par la longueur du tracé depuis le nœud amont est appliquée. Laisser les huit pertes vides pour utiliser un modèle disponible. Une saisie partielle suspend le résultat. Le tableau Lw retenu indique le spectre utilisé. Le partage du bruit est indiqué dans Résultats. Ne déduis pas cette répartition deux fois.</p></details><details class=panel12><summary>Résultats par tronçon</summary><div id=routes></div></details>'
 }
 function scalePlan(x){setZoom(zoom*(x>0?1.25:.8))}
 function setZoom(value,e){
@@ -1085,7 +1094,7 @@ function lengthM(p,j){
  if(!p.mpp)return NaN
  let last,dist=0
  for(const pt of route(p,j)){if(last)dist+=Math.hypot(pt[0]-last[0],pt[1]-last[1]);last=pt}
- return dist*p.mpp
+ return dist*p.mpp+(p.integrated?Math.abs(z19(p,j)-z19(p,p.parts[j-1].parent)):0)
 }
 const metres=v=>Number.isFinite(v)?v.toFixed(2).replace('.',','):'—'
 const dimension=a=>a.rect?(a.w??'—')+' × '+(a.h??'—'):'Ø '+(a.dia??'—')
@@ -1375,8 +1384,9 @@ function options15(r){
 }
 function studyHTML(){
  const solo=tab===6,s=d.solo
- let h='<h1>AcoustiFlow · Note de préétude acoustique</h1><p>'+esc(d.name)+' · Indice '+esc(d.rev)+' · '+new Date().toLocaleDateString('fr-FR')+' · v0.18</p>'
+ let h='<h1>AcoustiFlow · Note de préétude acoustique</h1><p>'+esc(d.name)+' · Indice '+esc(d.rev)+' · '+new Date().toLocaleDateString('fr-FR')+' · v0.19</p>'
  function geometry(t){
+ if(t.surface)return '<h3>'+esc(t.label)+'</h3><p>Surface intérieure totale · '+fmt(t.surface)+' m²</p>'
  return '<h3>'+esc(t.label)+'</h3><p>'+roomKeys.map(k=>fmt(t[k])).join(' × ')+' m · '+(t.bySurface?t.finish.map((v,i)=>surfaces[i]+' '+(finishes[v]?.[0]||'—')).join(' / ')+' · extrêmes estimés à 63 et 8 000 Hz':'Absorption saisie')+'</p>'+table(['Hz',...F],[['α',...F.map((_,i)=>absorption(t,i)?.toFixed(3)??'—')]])
  }
  if(solo)h+=geometry(s)+soloReport()+table(['Source','LwA',...F],s.sources.map(a=>[esc(a.name),a.octaves?fmt(wa(a.bands.map(v=>v??NaN))):fmt(a.lwa),...F.map((_,i)=>a.octaves?fmt(a.bands[i]):'—')]))
@@ -1397,9 +1407,9 @@ function printStudy(){
 }
 
 function roomLevels(p,values,c,globals){
- return (p.rooms||[]).map(room=>{
+ return rooms19(p).map(room=>{
   const nodes=p.parts.flatMap((a,i)=>terminal(a)&&a.roomId===room.id?[i+1]:[])
-  const {longueur:l,largeur:w,hauteur:h}=room,S=2*(l*w+l*h+w*h)
+  const {longueur:l,largeur:w,hauteur:h}=room,S=room.surface??2*(l*w+l*h+w*h)
   const alpha=F.map((_,i)=>absorption(room,i))
   const missing=roomKeys.filter(k=>!(room[k]>0))
   if(alpha.some(v=>!(v>0&&v<1)))missing.push('alpha')
@@ -1416,6 +1426,7 @@ function roomLevels(p,values,c,globals){
  })
 }
 function roomEditor(a){
+ if(d.integrated)return assign19(a)
  const i=(d.rooms||[]).findIndex(r=>r.id===a.roomId),k='parts.'+(selected-1)+'.',key='rooms.'+i+'.'
  let html='<details open><summary>Acoustique de la pièce</summary>'+linkedRoom(a)+btn('Gérer les pièces','projectForm(true)')
  if(i<0)return html+'</details>'
@@ -1445,7 +1456,7 @@ function dimensions(a,k){
 }
 function drawControls(){
  if(!planMode)return ''
- return '<div class=line><nav>'+'<button class=primary onclick="beginDraw(1)">Étalonner</button>'+btn('Simplifier les tracés','askTidy()')+(selected?btn('＋ Point de passage','beginDraw(2)')+btn('Inverser le coude',"flip(\'vertical\')")+((d.parts[selected-1].via||[]).length?btn('Retirer le dernier point','popVia()'):''):'')+'</nav><small>'+(d.mpp?'Échelle réglée • 100 unités = '+metres(100*d.mpp)+' m':'Plan non étalonné')+'</small></div><div id=hint></div>'
+ return '<div class=line><nav>'+(d.integrated?'':'<button class=primary onclick="beginDraw(1)">Étalonner</button>')+btn('Simplifier les tracés','askTidy()')+(selected?btn('＋ Point de passage','beginDraw(2)')+btn('Inverser le coude',"flip(\'vertical\')")+((d.parts[selected-1].via||[]).length?btn('Retirer le dernier point','popVia()'):''):'')+'</nav><small>'+(d.mpp?'Échelle réglée • 100 unités = '+metres(100*d.mpp)+' m':'Plan non étalonné')+'</small></div><div id=hint></div>'
 }
 function popVia(){record();d.parts[selected-1].via.pop();change()}
 function beginDraw(mode){if(pickInk){pickInk=false;show(1)}if(tracing){tracing=false;show(1)}
@@ -1571,6 +1582,7 @@ function clearImage(){
  layer=null;pickInk=inkOpen=false
  notesOpen=false;readings=null;readIndex=0;if(backdrop)URL.revokeObjectURL(backdrop);backdrop=''}
 function addImage(file,notes=null){
+ if(d.integrated)return show(7)
  if(!file)return
  if(file.type==='application/pdf'||/\.pdf$/i.test(file.name||''))return pdfPlan(file)
  loadId++
@@ -1579,6 +1591,7 @@ function addImage(file,notes=null){
  clearImage();readings=notes;backdrop=URL.createObjectURL(file);scanInk(backdrop);planMode=true;show(1)
 }
 function planTools(){
+ if(d.integrated)return '<div class=line><b>'+esc(floorName(floor19().s))+'</b><small>Autres niveaux en gris</small>'+btn('Fond commun · Bâtiment','show(7)')+'</div>'
  return '<div class=line><nav><button class="'+(planMode?'active':'')+'" onclick="planMode=true;show(1)">Plan 2D</button><button class="'+(!planMode?'active':'')+'" onclick="planMode=false;show(1)">Schéma</button></nav><input hidden type=file id=underlay accept="application/pdf,.pdf,image/png,image/jpeg" onchange="addImage(this.files[0])">'+(workMode!==1&&!backdrop?'':backdrop?btn('Retirer le fond','clearImage();show(1)'):btn('Fond de plan • PDF ou image','el(\'underlay\').click()'))+'</div><p>'+(planMode?'Molette pour zoomer, clic maintenu sur le fond pour déplacer la vue. Cadrer affiche tout le plan. Fond PDF (lecteur PDF.js chargé depuis jsDelivr), PNG ou JPEG local, à rouvrir après chargement du projet. Étalonner • cliquez sur deux extrémités d’une cote puis entrez sa longueur en mètres. Les longueurs suivent les axes en 2D, sans dénivelé.':'Sélectionnez le départ puis ajoutez un élément en aval.')+'</p>'
 }
 function fittingDirection(j,positions,type,prev,children){
@@ -1596,18 +1609,18 @@ function drawFloor(){
  el('widthNote').textContent=wideView?(d.mpp?'Diamètre ou largeur en plan à l’échelle. Symboles et tronçons sans dimension schématiques.':'Étalonnez le plan pour afficher les largeurs réelles.'):''
 
  const host=el('plan'),nodes=[d,...d.parts],positions=nodes.map((a,i)=>a.xy||[65+(i%5)*170,75+Math.floor(i/5)*112])
- const dims=positions.concat(d.parts.flatMap(a=>a.via||[])),width=dims.reduce((v,p)=>Math.max(v,p[0]+110),880),height=dims.reduce((v,p)=>Math.max(v,p[1]+85),500)
+ const base19=d.integrated?floor19():null,dims=positions.concat(d.parts.flatMap(a=>a.via||[]),base19?[[base19.w,base19.h]]:[]),width=dims.reduce((v,p)=>Math.max(v,p[0]+110),880),height=dims.reduce((v,p)=>Math.max(v,p[1]+85),500)
  let links='',marks='',fittings='',connections=topology(d)
  positions.forEach(([x,y],j)=>{
- const a=nodes[j],color=j===selected?'#0451ef':netColor(a)
+ const a=nodes[j],other=base19&&floorKey(storey19(d,j)||base19.s)!==floorKey(base19.s),color=other?'#94a3b8':j===selected?'#0451ef':netColor(a)
  if(j){const cmd='M'+route(d,j).map(pt=>pt.join(' ')).join(' L')
- const w=band(a),ink=netColor(a);fittings+=drawStep(j,ink)
+ const w=band(a),ink=other?'#c0cddd':netColor(a);fittings+=drawStep(j,ink)
  links+='<path d="'+cmd+'" stroke="'+ink+'" fill="none" stroke-width="'+w+'" stroke-linejoin="round"/><path d="'+cmd+'" stroke="white" opacity=".48" fill="none" stroke-width="'+(w*.52)+'"/><path fill="none" data-link="'+j+'" d="'+cmd+'" stroke="transparent" stroke-width="'+Math.max(10/zoom,w)+'"/>'}
  const type=kinds.indexOf(a.symbol||a.name),g=j?glyphs[type]||glyphs[0]:icons[1]
  const prev=j?route(d,j).at(-2):[x,y],angle=fittingDirection(j,positions,type,prev,connections[j])
  marks+='<g data-node="'+j+'" transform="translate('+x+' '+y+') scale('+markerScale()+')" tabindex="0" role="button" aria-label="'+nameOf(j)+'"><rect x="-21" y="-21" width="42" height="42" rx="6" fill="white" stroke="'+color+'" stroke-width="'+(selected===j?3:1.6)+'"/><path transform="rotate('+angle+') translate(-16 -16) scale(1.33)"  d="'+g+'" fill="none" stroke="'+color+'" stroke-width="1.6"/><title>'+nameOf(j)+'</title></g>'
  })
- host.innerHTML='<svg style="width:'+width*zoom+'px;height:'+height*zoom+'px" viewBox="0 0 '+width+' '+height+'">'+(backdrop?'<image href="'+(layer?.filtered||backdrop)+'" width="880" height="500" opacity="'+planOpacity/100+'"/>':'')+links+fittings+marks+'<g data-labels="">'+labelLayer(positions,width,height)+'</g></svg>'
+ host.innerHTML='<svg style="width:'+width*zoom+'px;height:'+height*zoom+'px" viewBox="0 0 '+width+' '+height+'">'+(base19?base19.html:backdrop?'<image href="'+(layer?.filtered||backdrop)+'" width="880" height="500" opacity="'+planOpacity/100+'"/>':'')+links+fittings+marks+'<g data-labels="">'+labelLayer(positions,width,height)+'</g></svg>'
  const svg=host.firstChild
  navigation(host,svg)
  if(firstPoint)svg.insertAdjacentHTML('beforeend','<circle r="'+5/zoom+'" fill="#e35008"  cx="' +firstPoint[0]+'" cy="'+firstPoint[1]+'"/>')
@@ -1770,7 +1783,7 @@ function art(i){
 }
 let active=false
 function home(){
- let a=recent(),r=compute(d),alerts=active&&(d.parts.length||(!d.solo&&!d.studio)||d.fan.some(Number.isFinite))?checks(r):[]
+ let a=recent(),r=compute(d,pending19()),alerts=active&&(d.parts.length||(!d.solo&&!d.studio)||d.fan.some(Number.isFinite))?checks(r):[]
 
  if(d.units.some(u=>[u.r,u.day,u.night,u.q].includes(null)))alerts.push(issueBtn(0,'clim','Données de climatisation à compléter'))
  let cards=[1,3,4].map((n,i)=>'<article class="card">'+art(i)+'<h2>'+icon(n)+pages[n]+'</h2><p>'+['Dessiner le réseau et calculer le bruit par octave.','Étudier les niveaux sonores au voisinage.','Retrouver les composants de l’affaire.'][i]+'</p>'+btn('Ouvrir le module　→','show('+n+')')+'</article>').join('')
@@ -1789,10 +1802,237 @@ function library(){
  return '<div class=split><section><h2>'+icon(4)+'Composants de l’affaire</h2>'+table(['Modèle','Section mm','m³/h','Favori'],d.lib.map((v,j)=>[btn(esc(v.name),'libIndex='+j+';show(4)'),dimension(v),v.flow??'—',btn(v.favorite?'★':'☆','favorite('+j+')')]))+'</section><section><h2>'+esc(a.name)+'</h2><p>'+esc(a.ref||'Référence à renseigner')+'</p><h3>Atténuation par octave '+(a.linear?'(dB/m)':'(dB)')+'</h3>'+chart(a.linear?a.rate:a.loss)+'<br>'+btn('Ajouter après la sélection','reuse('+libIndex+')')+' '+btn('Retirer','removeItem(2,'+libIndex+')')+'</section></div>'
 }
 
+const menus19=[[0,'Accueil'],[7,'Bâtiment'],[1,'Réseaux CVC'],[8,'Visualisation 3D'],[6,'Acoustique'],[3,'Environnement'],[4,'Bibliothèque'],[5,'Résultats']]
+let sharedPlans=new Map(),approved19=''
+const floorKey=s=>JSON.stringify([s.building.trim(),s.floor.trim()])
+const planStore={get:s=>sharedPlans.get(floorKey(s)),set:(s,v)=>sharedPlans.set(floorKey(s),v),delete:s=>sharedPlans.delete(floorKey(s))}
+const local19=(p,id)=>p.studio?.find(s=>s.uid===id)
+const floorName=s=>[s.building,s.floor].filter(Boolean).join(' / ')||'Niveau principal'
+const named19=s=>[s.building,s.floor,s.name].filter(Boolean).join(' / ')
+const ready19=s=>s.name.trim()&&!Studio.geometry(s).error
+const available19=()=> (d.studio||[]).filter(ready19)
+const invalid19=()=>!available19().length||d.studio.some(s=>!ready19(s))
+const levels19=()=>[...new Map(available19().map(s=>[floorKey(s),s])).values()]
+function init19(p){
+ for(const s of p.studio||[])s.uid??=crypto.randomUUID()
+}
+function rooms19(p){
+ if(!p.integrated)return p.rooms||[]
+ return (p.studio||[]).filter(ready19).map(s=>{
+ const g=Studio.geometry(s),xs=s.points.map(v=>v[0]),ys=s.points.map(v=>v[1])
+ return {id:s.uid,label:named19(s),use:'Local',longueur:Math.max(...xs)-Math.min(...xs),largeur:Math.max(...ys)-Math.min(...ys),hauteur:s.height,surface:g.surface,absBands:s.uniform?F.map(()=>s.mean):s.alpha,goal:s.goal}
+ })
+}
+function node19(p,n){return n?p.parts[n-1]:p}
+function storey19(p,n){return local19(p,node19(p,n).level19)}
+function z19(p,n){
+ const a=node19(p,n),s=storey19(p,n)
+ return Number.isFinite(a.z19)&&s?a.z19+(s.alt19??0):NaN
+}
+function grid19(p){
+ const m=p.mpp||.02,o=p.origin19||[65,75]
+ return {m,o,pixel:([x,y])=>[x/m+o[0],y/m+o[1]],metric:([x,y])=>[(x-o[0])*m,(y-o[1])*m]}
+}
+function setup19(){
+ init19(d)
+ if(!d.integrated)return
+ d.mpp??=.02
+ const first=available19()[0]
+ if(!first)return
+ if(!d.origin19||!d.parts.length&&!d.xy){
+ const pts=d.studio.flatMap(s=>s.points)
+ d.origin19=[0,1].map((k)=>Math.max(k?75:65,55-Math.min(...pts.map(v=>v[k]))/d.mpp))
+ }
+ if(!local19(d,d.level19))d.level19=first.uid
+ for(const a of d.parts)a.level19??=node19(d,a.parent).level19
+}
+function start19(){
+ if(!active){d=normal({...blank(),name:'Étude complète',rev:'A',auto:true});active=true;selected=0}
+ if(!d.integrated&&d.parts.length&&!confirm('Associer le réseau existant au bâtiment ? Les positions sont conservées. Vérifier le calage et réaffecter les terminaux dans la liste des locaux du bâtiment.'))return
+ d.integrated=true;dirty=true;undo=[];redo=[];setup19();show(7)
+}
+function nav19(i){
+ el('nav').innerHTML=menus19.map(([j,t])=>'<button class="'+(i===j||i===2&&j===1?'active':'')+'" onclick="show('+j+')">'+icon(j===8?4:j===7?0:j===6?5:j)+t+'</button>').join('')
+}
+function blocked19(){
+ return '<section><h2>Créer les pièces avant le réseau</h2><p>Nommer et fermer chaque contour, puis renseigner les hauteurs dans Bâtiment. Les locaux incomplets bloquent le dessin du réseau en étude complète.</p>'+btn('Ouvrir Bâtiment','show(7)')+'</section>'
+}
+function floorSelector19(){
+ const cur=storey19(d,selected)
+ return '<label>Niveau de l’élément<select id=level19 onchange="setLevel19(this.value)">'+levels19().map(s=>'<option value="'+esc(s.uid)+'" '+(cur&&floorKey(cur)===floorKey(s)?'selected':'')+'>'+esc(floorName(s))+'</option>').join('')+'</select></label>'
+}
+function setLevel19(id){
+ record();node19(d,selected).level19=id;change()
+}
+function move19(axis,raw){
+ const a=node19(d,selected),{metric,pixel}=grid19(d),v=metric(pointOf(d,selected))
+ if(raw===''||!Number.isFinite(+raw))return
+ v[axis]=+raw
+ const xy=pixel(v)
+ if(xy.some(n=>n<0||n>60000)){alert('Point hors du plan de dessin.');show(tab);return}
+ record();a.xy=xy;dirty=true;show(tab)
+}
+function coord19(){
+ return '<div class=pair>'+grid19(d).metric(pointOf(d,selected)).map((v,i)=>'<label>'+['X','Y'][i]+' (m)<input type=number step=any value="'+(+v.toFixed(4))+'" onchange="move19('+i+',this.value)"></label>').join('')+'</div>'
+}
+function case19(k,a){
+ if(a.symbol==='Gaine')return ''
+ return '<details><summary>Encombrement réel (facultatif)</summary><small>Enveloppe rectangulaire centrée sur le repère. Saisir les trois cotes constructeur.</small>'+['X','Y','Z'].map(x=>field(k+'case'+x,'Dimension '+x+' (mm)',1,20000)).join('')+'</details>'
+}
+function elevation19(){
+ if(!d.integrated)return ''
+ const k=selected?'parts.'+(selected-1)+'.':'',a=node19(d,selected)
+ return '<details open><summary>Implantation 3D</summary>'+floorSelector19()+coord19()+field(k+'z19','Hauteur de l’axe au-dessus du sol (m)',0,2000)+(selected?'<small>Le dévoiement vertical se fait en aval du tronçon. Une longueur saisie reste prioritaire.</small>':'')+case19(k,a)+'<div id=dz19></div>'+btn('Voir en 3D','show(8)')+'</details>'
+}
+function assign19(a){
+ const s=local19(d,a.roomId)
+ return '<details open><summary>Pièce desservie · choix manuel</summary><label>Local<select id=roomSelect onchange="record();d.parts[selected-1].roomId=this.value;change()"><option value="">Non affectée</option>'+available19().map(t=>'<option value="'+esc(t.uid)+'" '+(s===t?'selected':'')+'>'+esc(named19(t))+'</option>').join('')+'</select></label>'+(s?'<small>'+fmt(Studio.geometry(s).area)+' m² · '+fmt(Studio.geometry(s).volume)+' m³</small>'+field('parts.'+(selected-1)+'.distance','Distance au point d’écoute (m)',.1,10000)+field('parts.'+(selected-1)+'.directivity','Directivité Q',.01,100)+field('studio.'+d.studio.indexOf(s)+'.goal','Objectif facultatif dB(A)',-50,150)+btn('Modifier le local','openRoom19('+d.studio.indexOf(s)+')'):'')+'</details>'
+}
+function openRoom19(i){show(7);Studio.act('select',i)}
+function floor19(){
+ const s=storey19(d,selected)||available19()[0],key=floorKey(s),plan=planStore.get(s),{pixel,m,o}=grid19(d)
+ let w=880,h=500,html=''
+ if(plan?.ready){
+ w=Math.max(w,o[0]+plan.w/m);h=Math.max(h,o[1]+plan.h/m)
+ html='<image href="'+plan.url+'" x="'+o[0]+'" y="'+o[1]+'" width="'+plan.w/m+'" height="'+plan.h/m+'" opacity=".55"/>'
+ }
+ for(const room of d.studio.filter(t=>floorKey(t)===key)){
+ const pts=room.points.map(pixel),xs=pts.map(v=>v[0]),ys=pts.map(v=>v[1])
+ w=Math.max(w,Math.max(...xs)+100);h=Math.max(h,Math.max(...ys)+100)
+ html+='<polygon points="'+pts.join(' ')+'" fill="#4485da0a" stroke="#6883a6" stroke-width="2"/><text x="'+(Math.min(...xs)+8)+'" y="'+(Math.min(...ys)+18)+'" font-size="12" fill="#435e80">'+esc(room.name)+'</text>'
+ }
+ return {w,h,html:'<g pointer-events="none">'+html+'</g>',s}
+}
+function notices19(){
+ if(!d.integrated)return []
+ const alerts=[]
+ ;[d,...d.parts].forEach((a,i)=>{
+ if(!Number.isFinite(z19(d,i)))alerts.push(issueBtn(i,'z19',nameOf(i)+' · hauteur à renseigner'))
+ const s=local19(d,a.roomId),floor=storey19(d,i)
+ if(i&&terminal(a)&&s&&floor&&floorKey(s)!==floorKey(floor))alerts.push(issueBtn(i,'room',nameOf(i)+' · affectation sur un autre étage'))
+ })
+ return alerts
+}
+function run19(){
+ const r=compute(d)
+ if(invalid19())return show(7)
+ if(document.querySelector('#view input:invalid'))return alert('Corriger les saisies invalides avant calcul.')
+ if(!d.parts.length||!d.parts.some(terminal))return alert('Créer un réseau avec au moins une bouche ou un diffuseur.')
+ const issues=checks(r)
+ if(issues.length||r.warnings.length||r.levels.some(v=>!Number.isFinite(v))){
+ el('review19').innerHTML='<aside>Calcul bloqué · compléter les données et vérifier les alertes.</aside>'+checkList(r)+r.warnings.map(x=>'<p>'+esc(x)+'</p>').join('')
+ return
+ }
+ approved19=JSON.stringify(d);show(5)
+}
+const pending19=()=>d.integrated&&approved19!==JSON.stringify(d)
+function control19(){
+ return '<div class="line link19"><b>Étude complète</b><span>'+(pending19()?'Calcul en attente':'Calcul terminé')+'</span><button class=primary onclick="run19()">Calculer le réseau</button></div><div id=review19></div>'
+}
+let yaw19=-.48,tilt19=.59,zoom19=1,pan19=[0,0]
+function preview19(){
+ return '<section><div class=line><h2>Visualisation 3D</h2>'+btn('Recentrer','zoom19=1;pan19=[0,0];draw19()')+btn('Modifier le réseau','show(1)')+'</div><div class=scene19><svg id=model19 viewBox="0 0 960 620"></svg><div id=pick19></div></div><p>Glisser pour tourner · Maj + glisser pour déplacer · molette pour zoomer. Cliquer sur un composant pour le sélectionner. Les repères orange indiquent des cotes manquantes. Les symboles sont schématiques.</p></section>'
+}
+function draw19(keep=false){
+ const svg=el('model19')
+ if(!svg)return
+ const {metric}=grid19(d),nodes=[d,...d.parts],items=[],points=[],labels=[]
+ function proj([x,y,z]){
+ const t=x*Math.sin(yaw19)+y*Math.cos(yaw19)
+ return [x*Math.cos(yaw19)-y*Math.sin(yaw19),t*Math.sin(tilt19)-z*Math.cos(tilt19),t*Math.cos(tilt19)+z*Math.sin(tilt19)]
+ }
+ const pt=v=>{const p=proj(v);points.push(p);return p}
+ const poly=(ps,fill)=>items.push({z:-1e8,draw:()=>'<polygon points="'+ps.map(xy).join(' ')+'" fill="'+fill+'" stroke="#8ba6cb" stroke-width="1"/>'})
+ for(const s of available19()){
+ const h=Studio.geometry(s),z=s.alt19??0,a=s.points.map(v=>pt([...v,z])),b=s.points.map(v=>pt([...v,z+h.H(v[0])]))
+ poly(a,'#c7d7e755')
+ a.forEach((v,i)=>{const j=(i+1)%a.length;poly([v,a[j],b[j],b[i]],'#c5daf628')})
+ labels.push([a[0],esc(named19(s))])
+ }
+ const Z=i=>Number.isFinite(z19(d,i))?z19(d,i):(storey19(d,i)?.alt19??0)
+ function pipe(a,b,mm,h,i,rect=false,end=mm){
+ const u=pt(a),v=pt(b),dx=v[0]-u[0],dy=v[1]-u[1],l=Math.hypot(dx,dy)
+ if(l<1e-8)return
+ const shade=selected===i?'#075df5':!mm||!Number.isFinite(z19(d,i))?'#c06a10':'#365977'
+ const axis=a[2]!==b[2]?0:a[0]!==b[0]?1:0
+ const corners=(x,w)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([r,t])=>{
+ const q=x.slice();q[axis]+=r*w/2000;q[a[2]!==b[2]?1:2]+=t*h/2000;return proj(q)})
+ items.push({z:(u[2]+v[2])/2,draw:()=>{
+ const wid=Math.max(1.6,(mm||65)*k/1000),path='M'+xy(u)+'L'+xy(v)
+ if(rect&&mm&&h){
+ const c=corners(a,mm),e=corners(b,mm)
+ return '<g data-part="'+i+'">'+c.map((p,j)=>[p,c[(j+1)%4],e[(j+1)%4],e[j]]).sort((a,b)=>a[0][2]+a[1][2]-b[0][2]-b[1][2]).map((f,j)=>'<polygon points="'+f.map(xy).join(' ')+'" stroke="'+shade+'" fill="'+(j%2?'#b8cce1':'#e5f1fb')+'"/>').join('')+'</g>'
+ }
+ const wing=(p,sign,w)=>{const [x,y]=xy(p);return [x-sign*dy/l*w*k/2000,y+sign*dx/l*w*k/2000]}
+ if(end!==mm)return '<polygon data-part="'+i+'" points="'+[wing(u,1,mm),wing(u,-1,mm),wing(v,-1,end),wing(v,1,end)].join(' ')+'" fill="#abc2d9" stroke="'+shade+'"/>'
+ return '<g data-part="'+i+'" fill="none" stroke-linecap="round">'+[shade,selected===i?'#80b7ff':'#a9c1d6','#e4f2ff'].map((col,j)=>'<path d="'+path+'" stroke="'+col+'" stroke-width="'+[wid+1.6,wid,wid*.42][j]+'"/>').join('')+'</g>'
+ }})
+ }
+ nodes.forEach((a,i)=>{
+ const v=[...metric(pointOf(d,i)),Z(i)],p=pt(v)
+ if(i){
+ const path=route(d,i).map(q=>[...metric(q),Z(a.parent)])
+ path.push(v)
+ const mm=a.rect?a.w:a.dia
+ for(let j=1;j<path.length;j++)pipe(path[j-1],path[j],mm,a.h,i,a.rect)
+ const run=path.slice(0,-1).map((q,j)=>[q,path[j+1]]).sort((a,b)=>Math.hypot(...b[0].map((x,k)=>x-b[1][k]))-Math.hypot(...a[0].map((x,k)=>x-a[1][k])))[0]
+ const mid=f=>run[0].map((x,k)=>x+(run[1][k]-x)*f)
+ const prev=nodes[a.parent].dia
+ const m=products[a.model]
+ if(m?.len&&!a.rect&&!(a.caseX&&a.caseY&&a.caseZ)){
+ const start=path.at(-2),u=path.at(-3),len=Math.hypot(...u.map((v,k)=>start[k]-v))
+ if(len>0){
+ const end=start.map((v,k)=>v+(u[k]-v)*m.len/(1000*len))
+ pipe(end,start,m.dia+2*(m.th||0),0,i)
+ }
+ }
+ if(m?.line==='BDOP'&&!(a.caseX&&a.caseY&&a.caseZ)){
+ const w=({80:151,100:205,125:205,160:250,200:300})[m.dia]
+ const z=v[2]
+ const face17=[[-1,-1],[-1,1],[1,1],[1,-1]].map(([x,y])=>pt([v[0]+x*w/2000,v[1]+y*w/2000,z]))
+ items.push({z:p[2],draw:()=>'<polygon data-part="'+i+'" points="'+face17.map(xy).join(' ')+'" fill="white" stroke="#154987"/>'})
+ }
+ if((a.step||a.symbol==='Réduction')&&prev&&mm&&!a.rect)pipe(mid(.12),mid(.36),prev,0,i,false,mm)
+ }
+ if(a.caseX&&a.caseY&&a.caseZ){
+ const corners=[-1,1].map(z=>[[-1,-1],[-1,1],[1,1],[1,-1]].map(([x,y])=>pt([v[0]+x*a.caseX/2000,v[1]+y*a.caseY/2000,v[2]+z*a.caseZ/2000])))
+ const [bottom,top]=corners
+ for(const f of [top,bottom,...top.map((c,j)=>[c,top[(j+1)%4],bottom[(j+1)%4],bottom[j]])]){
+ items.push({z:f.reduce((a,b)=>a+b[2]/4,0),draw:()=>'<polygon data-part="'+i+'" points="'+f.map(xy).join(' ')+'" stroke="#285987" fill="'+(f===top?'#edf7ff':'#b0c9df')+'"/>'})
+ }
+ }
+ const kind=kinds.indexOf(a.symbol||a.name),g=i?glyphs[kind]||glyphs[0]:icons[1]
+ items.push({z:1e7+p[2],draw:()=>{
+ const [x,y]=xy(p),col=!Number.isFinite(z19(d,i))?'#c66a0a':selected===i?'#075bfa':'#234775'
+ return '<g transform="translate('+x+' '+y+')" data-part="'+i+'" stroke="'+col+'"><title>'+nameOf(i)+'</title><rect x="-13" y="-13" width="26" height="26" rx="5" stroke-width="1.8" fill="white"/><path transform="translate(-10 -10) scale(.83)" d="'+g+'" fill="none" stroke-width="2"/><text x="16" y="-8" fill="'+col+'" stroke="white" style="paint-order:stroke;stroke-width:3px;font-weight:bold">'+(selected===i?nameOf(i):i)+'</text></g>'
+ }})
+ })
+ let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity
+ for(const [x,y] of points){minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y)}
+ const k=zoom19*Math.min(795/Math.max(1,maxX-minX),505/Math.max(1,maxY-minY)),xy=([x,y])=>[480+pan19[0]+k*(x-(minX+maxX)/2),310+pan19[1]+k*(y-(minY+maxY)/2)]
+ svg.innerHTML=items.sort((a,b)=>a.z-b.z).map(x=>x.draw()).join('')+labels.map(([p,t])=>'<text pointer-events="none" x="'+xy(p)[0]+'" y="'+(xy(p)[1]+32)+'" fill="#375884">'+t+'</text>').join('')
+ const a=nodes[selected],s=local19(d,a.roomId)
+ if(keep&&el('abs19'))el('abs19').textContent=metres(z19(d,selected))+' m'+(selected?' · '+dimension(a)+' mm · '+metres(lengthM(d,selected))+' m':'')
+ if(!keep)el('pick19').innerHTML='<label>Composant<select onchange="selected=+this.value;draw19()">'+nodes.map((v,i)=>'<option value="'+i+'" '+(i===selected?'selected':'')+'>'+nameOf(i)+'</option>').join('')+'</select></label><aside>'+esc(storey19(d,selected)?floorName(storey19(d,selected)):'Niveau non défini')+'<br>Altitude absolue · <span id=abs19>'+metres(z19(d,selected))+' m'+(selected?'<br>'+dimension(a)+' mm · '+metres(lengthM(d,selected))+' m':'')+'</span>'+(selected&&terminal(a)?'<br>Local · '+esc(s?s.name:'Non affecté'):'')+'</aside>'+elevation19().replace(btn('Voir en 3D','show(8)'),'')+btn('Éditer en 2D','show(1)')
+ svg.onwheel=e=>{e.preventDefault();zoom19=Math.max(.2,Math.min(15,zoom19*(e.deltaY>0?.85:1.18)));draw19()}
+ svg.onpointerdown=e=>{
+ const hit=e.target.closest('[data-part]')
+ if(hit){selected=+hit.dataset.part;draw19();return}
+ svg.setPointerCapture(e.pointerId)
+ let x=e.clientX,y=e.clientY
+ svg.onpointermove=v=>{
+ if(!svg.hasPointerCapture(v.pointerId))return
+ if(v.shiftKey){pan19[0]+=(v.clientX-x)*960/svg.clientWidth;pan19[1]+=(v.clientY-y)*620/svg.clientHeight}
+ else{yaw19+=(v.clientX-x)*.01;tilt19=Math.min(1.55,Math.max(.025,tilt19+(v.clientY-y)*.008))}
+ x=v.clientX;y=v.clientY;draw19()
+ }
+ }
+}
+
 const Studio=(()=>{
- const blankRoom=()=>({building:'',floor:'',name:'',points:[],height:null,end:null,slope:false,closed:false,alpha:emptyBands(),uniform:false,mean:null})
+ const blankRoom=()=>({uid:crypto.randomUUID(),building:'',floor:'',name:'',points:[],height:null,end:null,slope:false,closed:false,alpha:emptyBands(),uniform:false,mean:null})
  let idx=0,mode=0,view=1,angle=-.52,pitch=.58,cam,tool='',first,result,history=[],drag,project,load=0
- const plans=new WeakMap(),room=()=>d.studio[idx],dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+ const plans=planStore,room=()=>d.studio[idx],dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
  const num=(v,n=2)=>Number.isFinite(v)?v.toFixed(n).replace('.',','):'—'
  const valid=x=>x===undefined||Array.isArray(x)&&x.length>0&&x.length<=50&&x.every(s=>{
  const ok=(v,max)=>v==null||Number.isFinite(v)&&v>0&&v<=max
@@ -1838,18 +2078,18 @@ const Studio=(()=>{
  }
  function open(){
  if(project!==d){project=d;idx=0;mode=0;view=1;history=[];tool='';result=null;cam=null}
- d.studio??=[blankRoom()]
+ d.studio??=[blankRoom()];init19(d)
  idx=Math.min(idx,d.studio.length-1)
  if(!cam)fit()
  const s=room()
  const input=(key,title,val=s[key],text=false,max=2000)=>'<label>'+title+'<input id="st_'+key+'" '+(text?'maxlength=80':'type=number step=any min=0.0001 max='+max)+' value="'+esc(val??'')+'" oninput="Studio.edit(this)"></label>'
  const buttons=(labels,action,active)=>labels.map((v,i)=>'<button class="'+(i===active?'on':'')+'" onclick="Studio.act(\''+action+'\','+i+')">'+v+'</button>').join('')
  const plan=plans.get(s)
- return '<section class=st><div class=sthead><h2>Pièce 3D</h2><select aria-label="Local" onchange="Studio.act(\'select\',+this.value)">'+d.studio.map((a,i)=>'<option '+(i===idx?'selected':'')+' value='+i+'>'+esc([a.building,a.floor,a.name].filter(Boolean).join(' / ')||'Local '+(i+1))+'</option>').join('')+'</select>'+btn('＋ Local','Studio.act(&quot;new&quot;)')+'<span id=stState></span><button class=primary onclick="Studio.act(\'run\')">Calculer le T60</button></div><div class=stbody><div class=stleft><div class=sttools>'+buttons(['2D','2D + 3D','3D'],'view',view)+btn('−','Studio.zoom(1.25)')+btn('＋','Studio.zoom(.8)')+btn('Cadrer','Studio.act(&quot;fit&quot;)')+btn('↶ Annuler le tracé','Studio.act(&quot;undo&quot;)')+'</div><div class=stcanvas><svg id=stPlan aria-label="Plan modifiable" style="display:'+(view===2?'none':'block')+'"></svg><svg id=stModel aria-label="Vue en volume" style="display:'+(view===0?'none':'block')+'"></svg></div><div id=stHint></div><div id=stStats></div><div id=stResults></div></div><div class=stright><div class=sttools>'+buttons(['Géométrie','Absorption'],'step',mode===3?1:0)+'</div><div class=stpad>'+
+ return '<section class=st><div class=sthead><h2>Bâtiment</h2><select aria-label="Local" onchange="Studio.act(\'select\',+this.value)">'+d.studio.map((a,i)=>'<option '+(i===idx?'selected':'')+' value='+i+'>'+esc([a.building,a.floor,a.name].filter(Boolean).join(' / ')||'Local '+(i+1))+'</option>').join('')+'</select>'+btn('＋ Local','Studio.act(&quot;new&quot;)')+btn(d.integrated?'Réseaux CVC':'Associer au réseau','Studio.act(&quot;network&quot;)')+'<span id=stState></span><button class=primary onclick="Studio.act(\'run\')">Calculer le T60</button></div><div class=stbody><div class=stleft><div class=sttools>'+buttons(['2D','2D + 3D','3D'],'view',view)+btn('−','Studio.zoom(1.25)')+btn('＋','Studio.zoom(.8)')+btn('Cadrer','Studio.act(&quot;fit&quot;)')+btn('↶ Annuler le tracé','Studio.act(&quot;undo&quot;)')+'</div><div class=stcanvas><svg id=stPlan aria-label="Plan modifiable" style="display:'+(view===2?'none':'block')+'"></svg><svg id=stModel aria-label="Vue en volume" style="display:'+(view===0?'none':'block')+'"></svg></div><div id=stHint></div><div id=stStats></div><div id=stResults></div></div><div class=stright><div class=sttools>'+buttons(['Géométrie','Absorption'],'step',mode===3?1:0)+'</div><div class=stpad>'+
  (mode===3?'<h2>Absorption du local</h2><p>Coefficient moyen pondéré par les surfaces, entre 0 exclu et 1 inclus. Fournir des valeurs documentées.</p>'+buttons(['Par octave','Valeur commune'],'uniform',+s.uniform)+(s.uniform?input('mean','α commun aux 8 bandes',s.mean,false,1):'<div class=pair>'+F.map((f,i)=>input('a'+i,f+' Hz',s.alpha[i],false,1)).join('')+'</div>')+'<p>Le calcul de réverbération suppose un champ diffus. Aucun niveau de bruit des équipements n’est calculé ici.</p>':
- '<h2>Créer la pièce</h2>'+input('name','Nom du local',s.name,true)+'<div class=pair>'+input('building','Bâtiment',s.building,true)+input('floor','Étage',s.floor,true)+'</div><div class=sttools>'+buttons(['Dimensions','Tracé libre','Plan PDF'],'mode',mode)+'</div>'+
+ '<h2>Créer la pièce</h2>'+input('name','Nom du local',s.name,true)+'<div class=pair>'+input('building','Bâtiment',s.building,true)+input('floor','Étage',s.floor,true)+'</div><label>Altitude du plancher (m)<input id=st_alt19 type=number min=-2000 max=2000 step=any value="'+(s.alt19??0)+'" oninput="Studio.edit(this)"></label><div class=sttools>'+buttons(['Dimensions','Tracé libre','Plan PDF'],'mode',mode)+'</div>'+
  (mode===0?'<div class=pair>'+input('length','Longueur (m)')+input('width','Largeur (m)')+'</div>'+btn('Créer le rectangle','Studio.act(&quot;rect&quot;)'):
- (mode===2?'<label>Fond de plan local<input type=file accept="application/pdf" onchange="Studio.pdf(this.files[0])"></label>'+(plan?'<p>'+esc(plan.name)+' · '+(plan.ready?'Étalonné':'À étalonner')+'</p>'+btn('Étalonner le plan','Studio.act(&quot;scale&quot;)')+btn('Retirer le fond','Studio.act(&quot;remove&quot;)'):'')+'<small>Fond temporaire à réimporter après réouverture. Le contour en mètres est enregistré.</small>':'')+'<div class=sttools>'+btn('Tracer','Studio.act(&quot;draw&quot;)')+btn('Fermer','Studio.act(&quot;close&quot;)')+btn('Déplacer','Studio.act(&quot;move&quot;)')+'</div>')+
+ (mode===2?'<label>Fond de plan local<input type=file accept="application/pdf" onchange="Studio.pdf(this.files[0])"></label>'+(plan?'<p>'+esc(plan.name)+' · '+(plan.ready?'Étalonné':'À étalonner')+'</p>'+btn('Étalonner le plan','Studio.act(&quot;scale&quot;)')+btn('Retirer le fond','Studio.act(&quot;remove&quot;)'):'')+'<small>Fond temporaire à réimporter après réouverture. Le contour en mètres est enregistré. Un seul fond par bâtiment et étage. La cote étalonne le PDF, les coordonnées existantes restent fixes.</small>':'')+'<div class=sttools>'+btn('Tracer','Studio.act(&quot;draw&quot;)')+btn('Fermer','Studio.act(&quot;close&quot;)')+btn('Déplacer','Studio.act(&quot;move&quot;)')+'</div>')+
  '<label class=stcheck><input type=checkbox '+(s.slope?'checked':'')+' onchange="Studio.act(\'slope\')"> Plafond incliné</label>'+input('height',s.slope?'Hauteur à gauche (m)':'Hauteur (m)')+(s.slope?input('end','Hauteur à droite (m)'):'')+'<div class=sttools>'+btn('Effacer le contour','Studio.act(&quot;clear&quot;)')+'<button class=primary onclick="Studio.act(\'next\')">Valider le contour</button></div>')+
  '<div id=stAlert role=alert></div><details><summary>Gestion du local</summary>'+btn('Supprimer le local','Studio.act(&quot;delete&quot;)')+'</details></div></div></div></section>'
  }
@@ -1857,6 +2097,9 @@ const Studio=(()=>{
  const s=room(),key=e.id.slice(3),v=e.type==='number'?(e.validity.valid&&e.value!==''?+e.value:null):e.value
  if(/^a\d$/.test(key))s.alpha[+key[1]]=v
  else s[key]=v
+ if(key==='alt19')for(const other of d.studio)if(floorKey(other)===floorKey(s))other.alt19=v
+ if(['building','floor'].includes(key))s.alt19=d.studio.find(t=>t!==s&&floorKey(t)===floorKey(s))?.alt19??s.alt19
+ if(['building','floor'].includes(key)){el('st_alt19').value=s.alt19??0;history=[]}
  if(['width','length'].includes(key)&&s.rect18&&s.closed&&s.points.length===4&&s[key]>0&&!plans.get(s)&&s.points.every((a,i)=>a[i%2?0:1]===s.points[(i+1)%4][i%2?0:1])){
  const b=box(s.points)
  if(b.w*b.h>0){s.points=s.points.map(([x,y])=>[key==='length'?b.l+(x-b.l)*v/b.w:x,key==='width'?b.t+(y-b.t)*v/b.h:y]);fit()}
@@ -1878,13 +2121,15 @@ const Studio=(()=>{
  if(!alpha.every(v=>v>=.0001&&v<=1)){reset();mode=3;refresh();message('Calcul bloqué · compléter les coefficients d’absorption.');el('view').querySelector('.st input:invalid,.st input[value=""]')?.focus();return}
  result=alpha.map(v=>.161*g.volume/(g.surface*v));reset();return paint()
  }
+ if(action==='network'){if(!d.integrated){start19();if(!d.integrated)return}return show(1)}
  if(action==='delete'){
+ if(d.integrated&&d.parts.length&&[d,...d.parts].some(a=>a.level19===s.uid||a.roomId===s.uid))return message('Réaffecter les composants liés avant suppression.')
  if(!confirm('Supprimer ce local et son tracé ?'))return
  d.studio.splice(idx,1);if(!d.studio.length)d.studio.push(blankRoom())
  idx=Math.min(idx,d.studio.length-1);mode=0;history=[];invalidate();reset();fit();refresh();return
  }
  if(action==='select'||action==='new'){
- if(action==='new'){if(d.studio.length>=50)return message('Limite de 50 locaux.');d.studio.push({...blankRoom(),building:s.building,floor:s.floor});i=d.studio.length-1;dirty=true}
+ if(action==='new'){if(d.studio.length>=50)return message('Limite de 50 locaux.');d.studio.push({...blankRoom(),building:s.building,floor:s.floor,alt19:s.alt19});i=d.studio.length-1;dirty=true}
  idx=i;mode=room().points.length&&!room().length?1:0;history=[];result=null;reset();fit()
  }else if(action==='view'){view=i;if(i===2)reset()}
  else if(action==='step'||action==='mode'){mode=action==='step'?(i?3:s.length?0:1):i;reset();if(mode!==3&&view===2)view=1}
@@ -1906,7 +2151,7 @@ const Studio=(()=>{
  if(action==='rect'&&!(s.width>0&&s.length>0))return message('Compléter les deux dimensions.')
  if(s.points.length&&!confirm('Remplacer le contour actuel ?'))return
  remember();reset();s.closed=action==='rect';s.rect18=s.closed
- if(s.closed){plans.delete(s);s.points=[[0,0],[s.length,0],[s.length,s.width],[0,s.width]]}
+ if(s.closed){const x=Math.max(0,...d.studio.filter(t=>t!==s&&floorKey(t)===floorKey(s)).flatMap(t=>t.points.map(v=>v[0])));s.points=[[x,0],[x+s.length,0],[x+s.length,s.width],[x,s.width]]}
  else{s.points=[];s.rect18=false;s.length=s.width=null}
  fit()
  }
@@ -1923,6 +2168,7 @@ const Studio=(()=>{
  const grid=10**Math.floor(Math.log10(u*85))/u
  svg.innerHTML='<defs><pattern id=stGrid width="'+grid+'" height="'+grid+'" x="'+(-ox/u)+'" y="'+(-oy/u)+'" patternUnits="userSpaceOnUse"><path d="M'+grid+' 0H0V'+grid+'" fill="none" stroke="#d8e4f2"/></pattern></defs><rect width="100%" height="100%" fill="url(#stGrid)"/>'+
  (plan?'<image x="'+(-ox/u)+'" y="'+(-oy/u)+'" width="'+plan.w/u+'" height="'+plan.h/u+'" opacity=".65" href="'+plan.url+'"/>':'')+
+ d.studio.filter(t=>t!==s&&floorKey(t)===floorKey(s)&&t.closed).map(t=>'<polygon pointer-events="none" points="'+t.points.map(xy).join(' ')+'" fill="#bfcee332" stroke="#718aa9" stroke-width="2"/>').join('')+
  '<polyline points="'+pts.concat(s.closed&&p.length?[pts[0]]:[]).join(' ')+'" stroke="#1057f4" stroke-width="3" fill="'+(s.closed?'#125eff16':'none')+'"/>'+
  pts.map(([x,y],i)=>{
  const b=pts[(i+1)%p.length]
@@ -1969,7 +2215,7 @@ const Studio=(()=>{
  if(!(val>0&&val<=2000))return message('Distance invalide · cliquer à nouveau le second point.')
  const plan=plans.get(s),r=val/l
  if(!plan||Math.max(plan.w,plan.h)*r>100000)return message('Vérifier la référence.')
- remember();s.points=s.points.map(v=>v.map(t=>t*r));plans.set(s,{...plan,ready:true,w:plan.w*r,h:plan.h*r});cam={x:cam.x*r,y:cam.y*r,width:cam.width*r};reset();refresh();return
+ remember();plans.set(s,{...plan,ready:true,w:plan.w*r,h:plan.h*r});cam={x:cam.x*r,y:cam.y*r,width:cam.width*r};reset();refresh();return
  }
  if(tool==='draw'&&e.button===0&&!e.altKey){
  if(i==='0'&&s.points.length>=3)return act('close')
@@ -2017,8 +2263,8 @@ const Studio=(()=>{
  await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise
  const blob=await new Promise(r=>canvas.toBlob(r))
  if(tab!==7||project!==d||id!==load||room()!==s)return
- if(s.points.length&&!confirm('Remplacer le contour et tracer sur ce nouveau fond ?')){paint();return}
- remember();s.points=[];s.closed=false;s.rect18=false;s.width=s.length=null
+ if(plans.get(s)&&!confirm('Remplacer le PDF de cet étage pour toutes ses pièces ?')){paint();return}
+ remember()
  plans.set(s,{url:URL.createObjectURL(blob),w:vp.width/100,h:vp.height/100,name:file.name+' · p. '+n,ready:false})
  mode=2;act('scale');fit();paint()
  }catch{if(tab===7)message('PDF non chargé. Vérifier la connexion, la page et la protection du fichier.')}finally{if(doc)doc.destroy()}
@@ -2027,35 +2273,53 @@ const Studio=(()=>{
  return {open,valid,bind,act,edit,zoom,pdf,geometry}
 })()
 function show(i=tab){
-if(i===7&&!active){d=normal({...blank(),name:'Pièce 3D',rev:'A'});active=true;selected=0}
+if(i===7&&!active){d=normal({...blank(),name:'Bâtiment',rev:'A',auto:true,integrated:true});active=true;selected=0}
+if(i===8&&!active)return start19()
 if(i===6&&!active){d=normal({...blank(),name:'Pièce seule',rev:'A'});active=true;selected=0}
 if(i!==1||!planMode)pickInk=false;
 const previous=el('plan'),sx=previous?.scrollLeft||0,sy=previous?.scrollTop||0
 if(i!==1||!planMode)tracing=false;drawing=0;firstPoint=null;if(i!==tab)window.scrollTo(0,0);
-tab=i;document.body.classList.toggle('drafting',i===1&&active);dimensionNetwork();el('nav').innerHTML=pages.map((t,j)=>'<button class="'+(i==j?'active':'')+'" onclick="show('+j+')">'+(j===7?'<svg class=ico viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width="1.6"><path d="M2 7L12 2L22 7V17L12 22L2 17ZM2 7L12 12L22 7M12 12V22"/></svg>':icon(j))+t+'</button>').join('')
-let html='<h1>'+esc(d.name)+'　/　'+pages[i]+'</h1>'
+tab=i;document.body.classList.toggle('drafting',i===1&&active);dimensionNetwork();nav19(i);let html='<h1>'+esc(d.name)+'　/　'+pages[i]+'</h1>'
 el('context').style.display=i?'flex':'none'
 el('saveBtn').hidden=!active;if(!i)html=home()
 if(i&&!active){el('view').innerHTML='<section class=empty>'+icon(i)+'<h2>'+pages[i]+'</h2><p>Créez ou ouvrez une affaire pour commencer.</p><button class=primary onclick="fresh()">＋ Nouvelle affaire</button></section>';return}
+if(i===8){
+ if(!d.integrated){el('view').innerHTML='<section><h2>Visualisation 3D</h2>'+btn('Associer le bâtiment au réseau','start19()')+'</section>';return}
+ if(invalid19()){el('view').innerHTML=blocked19();return}
+ el('view').innerHTML=preview19();draw19();return
+}
 if(i===7){el('view').innerHTML=Studio.open();Studio.bind();return}
 if(i===6)html+=soloPage()
+if(i===1&&d.integrated&&invalid19()){el('view').innerHTML=blocked19();return}
+if(i===1&&d.integrated){planMode=true;if(workMode===1)workMode=0}
+if(i===1||i===2)html+='<div class="line link19">'+btn('Ventilation','show(1)')+btn('Climatisation','show(2)')+(d.integrated?btn('Bâtiment','show(7)')+btn('Vue 3D','show(8)'):btn('Passer en étude complète','start19()'))+'</div>'
+if(i===6)html+='<div class="line link19">'+btn('Pièce seule','show(6)')+btn('Réverbération du bâtiment','show(7)')+btn('Résultats VMC','show(5)')+'</div>'
 if(i==1)html+=workTabs()+autoControls()+network()+'<details class=panel12><summary>Pertes de charge</summary>'+pressureFields()+'</details>'
 if(i==2)html+='<section><p>Puissances LwA en dB(A) issues des fiches fabricants. Les distances se rapportent à '+esc(d.room||'point principal')+'.</p>'+d.units.map((a,j)=>{let k='units.'+j;return '<article><div class=grid>'+field(k+'.name','Groupe')+field(k+'.day','Jour')+field(k+'.night','Nuit')+field(k+'.r','Distance (m)',.1,10000)+field(k+'.q','Directivité Q',.01,100)+'</div>'+source(k+'.')+'<aside id="unit'+j+'"></aside>'+btn('Retirer','removeItem(1,'+j+')')+'</article>'}).join('')+'<br>'+btn('＋ Groupe','addGroup()')+' '+go(3)+'</section>'
 if(i==3)html+=envPanel()+site()
 if(i==4)html+='<section>'+modelMenu()+'</section>'+library()
-if(i===5&&d.solo&&!d.parts.length&&!d.units.length&&!d.fan.some(Number.isFinite)){show(6);return}
+if(i===5&&!d.integrated&&d.solo&&!d.parts.length&&!d.units.length&&!d.fan.some(Number.isFinite)){show(6);return}
+if(d.integrated&&[1,5].includes(i))html+=control19()
 if(i==5)html+='<section id=out></section><aside>Vérification réglementaire indisponible • Estimation en champ direct et diffus. Obstacles et transmissions indirectes non traités. Rapport d’exécution bloqué.</aside>'
 if(i===5)html+=summary6()+logbook();el('view').innerHTML=html;if(i===1)organise();update();if(i===1&&workMode!==2){const box=el('plan'),item=box.querySelector('[data-node="'+selected+'"],[onclick="choose('+selected+')"]');if(planMode&&previous&&(tracing||zoom!==1||sx||sy)){box.scrollLeft=sx;box.scrollTop=sy}
 else if(item){const a=box.getBoundingClientRect(),b=item.getBoundingClientRect();box.scrollLeft+=Math.max(0,b.right-a.right+25);box.scrollTop+=Math.max(0,b.bottom-a.bottom+25)}}}
 function update(){
+if(tab===8){draw19(true);return}
 dimensionNetwork()
-const r=compute(d)
+if(el('review19')){el('review19').innerHTML='';el('review19').previousElementSibling.querySelector('span').textContent=pending19()?'Calcul en attente':'Calcul terminé'}
+const r=compute(d,pending19())
+if(pending19()){
+ r.levels.fill(NaN);r.rooms.forEach(t=>t.level=NaN)
+ if(tab===5){el('out').innerHTML=checkList(r);return}
+}
 if(tab===1){
  const box=el('checkSlot'),prev=box.querySelector('details')?.open,notes=checks(r)
  box.innerHTML='<details '+(prev?'open':'')+'><summary>Acoustique · '+(notes.length?notes.length+' à vérifier':'données saisies')+'</summary>'+checkList(r)+'</details>'
  const stepBox=el('stepSlot'),stepKey=d.parts[selected-1]?.step?.key||''
  if(stepBox.dataset.key!==stepKey){stepBox.dataset.key=stepKey;stepBox.innerHTML=stepInfo(selected)}
  refreshSchedule();liveRefresh(r);diagram(r);metrics();el('lossTable').innerHTML=hydraulics()
+ if(el('dz19'))el('dz19').textContent='Altitude · '+metres(z19(d,selected))+' m'+(selected?' · ΔZ '+metres(z19(d,selected)-z19(d,d.parts[selected-1].parent))+' m':'')
+ if(pending19()){el('out').innerHTML='<aside>Calcul acoustique en attente</aside>';return}
  const t=r.rooms.find(t=>t.nodes.includes(selected))
  el('out').innerHTML=(t?'<aside><b>'+esc(t.room.label)+' · '+(Number.isFinite(t.level)?fmt(t.level)+' dB(A)':'à compléter')+'</b><br>Pression estimée · '+t.nodes.length+(t.nodes.length===1?' terminal':' terminaux')+' au même point</aside>':'')+(selected?'<small>'+r.losses[selected].method+'</small>':'')+'<h2 style="margin-top:16px">Puissance en sortie</h2>'+graph(r.values[selected],r)}
 if(tab===2)d.units.forEach((a,j)=>el('unit'+j).textContent='Pression au récepteur principal • Jour '+fmt(lp(a.day,a.r,a.q))+' / Nuit '+fmt(lp(a.night,a.r,a.q))+' dB(A)')
@@ -2068,7 +2332,7 @@ function addGroup(){record();d.units.push(group());d.points.forEach(p=>p.dist.pu
 function copyPart(i){record();d.lib.push(structuredClone(d.parts[i]));dirty=true;show(4)}
 function reuse(i){attach(structuredClone(d.lib[i]))}
 function removeItem(k,i){if(confirm('Retirer cet élément ?')){record();[d.parts,d.units,d.lib,d.points][k].splice(i,1);if(k==1)d.points.forEach(p=>p.dist.splice(i,1));change()}}
-function replaceProject(p){if(!dirty||confirm('Abandonner les modifications non enregistrées ?')){clearImage();workMode=0;zoom=1;d=normal(p);if(!d.auto&&d.sumFlows===undefined)d.sumFlows=hasBalancedFlows(d);active=true;selected=d.parts.length;undo=[];redo=[];dirty=false;show(0)}}
+function replaceProject(p){if(!dirty||confirm('Abandonner les modifications non enregistrées ?')){clearImage();sharedPlans.clear();approved19='';workMode=0;zoom=1;d=normal(p);if(!d.auto&&d.sumFlows===undefined)d.sumFlows=hasBalancedFlows(d);active=true;selected=d.parts.length;undo=[];redo=[];dirty=false;show(0)}}
 function fresh(){projectForm()}
 el('creation').onsubmit=e=>{
  e.preventDefault();let name=el('projectName').value.trim(),rev=el('revision').value.trim()
@@ -2077,7 +2341,7 @@ el('creation').onsubmit=e=>{
  if(props.rooms.some(r=>!r.label||!r.use))return alert('Indiquer un nom et un usage pour chaque pièce renseignée.')
  if(editing){record();Object.assign(d,{name,rev},props);el('newProject').close();change();return}
  if(dirty&&!confirm('Quitter sans enregistrer les changements ?'))return
- let next=tab;dirty=false;el('newProject').close();replaceProject({...blank(),name,rev,auto:true,...props});dirty=true;show(next)
+ let next={full:7,network:1,room:6}[el('kind19').value];dirty=false;el('newProject').close();replaceProject({...blank(),name,rev,auto:true,integrated:next===7,...props});dirty=true;show(next)
 }
 document.addEventListener('focusin',e=>{if(e.target.dataset.k||e.target.dataset.origin)record()})
 document.addEventListener('input',e=>{let a=e.target;if(a.dataset.origin){let [o,k]=path(a.dataset.origin);o[k]=a.value;dirty=true;return}
@@ -2095,7 +2359,7 @@ function downloadText(filename,mime,content){
 function exportCSV(){
  const r=compute(d)
  if(r.warnings.some(t=>!t.includes('partage égal'))||d.parts.some(a=>a.flow<=0||!area(a))||r.levels.some(v=>!Number.isFinite(v)))return alert('Compléter les spectres, débits et diamètres et vérifier les répartitions avant export.')
- const rows=[['AcoustiFlow 0.18','SIMULATION NON VALIDÉE',d.name,d.rev,r.estimated?(r.warnings.some(t=>t.includes("partage égal"))?"Partage égal à vérifier":"Partage estimé selon les sections"):''],['Nœud','Amont','Composant','Débit m³/h','Section mm','Longueur 2D m','Vitesse m/s','Puissance %',...F.map(f=>'Lw '+f+' Hz'),'LwA','Origine','Référence']]
+ const rows=[['AcoustiFlow 0.19','SIMULATION NON VALIDÉE',d.name,d.rev,r.estimated?(r.warnings.some(t=>t.includes("partage égal"))?"Partage égal à vérifier":"Partage estimé selon les sections"):''],['Nœud','Amont','Composant','Débit m³/h','Section mm','Longueur 2D m','Vitesse m/s','Puissance %',...F.map(f=>'Lw '+f+' Hz'),'LwA','Origine','Référence']]
  r.values.forEach((v,i)=>{
  const a=d.parts[i-1]
  rows.push([i,a?.parent??'',a?.name??'Ventilateur',a?.flow??'',a?dimension(a):'',a?metres(lengthM(d,i)):'',a?fmt(speed(a)):'',a&&r.c[a.parent].length>1?r.shares[i]:100,...v.map(fmt),fmt(r.levels[i]),(a||d).origin||'À documenter',(a||d).ref||''])
@@ -2128,6 +2392,11 @@ function exportPlan(){
 function save(){if(!active)return fresh();let a=document.createElement('a');a.download=d.name.replace(/[^a-z0-9éàè_-]/gi,'_')+'.acoustiflow';a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);dirty=false}
 function valid(p){
 if(!Studio.valid(p.studio))return false
+const ids=(p.studio||[]).map(t=>t.uid).filter(Boolean)
+if(new Set(ids).size!==ids.length)return false
+if(p.integrated!==undefined&&typeof p.integrated!=='boolean'||p.origin19!==undefined&&(!Array.isArray(p.origin19)||p.origin19.length!==2||!p.origin19.every(Number.isFinite)))return false
+if(!(p.studio||[]).every(t=>(t.uid===undefined||typeof t.uid==='string'&&t.uid.length<=80)&&(t.alt19==null||Number.isFinite(t.alt19)&&Math.abs(t.alt19)<=2000)&&(t.goal==null||Number.isFinite(t.goal))))return false
+if(![p,...p.parts,...p.lib].every(t=>['caseX','caseY','caseZ'].every(k=>t[k]==null||Number.isFinite(t[k])&&t[k]>0&&t[k]<=20000)&&(t.z19==null||Number.isFinite(t.z19)&&t.z19>=0&&t.z19<=2000)&&(t.level19===undefined||typeof t.level19==='string')))return false
 const str=v=>typeof v=='string'&&v.trim()&&v.length<=80,num=(v,a=-150,b=180)=>v===null||Number.isFinite(v)&&v>=a&&v<=b,arr=(v,f,n=8)=>Array.isArray(v)&&v.length===n&&v.every(x=>f(x)),loc=a=>num(a.r,.1,10000)&&num(a.q,.01,100),parts=a=>Array.isArray(a)&&a.length<=500&&a.every(v=>str(v.name)&&arr(v.loss,x=>num(x,0))&&arr(v.noise,x=>x===null||num(x))&&num(v.dia,1,10000)&&num(v.flow,0,1e6))
 const roomValid=t=>roomKeys.every(k=>num(t[k]??null,.1,10000))&&num(t.alpha??null,.001,.999)&&num(t.goal??null,-50,150)&&(t.absBands===undefined||arr(t.absBands,v=>num(v,.001,.999)))&&(t.bySurface===undefined||typeof t.bySurface==='boolean')&&(!t.bySurface&&t.finish===undefined||arr(t.finish,x=>x===null||Number.isInteger(x)&&x>=0&&x<finishes.length,3))
 if(p.solo!==undefined){

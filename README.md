@@ -1,16 +1,27 @@
-# AcoustiFlow 0.19.2
+# AcoustiFlow 0.20
 
 [Ouvrir le prototype](https://zytay1.github.io/AcoustiFlow/)
 
 Pré-étude indicative en français. Aucune validation pour une étude d’exécution. Le dépôt est public. Ne jamais y déposer de plans, de fiches privées ou d’affaires.
 
-## Étude complète · version 0.19.2
+## Configurer les circuits du caisson
+
+Les anciennes affaires restent en « Réseau libre » pour conserver leur calcul. Dans Réseaux CVC, sélectionner la configuration souhaitée. Vérifier les départs après conversion. Le spectre historique est conservé sur Extraction, les autres piquages nécessitent leur propre Lw par octave, au débit étudié.
+
+- En simple flux par extraction, choisir Extraction pour tracer vers les pièces, puis Rejet pour repartir du caisson vers une grille extérieure, un chapeau toiture ou une tourelle passive.
+- En double flux, ajouter Soufflage vers les pièces et Air neuf vers la prise extérieure. Le dessin part toujours du caisson, même à contre-courant de l’air. Chaque bouton de piquage revient au caisson. Prévoir un tronc unique par piquage, puis des tés.
+- Sélectionner le caisson et compléter Données acoustiques par octave. Le modèle utilise les spectres émis aux piquages, sans calcul de transmission interne dans la CTA. Les circuits se combinent énergétiquement au récepteur commun. Vérifier le sens et le point de fonctionnement des équipements, en particulier en aspiration.
+- En dimensionnement automatique ou en débits cumulés, laisser le débit du terminal extérieur unique vide pour reprendre le cumul intérieur correspondant. Si plusieurs terminaux se partagent ce débit, les renseigner séparément. L’égalité extraction/rejet et soufflage/air neuf suppose l’absence de fuite, recyclage et correction de densité.
+- Dans Environnement, cocher « Inclure le bruit extérieur de la VMC ». Saisir la directivité et la distance à chaque récepteur. Les terminaux extérieurs sont génériques. Renseigner les caractéristiques du produit réel. Le calcul suppose le même fonctionnement jour et nuit. Une source motorisée en toiture nécessite ses propres données de rayonnement.
+- Le besoin de pression externe par ventilateur additionne les chemins critiques de ses deux côtés. Les pertes internes du caisson et les réserves sont exclues.
+
+## Étude complète · version 0.20
 
 Créer une affaire et choisir **Étude complète**, **Réseau seul** ou **Pièce seule**. La navigation comprend Accueil, Bâtiment, Réseaux CVC, Visualisation 3D, Acoustique, Environnement, Bibliothèque et Résultats. Les commandes de climatisation restent accessibles dans Réseaux CVC. La synchronisation spatiale concerne le réseau VMC.
 
 1. Dans Bâtiment, nommer chaque pièce, dessiner et fermer son contour puis saisir sa hauteur. Terminer toutes les pièces commencées avant de tracer le réseau. Indiquer le bâtiment, l’étage et l’altitude du plancher dans le même repère. Deux étages de noms différents à la même altitude apparaissent superposés. Les champs bâtiment et étage identiques partagent un fond PDF et un même repère. Étalonner le PDF une seule fois par étage. Cliquer sur ＋ Local pour conserver le bâtiment, l’étage, le cadrage et le fond et commencer le tracé suivant. Utiliser des plans ayant la même origine et la même orientation. Aucune superposition automatique de plans décalés ou tournés.
 2. Les données d’absorption de Bâtiment alimentent l’étude complète. En cas de passage depuis une affaire en réseau seul, contrôler le calage des éléments et réaffecter manuellement les bouches aux locaux de Bâtiment. Les coordonnées réseau existantes sont conservées, avec l’échelle déjà définie ou 0,02 m par unité de dessin. Sauvegarder une copie avant migration.
-3. Dans Réseaux CVC, définir la hauteur de l’axe du ventilateur puis tracer. Chaque élément reprend initialement le niveau et la hauteur du parent. Ajuster les coordonnées dans Implantation 3D. Le plan affiché suit l’étage de l’élément sélectionné. Les autres niveaux apparaissent en gris. La liaison horizontale est tracée à la hauteur du parent, le dévoiement vertical au point aval. La longueur inclut la différence absolue d’altitude. Une longueur saisie au tableau remplace la longueur totale, dévoiement compris.
+3. Dans Réseaux CVC, renseigner la hauteur du réseau au-dessus du plancher. Chaque élément hérite du niveau de son parent et utilise la hauteur générale, sauf si sa hauteur individuelle est renseignée. Les hauteurs existantes sont conservées. « Uniformiser les hauteurs » les efface après confirmation. Ajuster les coordonnées dans Implantation 3D. Le plan affiché suit l’étage de l’élément sélectionné. Les autres niveaux apparaissent en gris. La liaison horizontale est tracée à la hauteur du parent, le dévoiement vertical au point aval. La longueur inclut la différence absolue d’altitude. Une longueur saisie au tableau remplace la longueur totale, dévoiement compris.
 4. Choisir explicitement le local de chaque bouche ou diffuseur dans Pièce desservie. Aucun déplacement ne change cette affectation. Une différence d’étage est signalée. La cohérence de la position à l’intérieur du local reste à vérifier par le concepteur.
 5. Dans Visualisation 3D, sélectionner un repère ou utiliser le menu des composants. Les modifications de X, Y, Z et du niveau sont communes au plan et à la vue en volume. Les sections connues sont représentées avec une épaisseur minimale de visibilité. Les repères des accessoires sont symboliques. Renseigner les trois dimensions constructeur dans Encombrement réel pour montrer leur enveloppe rectangulaire. La vue ne constitue pas un contrôle de collisions ou un plan de fabrication.
 6. Cliquer sur Calculer le réseau dans Réseaux CVC ou Résultats. En étude complète, corriger les alertes bloquantes, y compris les affectations, hauteurs et données acoustiques manquantes. Les modifications de l’affaire invalident les résultats. Les dimensions, affectations et coordonnées restent dans le fichier, les fonds PDF sont temporaires. Après réouverture, recharger le même PDF par étage. Le site reconnaît son contenu et restaure la page et l’échelle. Pour les anciennes affaires sans échelle enregistrée, étalonner une fois puis enregistrer.
@@ -90,7 +101,7 @@ Dans Réseau VMC, trois vues partagent la même affaire.
 2. Dans Réseau VMC, renseigner la source en dB par octave. Sélectionner un élément et ajouter ses composants en aval. À une dérivation, le partage par section de sortie est une hypothèse de préétude. Pour saisir des parts documentées totalisant 100 %, sélectionner une branche puis ouvrir « Bruit réparti ». Ne pas déduire deux fois cette répartition dans les pertes.
 3. Déplacer les symboles en vue Plan 2D. Le fond PDF (une page au choix), PNG ou JPEG est local et temporaire. Les positions des éléments sont enregistrées dans le projet, sans l’image. Le schéma SVG exporté ne contient pas le fond de plan.
 4. Saisir les données de chaque composant et leur origine. Une perte manquante suspend le calcul de la bande concernée. Laisser le bruit propre vide uniquement lorsqu’il est négligeable.
-5. Pour les groupes extérieurs, renseigner les puissances jour et nuit, Q et les distances. Ajouter les récepteurs dans Extérieur et renseigner les résiduels. Un seul rejet VMC peut être inclus à la fois.
+5. Pour les groupes extérieurs, renseigner les puissances jour et nuit, Q et les distances. Ajouter les récepteurs dans Extérieur et renseigner les résiduels. En réseau libre, une sortie VMC est sélectionnée. En simple et double flux, tous les terminaux extérieurs de rejet et de prise d’air sont pris en compte lorsque la case VMC est cochée.
 6. Conserver un indice sur ce navigateur ou télécharger un fichier .acoustiflow. La copie de récupération est locale, unique et non chiffrée. Conserver une sauvegarde séparée. Les composants favoris sont propres à chaque affaire.
 
 ## Modifier un réseau et présélectionner les gaines
@@ -137,7 +148,12 @@ Dans Réseaux CVC → Pertes de charge, la rugosité absolue par défaut est de 
 
 Le tableau donne la rugosité retenue et sa provenance, puis la rugosité relative ε/Dh sans unité. Par exemple, pour une gaine de diamètre 200 mm en galva, 0,09 / 200 = 0,00045. Le calcul utilise les longueurs de liaison, le diamètre hydraulique, la rugosité relative et les propriétés de l’air modifiables. La méthode de Darcy–Weisbach avec Colebrook est limitée ici aux conduits rigides en régime turbulent établi. Les sections rectangulaires donnent une approximation. Voir [ASHRAE, Duct Design](https://handbook.ashrae.org/handbooks/f17/si/F17_Ch21/f17_ch21_si.aspx).
 
-Saisir les pertes locales au débit étudié en Pa ou indiquer un coefficient basé sur la vitesse entrante. Pour les tés, répartir les pertes entre le té et les compléments des branches sans double compte. Justifier chaque zéro. Le chemin le plus résistant apparaît lorsque toutes les branches sont renseignées. Vérifier à nouveau les données fabricant après changement de débit.
+Dans Perte locale, laisser Pa vide pour utiliser le modèle disponible. Une valeur en Pa ou un ζ saisi est prioritaire pour l’accessoire. Le complément sur la branche remplace la contribution du té. Ne pas compter deux fois une même transition. Vérifier les réglages avant utilisation.
+
+- Coude rond lisse à section constante, 90° et R/D 1,5 par défaut. Choisir l’angle et le rayon réels. Té rond convergent à 90°, interpolation sur les rapports de débits et sections, pression dynamique commune. Voir [SMACNA, Duct Design Fundamentals, A-7A et A-10B](https://utahashrae.org/images/meeting/011119/Slides/smacna_duct_design_fundamentals.pdf).
+- Té rond divergent à piquage conique selon ASHRAE Principles of HVAC, 9e édition, raccords 5-10 et 5-23. Vérifier la branche latérale, la seconde par défaut. Le modèle suppose un diamètre inchangé sur le passage droit. Les changements de diamètre au té sont inclus dans la branche. Hors modèle, renseigner la contribution de chaque voie.
+- Transition circulaire isolée selon ASHRAE Fundamentals 2001, chapitre 34, SD4-1 et ED4-1, interpolation simplifiée selon le rapport de sections entre 0,1 et 4 aux angles proposés. Angle total de 30° par défaut. Une réduction explicite nécessite les deux sections adjacentes.
+- Pour les équipements sans modèle intégré, saisir deux points débit/pression documentés pour le même réglage et la même section. Interpolation linéaire sans extrapolation. BDOP et régulateurs VIM gardent leurs propres règles. Une perte de charge en Pa ne fournit ni une atténuation en dB ni un spectre de bruit généré.
 
 ## Échelle et navigation dans le plan 2D
 
